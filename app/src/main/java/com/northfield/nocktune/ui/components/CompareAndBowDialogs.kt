@@ -150,68 +150,31 @@ fun BowEditorDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    BowType.entries.forEach { t ->
-                        val labelId = when (t) {
-                            BowType.COMPOUND -> R.string.bow_type_compound
-                            BowType.RECURVE -> R.string.bow_type_recurve
-                            BowType.LONGBOW -> R.string.bow_type_longbow
-                        }
-                        FilterChip(
-                            selected = bowType == t,
-                            onClick = { bowType = t },
-                            label = { Text(stringResource(labelId)) },
-                        )
-                    }
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(
-                        value = drawWeightText,
-                        onValueChange = { drawWeightText = it },
-                        label = { Text(stringResource(R.string.label_draw_weight)) },
-                        singleLine = true,
-                        modifier = Modifier.weight(1f),
-                    )
-                    OutlinedTextField(
-                        value = drawLengthText,
-                        onValueChange = { drawLengthText = it },
-                        label = { Text(stringResource(R.string.label_draw_length)) },
-                        singleLine = true,
-                        modifier = Modifier.weight(1f),
-                    )
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(
-                        value = iboSpeedText,
-                        onValueChange = { iboSpeedText = it },
-                        label = { Text(stringResource(R.string.label_ibo_speed)) },
-                        singleLine = true,
-                        modifier = Modifier.weight(1f),
-                    )
-                    OutlinedTextField(
-                        value = braceHeightText,
-                        onValueChange = { braceHeightText = it },
-                        label = { Text(stringResource(R.string.bow_brace_label)) },
-                        singleLine = true,
-                        modifier = Modifier.weight(1f),
-                    )
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(
-                        value = sightRadiusText,
-                        onValueChange = { sightRadiusText = it },
-                        label = { Text(stringResource(R.string.bow_sight_radius_label)) },
-                        singleLine = true,
-                        modifier = Modifier.weight(1f),
-                    )
-                    OutlinedTextField(
-                        value = clicksText,
-                        onValueChange = { clicksText = it },
-                        label = { Text(stringResource(R.string.bow_clicks_label)) },
-                        singleLine = true,
-                        modifier = Modifier.weight(1f),
-                    )
-                }
+                BowTypeChipRow(selectedType = bowType, onSelect = { bowType = it })
+                BowPairFieldRow(
+                    leftValue = drawWeightText,
+                    onLeftChange = { drawWeightText = it },
+                    leftLabelRes = R.string.label_draw_weight,
+                    rightValue = drawLengthText,
+                    onRightChange = { drawLengthText = it },
+                    rightLabelRes = R.string.label_draw_length,
+                )
+                BowPairFieldRow(
+                    leftValue = iboSpeedText,
+                    onLeftChange = { iboSpeedText = it },
+                    leftLabelRes = R.string.label_ibo_speed,
+                    rightValue = braceHeightText,
+                    onRightChange = { braceHeightText = it },
+                    rightLabelRes = R.string.bow_brace_label,
+                )
+                BowPairFieldRow(
+                    leftValue = sightRadiusText,
+                    onLeftChange = { sightRadiusText = it },
+                    leftLabelRes = R.string.bow_sight_radius_label,
+                    rightValue = clicksText,
+                    onRightChange = { clicksText = it },
+                    rightLabelRes = R.string.bow_clicks_label,
+                )
             }
         },
         confirmButton = {
@@ -255,4 +218,50 @@ fun BowEditorDialog(
             }
         },
     )
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun BowTypeChipRow(selectedType: BowType, onSelect: (BowType) -> Unit) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        BowType.entries.forEach { t ->
+            val labelId = when (t) {
+                BowType.COMPOUND -> R.string.bow_type_compound
+                BowType.RECURVE -> R.string.bow_type_recurve
+                BowType.LONGBOW -> R.string.bow_type_longbow
+            }
+            FilterChip(
+                selected = selectedType == t,
+                onClick = { onSelect(t) },
+                label = { Text(stringResource(labelId)) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun BowPairFieldRow(
+    leftValue: String,
+    onLeftChange: (String) -> Unit,
+    leftLabelRes: Int,
+    rightValue: String,
+    onRightChange: (String) -> Unit,
+    rightLabelRes: Int,
+) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(
+            value = leftValue,
+            onValueChange = onLeftChange,
+            label = { Text(stringResource(leftLabelRes)) },
+            singleLine = true,
+            modifier = Modifier.weight(1f),
+        )
+        OutlinedTextField(
+            value = rightValue,
+            onValueChange = onRightChange,
+            label = { Text(stringResource(rightLabelRes)) },
+            singleLine = true,
+            modifier = Modifier.weight(1f),
+        )
+    }
 }
