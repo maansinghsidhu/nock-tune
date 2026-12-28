@@ -249,10 +249,10 @@ private fun DrawScope.drawArrowBeam(
     val barTop = size.height - 18.dp.toPx()
     val barH = 10.dp.toPx()
     val segs = listOf(
-        0.26f to colors.error.copy(alpha = 0.7f),
-        0.22f to colors.tertiary.copy(alpha = 0.7f),
-        0.32f to BrandSightLime.copy(alpha = 0.85f),
-        0.20f to BrandBroadheadOrange.copy(alpha = 0.8f),
+        0.32f to colors.error.copy(alpha = 0.7f),
+        0.16f to colors.tertiary.copy(alpha = 0.7f),
+        0.24f to BrandSightLime.copy(alpha = 0.85f),
+        0.28f to BrandBroadheadOrange.copy(alpha = 0.8f),
     )
     var curX = shaftStart
     segs.forEach { (frac, col) ->

@@ -25,15 +25,15 @@ appId: com.northfield.nocktune
 - assertVisible:
     id: "canvas_sight_tape_preview"
 - swipe:
-    start: "8%,82%"
-    end: "8%,30%"
+    start: "8%,78%"
+    end: "8%,38%"
 - tapOn:
     id: "btn_anchor60_plus"
 - tapOn:
     id: "switch_cold_drop"
 - swipe:
-    start: "8%,75%"
-    end: "8%,40%"
+    start: "8%,68%"
+    end: "8%,50%"
 - assertVisible:
     id: "btn_print_pdf"
 - takeScreenshot: "03-sight-tape-studio-pro"
