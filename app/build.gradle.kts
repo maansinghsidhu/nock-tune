@@ -135,6 +135,7 @@ spotless {
         ktlint("1.3.1").editorConfigOverride(
             mapOf(
                 "ktlint_function_naming_ignore_when_annotated_with" to "Composable",
+                "ktlint_standard_function-expression-body" to "disabled",
             ),
         )
     }

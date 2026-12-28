@@ -20,22 +20,22 @@ val InterFamily = FontFamily(
     Font(
         resId = R.font.inter_variable,
         weight = FontWeight.Normal,
-        variationSettings = FontVariation.Settings(FontWeight.Normal),
+        variationSettings = FontVariation.Settings(FontVariation.weight(400)),
     ),
     Font(
         resId = R.font.inter_variable,
         weight = FontWeight.Medium,
-        variationSettings = FontVariation.Settings(FontWeight.Medium),
+        variationSettings = FontVariation.Settings(FontVariation.weight(500)),
     ),
     Font(
         resId = R.font.inter_variable,
         weight = FontWeight.SemiBold,
-        variationSettings = FontVariation.Settings(FontWeight.SemiBold),
+        variationSettings = FontVariation.Settings(FontVariation.weight(600)),
     ),
     Font(
         resId = R.font.inter_variable,
         weight = FontWeight.Bold,
-        variationSettings = FontVariation.Settings(FontWeight.Bold),
+        variationSettings = FontVariation.Settings(FontVariation.weight(700)),
     ),
 )
 
