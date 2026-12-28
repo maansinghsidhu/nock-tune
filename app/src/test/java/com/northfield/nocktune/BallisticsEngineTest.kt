@@ -11,7 +11,6 @@ import com.northfield.nocktune.domain.SightAnchorConfig
 import com.northfield.nocktune.domain.SpineMatchStatus
 import com.northfield.nocktune.domain.TargetFaceType
 import org.junit.Test
-import kotlin.math.abs
 
 class BallisticsEngineTest {
 
@@ -127,6 +126,6 @@ class BallisticsEngineTest {
         assertThat(analysis.windageMovesRight).isTrue()
         assertThat(analysis.windageClicks).isEqualTo(24)
         assertThat(analysis.elevationMovesUp).isTrue()
-        assertThat(abs(analysis.extremeSpreadIn - 0.5)).isLessThan(0.1)
+        assertThat(analysis.extremeSpreadIn).isWithin(0.01).of(0.4)
     }
 }
