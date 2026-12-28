@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -24,6 +25,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -90,27 +92,7 @@ fun ArrowBalanceBeamCanvas(
         tonalElevation = 1.dp,
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Text(
-                    text = stringResource(R.string.balance_beam_title),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = colors.onSurface,
-                )
-                Text(
-                    text = when (telemetry.focZone) {
-                        FocZone.UNDER -> stringResource(R.string.foc_zone_under)
-                        FocZone.TARGET -> stringResource(R.string.foc_zone_target)
-                        FocZone.HUNTING -> stringResource(R.string.foc_zone_hunting)
-                        FocZone.EXTREME -> stringResource(R.string.foc_zone_extreme)
-                    },
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = if (telemetry.focZone == FocZone.HUNTING) colors.primary else zoneColor,
-                )
-            }
+            BeamHeaderRow(telemetry = telemetry, zoneColor = zoneColor)
 
             Canvas(
                 modifier = Modifier
@@ -118,135 +100,170 @@ fun ArrowBalanceBeamCanvas(
                     .height(128.dp)
                     .padding(top = 8.dp),
             ) {
-                val padX = 28.dp.toPx()
-                val shaftStart = padX
-                val shaftEnd = size.width - padX
-                val shaftWidth = (shaftEnd - shaftStart).coerceAtLeast(40f)
-                val shaftY = size.height * 0.42f
-
-                // Dashed geometric midpoint L/2
-                val midX = shaftStart + shaftWidth * 0.5f
-                drawLine(
-                    color = colors.outline,
-                    start = Offset(midX, 8.dp.toPx()),
-                    end = Offset(midX, shaftY + 26.dp.toPx()),
-                    strokeWidth = 1.5.dp.toPx(),
-                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 6f)),
-                )
-
-                // Dynamic spine bend arc behind shaft
-                val sagPx = animatedFlex * 18.dp.toPx()
-                val bendPath = Path().apply {
-                    moveTo(shaftStart, shaftY)
-                    quadraticTo(midX, shaftY - sagPx, shaftEnd, shaftY)
-                }
-                drawPath(
-                    path = bendPath,
-                    color = spineColor.copy(alpha = 0.55f),
-                    style = Stroke(width = 2.5.dp.toPx(), cap = StrokeCap.Round),
-                )
-
-                // Main carbon shaft
-                drawLine(
-                    color = colors.onSurface,
-                    start = Offset(shaftStart, shaftY),
-                    end = Offset(shaftEnd, shaftY),
-                    strokeWidth = 5.dp.toPx(),
-                    cap = StrokeCap.Round,
-                )
-
-                // Vanes near nock (left)
-                val vaneX = shaftStart + shaftWidth * 0.08f
-                val vanePathTop = Path().apply {
-                    moveTo(vaneX, shaftY - 2.dp.toPx())
-                    lineTo(vaneX + 18.dp.toPx(), shaftY - 12.dp.toPx())
-                    lineTo(vaneX + 24.dp.toPx(), shaftY - 2.dp.toPx())
-                    close()
-                }
-                drawPath(vanePathTop, color = BrandSightLime)
-                val vanePathBot = Path().apply {
-                    moveTo(vaneX, shaftY + 2.dp.toPx())
-                    lineTo(vaneX + 18.dp.toPx(), shaftY + 12.dp.toPx())
-                    lineTo(vaneX + 24.dp.toPx(), shaftY + 2.dp.toPx())
-                    close()
-                }
-                drawPath(vanePathBot, color = BrandSightLime)
-
-                // Broadhead / field point at right tip
-                val tipPath = Path().apply {
-                    moveTo(shaftEnd + 16.dp.toPx(), shaftY)
-                    lineTo(shaftEnd - 4.dp.toPx(), shaftY - 9.dp.toPx())
-                    lineTo(shaftEnd - 4.dp.toPx(), shaftY + 9.dp.toPx())
-                    close()
-                }
-                drawPath(tipPath, color = BrandBroadheadOrange)
-
-                // Animated balance fulcrum triangle under balance point
-                val fulcrumX = shaftStart + shaftWidth * animatedBalanceRatio
-                val fulcrumPath = Path().apply {
-                    moveTo(fulcrumX, shaftY + 4.dp.toPx())
-                    lineTo(fulcrumX - 9.dp.toPx(), shaftY + 22.dp.toPx())
-                    lineTo(fulcrumX + 9.dp.toPx(), shaftY + 22.dp.toPx())
-                    close()
-                }
-                drawPath(fulcrumPath, color = zoneColor)
-
-                // FOC Zone gauge bar at bottom
-                val barTop = size.height - 18.dp.toPx()
-                val barH = 10.dp.toPx()
-                val segs = listOf(
-                    0.26f to colors.error.copy(alpha = 0.7f),
-                    0.22f to colors.tertiary.copy(alpha = 0.7f),
-                    0.32f to BrandSightLime.copy(alpha = 0.85f),
-                    0.20f to BrandBroadheadOrange.copy(alpha = 0.8f),
-                )
-                var curX = shaftStart
-                segs.forEach { (frac, col) ->
-                    val w = shaftWidth * frac
-                    drawRoundRect(
-                        color = col,
-                        topLeft = Offset(curX, barTop),
-                        size = Size(w - 2.dp.toPx(), barH),
-                        cornerRadius = CornerRadius(3.dp.toPx(), 3.dp.toPx()),
-                    )
-                    curX += w
-                }
-
-                // Current FOC pip along 0%..25% scale
-                val focNorm = (telemetry.focPercent.toFloat() / 25f).coerceIn(0f, 1f)
-                val pipX = shaftStart + shaftWidth * focNorm
-                drawCircle(
-                    color = colors.onSurface,
-                    radius = 6.dp.toPx(),
-                    center = Offset(pipX, barTop + barH / 2f),
-                )
-                drawCircle(
-                    color = Color.White,
-                    radius = 2.5.dp.toPx(),
-                    center = Offset(pipX, barTop + barH / 2f),
+                drawArrowBeam(
+                    colors = colors,
+                    zoneColor = zoneColor,
+                    spineColor = spineColor,
+                    animatedBalanceRatio = animatedBalanceRatio,
+                    animatedFlex = animatedFlex,
+                    focPercent = telemetry.focPercent.toFloat(),
                 )
             }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Text(
-                    text = stringResource(R.string.beam_nock_label),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = colors.onSurfaceVariant,
-                )
-                Text(
-                    text = stringResource(R.string.beam_midpoint_label),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = colors.onSurfaceVariant,
-                )
-                Text(
-                    text = stringResource(R.string.beam_point_label),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = colors.onSurfaceVariant,
-                )
-            }
+            BeamFooterRow()
         }
     }
+}
+
+@Composable
+private fun BeamHeaderRow(telemetry: ArrowTelemetry, zoneColor: Color) {
+    val colors = MaterialTheme.colorScheme
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Text(
+            text = stringResource(R.string.balance_beam_title),
+            style = MaterialTheme.typography.titleSmall,
+            color = colors.onSurface,
+        )
+        Text(
+            text = when (telemetry.focZone) {
+                FocZone.UNDER -> stringResource(R.string.foc_zone_under)
+                FocZone.TARGET -> stringResource(R.string.foc_zone_target)
+                FocZone.HUNTING -> stringResource(R.string.foc_zone_hunting)
+                FocZone.EXTREME -> stringResource(R.string.foc_zone_extreme)
+            },
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = FontWeight.Bold,
+            color = if (telemetry.focZone == FocZone.HUNTING) colors.primary else zoneColor,
+        )
+    }
+}
+
+@Composable
+private fun BeamFooterRow() {
+    val colors = MaterialTheme.colorScheme
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Text(
+            text = stringResource(R.string.beam_nock_label),
+            style = MaterialTheme.typography.labelSmall,
+            color = colors.onSurfaceVariant,
+        )
+        Text(
+            text = stringResource(R.string.beam_midpoint_label),
+            style = MaterialTheme.typography.labelSmall,
+            color = colors.onSurfaceVariant,
+        )
+        Text(
+            text = stringResource(R.string.beam_point_label),
+            style = MaterialTheme.typography.labelSmall,
+            color = colors.onSurfaceVariant,
+        )
+    }
+}
+
+private fun DrawScope.drawArrowBeam(
+    colors: ColorScheme,
+    zoneColor: Color,
+    spineColor: Color,
+    animatedBalanceRatio: Float,
+    animatedFlex: Float,
+    focPercent: Float,
+) {
+    val padX = 28.dp.toPx()
+    val shaftStart = padX
+    val shaftEnd = size.width - padX
+    val shaftWidth = (shaftEnd - shaftStart).coerceAtLeast(40f)
+    val shaftY = size.height * 0.42f
+    val midX = shaftStart + shaftWidth * 0.5f
+
+    drawLine(
+        color = colors.outline,
+        start = Offset(midX, 8.dp.toPx()),
+        end = Offset(midX, shaftY + 26.dp.toPx()),
+        strokeWidth = 1.5.dp.toPx(),
+        pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 6f)),
+    )
+
+    val sagPx = animatedFlex * 18.dp.toPx()
+    val bendPath = Path().apply {
+        moveTo(shaftStart, shaftY)
+        quadraticTo(midX, shaftY - sagPx, shaftEnd, shaftY)
+    }
+    drawPath(
+        path = bendPath,
+        color = spineColor.copy(alpha = 0.55f),
+        style = Stroke(width = 2.5.dp.toPx(), cap = StrokeCap.Round),
+    )
+
+    drawLine(
+        color = colors.onSurface,
+        start = Offset(shaftStart, shaftY),
+        end = Offset(shaftEnd, shaftY),
+        strokeWidth = 5.dp.toPx(),
+        cap = StrokeCap.Round,
+    )
+
+    val vaneX = shaftStart + shaftWidth * 0.08f
+    val vanePathTop = Path().apply {
+        moveTo(vaneX, shaftY - 2.dp.toPx())
+        lineTo(vaneX + 18.dp.toPx(), shaftY - 12.dp.toPx())
+        lineTo(vaneX + 24.dp.toPx(), shaftY - 2.dp.toPx())
+        close()
+    }
+    drawPath(vanePathTop, color = BrandSightLime)
+
+    val vanePathBot = Path().apply {
+        moveTo(vaneX, shaftY + 2.dp.toPx())
+        lineTo(vaneX + 18.dp.toPx(), shaftY + 12.dp.toPx())
+        lineTo(vaneX + 24.dp.toPx(), shaftY + 2.dp.toPx())
+        close()
+    }
+    drawPath(vanePathBot, color = BrandSightLime)
+
+    val tipPath = Path().apply {
+        moveTo(shaftEnd + 16.dp.toPx(), shaftY)
+        lineTo(shaftEnd - 4.dp.toPx(), shaftY - 9.dp.toPx())
+        lineTo(shaftEnd - 4.dp.toPx(), shaftY + 9.dp.toPx())
+        close()
+    }
+    drawPath(tipPath, color = BrandBroadheadOrange)
+
+    val fulcrumX = shaftStart + shaftWidth * animatedBalanceRatio
+    val fulcrumPath = Path().apply {
+        moveTo(fulcrumX, shaftY + 4.dp.toPx())
+        lineTo(fulcrumX - 9.dp.toPx(), shaftY + 22.dp.toPx())
+        lineTo(fulcrumX + 9.dp.toPx(), shaftY + 22.dp.toPx())
+        close()
+    }
+    drawPath(fulcrumPath, color = zoneColor)
+
+    val barTop = size.height - 18.dp.toPx()
+    val barH = 10.dp.toPx()
+    val segs = listOf(
+        0.26f to colors.error.copy(alpha = 0.7f),
+        0.22f to colors.tertiary.copy(alpha = 0.7f),
+        0.32f to BrandSightLime.copy(alpha = 0.85f),
+        0.20f to BrandBroadheadOrange.copy(alpha = 0.8f),
+    )
+    var curX = shaftStart
+    segs.forEach { (frac, col) ->
+        val w = shaftWidth * frac
+        drawRoundRect(
+            color = col,
+            topLeft = Offset(curX, barTop),
+            size = Size(w - 2.dp.toPx(), barH),
+            cornerRadius = CornerRadius(3.dp.toPx(), 3.dp.toPx()),
+        )
+        curX += w
+    }
+
+    val focNorm = (focPercent / 25f).coerceIn(0f, 1f)
+    val pipX = shaftStart + shaftWidth * focNorm
+    drawCircle(color = colors.onSurface, radius = 6.dp.toPx(), center = Offset(pipX, barTop + barH / 2f))
+    drawCircle(color = Color.White, radius = 2.5.dp.toPx(), center = Offset(pipX, barTop + barH / 2f))
 }

@@ -69,10 +69,7 @@ fun AiPaperTuneSheet(
                 .testTag("sheet_ai_paper_tune"),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(
-                text = stringResource(R.string.ai_sheet_title),
-                style = MaterialTheme.typography.headlineSmall,
-            )
+            Text(text = stringResource(R.string.ai_sheet_title), style = MaterialTheme.typography.headlineSmall)
 
             OutlinedButton(
                 onClick = {
@@ -80,10 +77,7 @@ fun AiPaperTuneSheet(
                         PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
                     )
                 },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .testTag("btn_ai_pick_photo"),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_ai_pick_photo"),
             ) {
                 Text(
                     text = if (selectedImageUriString != null) {
@@ -94,120 +88,97 @@ fun AiPaperTuneSheet(
                 )
             }
 
-            Text(
-                text = stringResource(R.string.ai_select_pattern),
-                style = MaterialTheme.typography.labelLarge,
+            Text(text = stringResource(R.string.ai_select_pattern), style = MaterialTheme.typography.labelLarge)
+
+            TearPatternChips(
+                selectedPattern = selectedPattern,
+                onSelect = { selectedPattern = it },
             )
 
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                TearPatternPreset.entries.forEach { preset ->
-                    val labelRes = when (preset) {
-                        TearPatternPreset.NOCK_HIGH -> R.string.pattern_nock_high
-                        TearPatternPreset.NOCK_LOW -> R.string.pattern_nock_low
-                        TearPatternPreset.NOCK_LEFT -> R.string.pattern_nock_left
-                        TearPatternPreset.NOCK_RIGHT -> R.string.pattern_nock_right
-                        TearPatternPreset.BULLET_HOLE -> R.string.pattern_bullet
-                    }
-                    FilterChip(
-                        selected = selectedPattern == preset,
-                        onClick = { selectedPattern = preset },
-                        label = { Text(text = stringResource(labelRes)) },
-                        modifier = Modifier.testTag("chip_tear_${preset.code.lowercase()}"),
-                    )
-                }
-            }
-
             Button(
-                onClick = {
-                    val uri = selectedImageUriString?.let { Uri.parse(it) }
-                    onRunDiagnosis(uri, selectedPattern)
-                },
+                onClick = { onRunDiagnosis(selectedImageUriString?.let { Uri.parse(it) }, selectedPattern) },
                 enabled = !isLoading,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 52.dp)
-                    .testTag("btn_run_ai_diagnosis"),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("btn_run_ai_diagnosis"),
             ) {
                 if (isLoading) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.height(20.dp),
-                        strokeWidth = 2.dp,
-                    )
+                    CircularProgressIndicator(modifier = Modifier.height(20.dp), strokeWidth = 2.dp)
                 } else {
                     Text(text = stringResource(R.string.btn_run_ai_coach))
                 }
             }
 
             if (diagnosis != null) {
-                Card(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("card_ai_diagnosis_result"),
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    ),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Text(
-                            text = "${diagnosis.tearDirection} • ${diagnosis.severity}",
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                        Text(
-                            text = stringResource(R.string.ai_rest_label),
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-                        Text(
-                            text = diagnosis.restAdjustment,
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                        Text(
-                            text = stringResource(R.string.ai_cam_label),
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-                        Text(
-                            text = diagnosis.camOrBraceGuidance,
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                        Text(
-                            text = stringResource(R.string.ai_broadhead_label),
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-                        Text(
-                            text = diagnosis.broadheadBiasSummary,
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                        Text(
-                            text = if (diagnosis.isOfflineFallback) {
-                                stringResource(R.string.ai_source_offline)
-                            } else {
-                                stringResource(R.string.ai_source_gemini)
-                            },
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
+                DiagnosisResultCard(diagnosis = diagnosis)
             }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End,
-            ) {
-                TextButton(
-                    onClick = onDismiss,
-                    modifier = Modifier.heightIn(min = 48.dp),
-                ) {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
                     Text(text = stringResource(R.string.btn_close))
                 }
             }
             Spacer(modifier = Modifier.height(12.dp))
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun TearPatternChips(
+    selectedPattern: TearPatternPreset,
+    onSelect: (TearPatternPreset) -> Unit,
+) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        TearPatternPreset.entries.forEach { preset ->
+            val labelRes = when (preset) {
+                TearPatternPreset.NOCK_HIGH -> R.string.pattern_nock_high
+                TearPatternPreset.NOCK_LOW -> R.string.pattern_nock_low
+                TearPatternPreset.NOCK_LEFT -> R.string.pattern_nock_left
+                TearPatternPreset.NOCK_RIGHT -> R.string.pattern_nock_right
+                TearPatternPreset.BULLET_HOLE -> R.string.pattern_bullet
+            }
+            FilterChip(
+                selected = selectedPattern == preset,
+                onClick = { onSelect(preset) },
+                label = { Text(text = stringResource(labelRes)) },
+                modifier = Modifier.testTag("chip_tear_${preset.code.lowercase()}"),
+            )
+        }
+    }
+}
+
+@Composable
+private fun DiagnosisResultCard(diagnosis: PaperTuneDiagnosis) {
+    Card(
+        modifier = Modifier.fillMaxWidth().testTag("card_ai_diagnosis_result"),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = "${diagnosis.tearDirection} • ${diagnosis.severity}",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Text(text = stringResource(R.string.ai_rest_label), style = MaterialTheme.typography.labelLarge)
+            Text(text = diagnosis.restAdjustment, style = MaterialTheme.typography.bodyMedium)
+            Text(text = stringResource(R.string.ai_cam_label), style = MaterialTheme.typography.labelLarge)
+            Text(text = diagnosis.camOrBraceGuidance, style = MaterialTheme.typography.bodyMedium)
+            Text(text = stringResource(R.string.ai_broadhead_label), style = MaterialTheme.typography.labelLarge)
+            Text(text = diagnosis.broadheadBiasSummary, style = MaterialTheme.typography.bodyMedium)
+            Text(
+                text = if (diagnosis.isOfflineFallback) {
+                    stringResource(R.string.ai_source_offline)
+                } else {
+                    stringResource(R.string.ai_source_gemini)
+                },
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

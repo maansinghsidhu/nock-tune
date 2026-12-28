@@ -62,13 +62,7 @@ import com.northfield.nocktune.ui.theme.NockTuneTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-
-enum class NockTuneStation(val route: String) {
-    ARROW_LAB("arrow_lab"),
-    TARGET_PLOTTER("target_plotter"),
-    SIGHT_STUDIO("sight_studio"),
-    GARAGE("garage"),
-}
+import java.util.Locale
 
 @Composable
 fun NockTuneApp(
@@ -99,7 +93,6 @@ fun NockTuneApp(
             }
         }
     }
-
     val exportJsonLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/json"),
     ) { uri ->
@@ -111,19 +104,14 @@ fun NockTuneApp(
             }
         }
     }
-
     val importJsonLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument(),
     ) { uri ->
-        if (uri != null) {
-            viewModel.importBackupJson(uri)
-        }
+        if (uri != null) viewModel.importBackupJson(uri)
     }
 
     LaunchedEffect(Unit) {
-        viewModel.messages.collect { msg ->
-            snackbarHostState.showSnackbar(msg)
-        }
+        viewModel.messages.collect { msg -> snackbarHostState.showSnackbar(msg) }
     }
 
     NockTuneTheme(
@@ -131,9 +119,7 @@ fun NockTuneApp(
         dynamicColor = state.preferences.dynamicColorEnabled,
     ) {
         Scaffold(
-            modifier = Modifier
-                .fillMaxSize()
-                .semantics { testTagsAsResourceId = true },
+            modifier = Modifier.fillMaxSize().semantics { testTagsAsResourceId = true },
             snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
             topBar = {
                 ActiveRigHeaderBar(
@@ -141,146 +127,173 @@ fun NockTuneApp(
                     focPercent = state.telemetry.focPercent,
                     isPro = state.isPro,
                     sunMode = state.preferences.outdoorHighContrast,
-                    onToggleSunMode = {
-                        viewModel.toggleOutdoorHighContrast(!state.preferences.outdoorHighContrast)
-                    },
+                    onToggleSunMode = { viewModel.toggleOutdoorHighContrast(!state.preferences.outdoorHighContrast) },
                     onOpenPaywall = viewModel::openPaywall,
                     onSwitchBow = { currentStation = NockTuneStation.GARAGE },
                 )
             },
             bottomBar = {
-                NavigationBar {
-                    NavTabItem(
-                        selected = currentStation == NockTuneStation.ARROW_LAB,
-                        label = stringResource(R.string.nav_arrow_lab),
-                        icon = Icons.Filled.Tune,
-                        tag = "nav_arrow_lab",
-                        onClick = { currentStation = NockTuneStation.ARROW_LAB },
-                    )
-                    NavTabItem(
-                        selected = currentStation == NockTuneStation.TARGET_PLOTTER,
-                        label = stringResource(R.string.nav_target_plotter),
-                        icon = Icons.Filled.CenterFocusStrong,
-                        tag = "nav_target_plotter",
-                        onClick = { currentStation = NockTuneStation.TARGET_PLOTTER },
-                    )
-                    NavTabItem(
-                        selected = currentStation == NockTuneStation.SIGHT_STUDIO,
-                        label = stringResource(R.string.nav_sight_studio),
-                        icon = Icons.Filled.Straighten,
-                        tag = "nav_sight_studio",
-                        onClick = { currentStation = NockTuneStation.SIGHT_STUDIO },
-                    )
-                    NavTabItem(
-                        selected = currentStation == NockTuneStation.GARAGE,
-                        label = stringResource(R.string.nav_garage),
-                        icon = Icons.Filled.Build,
-                        tag = "nav_garage",
-                        onClick = { currentStation = NockTuneStation.GARAGE },
-                    )
-                }
+                NockTuneBottomBar(
+                    currentStation = currentStation,
+                    onSelectStation = { currentStation = it },
+                )
             },
         ) { innerPadding ->
-            when (currentStation) {
-                NockTuneStation.ARROW_LAB -> ArrowLabScreen(
-                    state = state,
-                    onUpdateArrow = viewModel::updateDraftArrow,
-                    onLoadArrow = viewModel::loadArrowIntoWorkbench,
-                    onSaveArrow = viewModel::saveDraftArrow,
-                    onSaveNewCopy = viewModel::saveNewArrowCopy,
-                    onDeleteArrow = viewModel::deleteArrow,
-                    onCompareBuilds = viewModel::openCompareBuilds,
-                    onExportCsv = {
-                        pendingExportContent = viewModel.buildArrowCsv()
-                        exportCsvLauncher.launch("nocktune-arrows.csv")
-                    },
-                    modifier = Modifier.padding(innerPadding),
-                )
-                NockTuneStation.TARGET_PLOTTER -> TargetPlotterScreen(
-                    state = state,
-                    onSelectFace = viewModel::setTargetFace,
-                    onChangeDistance = viewModel::setTargetDistance,
-                    onPlotShot = viewModel::plotShot,
-                    onUndoShot = viewModel::undoLastShot,
-                    onClearShots = viewModel::clearShots,
-                    onSaveSession = viewModel::saveTargetSession,
-                    onDeleteSession = viewModel::deleteSession,
-                    onOpenAiCoach = viewModel::openAiCoach,
-                    modifier = Modifier.padding(innerPadding),
-                )
-                NockTuneStation.SIGHT_STUDIO -> SightStudioScreen(
-                    state = state,
-                    onUpdateCalibration = viewModel::updateSightCalibration,
-                    onPrintPdf = { viewModel.printSightTapePdf(context) },
-                    onExportTapeCsv = {
-                        pendingExportContent = viewModel.buildSightTapeCsv()
-                        exportCsvLauncher.launch("nocktune-sight-tape.csv")
-                    },
-                    modifier = Modifier.padding(innerPadding),
-                )
-                NockTuneStation.GARAGE -> GarageScreen(
-                    state = state,
-                    onOpenAiCoach = viewModel::openAiCoach,
-                    onOpenPaywall = viewModel::openPaywall,
-                    onSignInGoogle = viewModel::signInWithGoogle,
-                    onSignOut = viewModel::signOut,
-                    onSyncCloud = viewModel::syncCloudBackup,
-                    onExportBackupJson = {
-                        pendingExportContent = viewModel.buildBackupJson()
-                        exportJsonLauncher.launch("nocktune-backup.json")
-                    },
-                    onImportBackupJson = {
-                        importJsonLauncher.launch(arrayOf("application/json", "text/plain"))
-                    },
-                    onToggleOutdoorContrast = viewModel::toggleOutdoorHighContrast,
-                    onToggleDynamicColor = viewModel::toggleDynamicColor,
-                    onSelectBow = viewModel::selectActiveBow,
-                    onAddBow = {
-                        viewModel.openBowEditor(
-                            BowInput(id = "bow-${System.currentTimeMillis()}", name = "Hunting Setup"),
-                        )
-                    },
-                    onEditActiveBow = { viewModel.openBowEditor(state.activeBow) },
-                    modifier = Modifier.padding(innerPadding),
-                )
-            }
-        }
-
-        if (state.showPaywall) {
-            ProPaywallSheet(
-                billingState = state.billing,
-                onSelectPlan = viewModel::purchasePlan,
-                onRestorePurchases = viewModel::restorePurchases,
-                onToggleProPreview = viewModel::setProPreviewEnabled,
-                onDismiss = viewModel::closePaywall,
+            StationContent(
+                currentStation = currentStation,
+                state = state,
+                viewModel = viewModel,
+                onExportCsv = { filename, text ->
+                    pendingExportContent = text
+                    exportCsvLauncher.launch(filename)
+                },
+                onExportJson = {
+                    pendingExportContent = viewModel.buildBackupJson()
+                    exportJsonLauncher.launch("nocktune-backup.json")
+                },
+                onImportJson = { importJsonLauncher.launch(arrayOf("application/json", "text/plain")) },
+                modifier = Modifier.padding(innerPadding),
             )
         }
+        NockTuneOverlays(state = state, viewModel = viewModel)
+    }
+}
 
-        if (state.showAiSheet) {
-            AiPaperTuneSheet(
-                isLoading = state.aiLoading,
-                diagnosis = state.aiDiagnosis,
-                onRunDiagnosis = viewModel::runAiPaperTune,
-                onDismiss = viewModel::closeAiCoach,
-            )
-        }
+@Composable
+private fun StationContent(
+    currentStation: NockTuneStation,
+    state: WorkbenchUiState,
+    viewModel: NockTuneViewModel,
+    onExportCsv: (String, String) -> Unit,
+    onExportJson: () -> Unit,
+    onImportJson: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+    when (currentStation) {
+        NockTuneStation.ARROW_LAB -> ArrowLabScreen(
+            state = state,
+            onUpdateArrow = viewModel::updateDraftArrow,
+            onLoadArrow = viewModel::loadArrowIntoWorkbench,
+            onSaveArrow = viewModel::saveDraftArrow,
+            onSaveNewCopy = viewModel::saveNewArrowCopy,
+            onDeleteArrow = viewModel::deleteArrow,
+            onCompareBuilds = viewModel::openCompareBuilds,
+            onExportCsv = { onExportCsv("nocktune-arrows.csv", viewModel.buildArrowCsv()) },
+            modifier = modifier,
+        )
+        NockTuneStation.TARGET_PLOTTER -> TargetPlotterScreen(
+            state = state,
+            onSelectFace = viewModel::setTargetFace,
+            onChangeDistance = viewModel::setTargetDistance,
+            onPlotShot = viewModel::plotShot,
+            onUndoShot = viewModel::undoLastShot,
+            onClearShots = viewModel::clearShots,
+            onSaveSession = viewModel::saveTargetSession,
+            onDeleteSession = viewModel::deleteSession,
+            onOpenAiCoach = viewModel::openAiCoach,
+            modifier = modifier,
+        )
+        NockTuneStation.SIGHT_STUDIO -> SightStudioScreen(
+            state = state,
+            onUpdateCalibration = viewModel::updateSightCalibration,
+            onPrintPdf = { viewModel.printSightTapePdf(context) },
+            onExportTapeCsv = { onExportCsv("nocktune-sight-tape.csv", viewModel.buildSightTapeCsv()) },
+            modifier = modifier,
+        )
+        NockTuneStation.GARAGE -> GarageScreen(
+            state = state,
+            onOpenAiCoach = viewModel::openAiCoach,
+            onOpenPaywall = viewModel::openPaywall,
+            onSignInGoogle = viewModel::signInWithGoogle,
+            onSignOut = viewModel::signOut,
+            onSyncCloud = viewModel::syncCloudBackup,
+            onExportBackupJson = onExportJson,
+            onImportBackupJson = onImportJson,
+            onToggleOutdoorContrast = viewModel::toggleOutdoorHighContrast,
+            onToggleDynamicColor = viewModel::toggleDynamicColor,
+            onSelectBow = viewModel::selectActiveBow,
+            onAddBow = {
+                viewModel.openBowEditor(
+                    BowInput(id = "bow-${System.currentTimeMillis()}", name = "Hunting Setup"),
+                )
+            },
+            onEditActiveBow = { viewModel.openBowEditor(state.activeBow) },
+            modifier = modifier,
+        )
+    }
+}
 
-        if (state.showCompareDialog) {
-            CompareBuildsDialog(
-                bow = state.activeBow,
-                builds = state.savedArrows,
-                onDismiss = viewModel::closeCompareBuilds,
-            )
-        }
+@Composable
+private fun NockTuneOverlays(state: WorkbenchUiState, viewModel: NockTuneViewModel) {
+    if (state.showPaywall) {
+        ProPaywallSheet(
+            billingState = state.billing,
+            onSelectPlan = viewModel::purchasePlan,
+            onRestorePurchases = viewModel::restorePurchases,
+            onToggleProPreview = viewModel::setProPreviewEnabled,
+            onDismiss = viewModel::closePaywall,
+        )
+    }
+    if (state.showAiSheet) {
+        AiPaperTuneSheet(
+            isLoading = state.aiLoading,
+            diagnosis = state.aiDiagnosis,
+            onRunDiagnosis = viewModel::runAiPaperTune,
+            onDismiss = viewModel::closeAiCoach,
+        )
+    }
+    if (state.showCompareDialog) {
+        CompareBuildsDialog(
+            bow = state.activeBow,
+            builds = state.savedArrows,
+            onDismiss = viewModel::closeCompareBuilds,
+        )
+    }
+    val editingBow = state.editingBow
+    if (editingBow != null) {
+        BowEditorDialog(
+            initialBow = editingBow,
+            onSave = viewModel::saveBow,
+            onDismiss = { viewModel.openBowEditor(null) },
+        )
+    }
+}
 
-        val editingBow = state.editingBow
-        if (editingBow != null) {
-            BowEditorDialog(
-                initialBow = editingBow,
-                onSave = viewModel::saveBow,
-                onDismiss = { viewModel.openBowEditor(null) },
-            )
-        }
+@Composable
+private fun NockTuneBottomBar(
+    currentStation: NockTuneStation,
+    onSelectStation: (NockTuneStation) -> Unit,
+) {
+    NavigationBar {
+        NavTabItem(
+            selected = currentStation == NockTuneStation.ARROW_LAB,
+            label = stringResource(R.string.nav_arrow_lab),
+            icon = Icons.Filled.Tune,
+            tag = "nav_arrow_lab",
+            onClick = { onSelectStation(NockTuneStation.ARROW_LAB) },
+        )
+        NavTabItem(
+            selected = currentStation == NockTuneStation.TARGET_PLOTTER,
+            label = stringResource(R.string.nav_target_plotter),
+            icon = Icons.Filled.CenterFocusStrong,
+            tag = "nav_target_plotter",
+            onClick = { onSelectStation(NockTuneStation.TARGET_PLOTTER) },
+        )
+        NavTabItem(
+            selected = currentStation == NockTuneStation.SIGHT_STUDIO,
+            label = stringResource(R.string.nav_sight_studio),
+            icon = Icons.Filled.Straighten,
+            tag = "nav_sight_studio",
+            onClick = { onSelectStation(NockTuneStation.SIGHT_STUDIO) },
+        )
+        NavTabItem(
+            selected = currentStation == NockTuneStation.GARAGE,
+            label = stringResource(R.string.nav_garage),
+            icon = Icons.Filled.Build,
+            tag = "nav_garage",
+            onClick = { onSelectStation(NockTuneStation.GARAGE) },
+        )
     }
 }
 
@@ -294,10 +307,7 @@ private fun ActiveRigHeaderBar(
     onOpenPaywall: () -> Unit,
     onSwitchBow: () -> Unit,
 ) {
-    Surface(
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        tonalElevation = 2.dp,
-    ) {
+    Surface(color = MaterialTheme.colorScheme.surfaceContainerLow, tonalElevation = 2.dp) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -306,65 +316,42 @@ private fun ActiveRigHeaderBar(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(end = 8.dp),
-            ) {
+            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                 Text(
                     text = stringResource(R.string.app_name),
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.primary,
                 )
                 Text(
-                    text = "$bowName · ${String.format(java.util.Locale.US, "%.1f", focPercent)}% FOC",
+                    text = "$bowName · ${String.format(Locale.US, "%.1f", focPercent)}% FOC",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 IconButton(
                     onClick = onToggleSunMode,
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_header_sun_mode"),
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_header_sun_mode"),
                 ) {
                     Icon(
                         imageVector = Icons.Filled.WbSunny,
                         contentDescription = stringResource(R.string.cd_toggle_sun_mode),
-                        tint = if (sunMode) {
-                            MaterialTheme.colorScheme.secondary
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        },
+                        tint = if (sunMode) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-
                 AssistChip(
                     onClick = onOpenPaywall,
-                    label = {
-                        Text(
-                            text = stringResource(
-                                if (isPro) R.string.badge_pro else R.string.badge_free,
-                            ),
-                        )
-                    },
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("chip_header_tier"),
+                    label = { Text(text = stringResource(if (isPro) R.string.badge_pro else R.string.badge_free)) },
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("chip_header_tier"),
                 )
-
                 IconButton(
                     onClick = onSwitchBow,
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_header_garage"),
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_header_garage"),
                 ) {
                     Icon(
                         imageVector = Icons.Filled.Build,
@@ -388,13 +375,7 @@ private fun androidx.compose.foundation.layout.RowScope.NavTabItem(
         selected = selected,
         onClick = onClick,
         icon = { Icon(imageVector = icon, contentDescription = label) },
-        label = {
-            Text(
-                text = label,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        },
+        label = { Text(text = label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
         modifier = Modifier.testTag(tag),
     )
 }

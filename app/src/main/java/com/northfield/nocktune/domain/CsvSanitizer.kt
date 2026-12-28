@@ -41,7 +41,10 @@ object CsvSanitizer {
         bow: BowInput,
         arrows: List<Pair<ArrowInput, ArrowTelemetry>>,
     ): String = buildString {
-        appendLine("bow_name,bow_type,draw_weight_lbs,arrow_name,shaft_length_in,shaft_gpi,shaft_spine,point_gr,insert_gr,total_gr,foc_pct,est_fps,ke_ftlb,spine_status")
+        appendLine(
+            "bow_name,bow_type,draw_weight_lbs,arrow_name,shaft_length_in," +
+                "shaft_gpi,shaft_spine,point_gr,insert_gr,total_gr,foc_pct,est_fps,ke_ftlb,spine_status",
+        )
         arrows.forEach { (arrow, t) ->
             val row = listOf(
                 sanitizeCell(bow.name),
@@ -98,11 +101,12 @@ object CsvSanitizer {
         }
         return runCatching {
             val decoded = json.decodeFromString<NockTuneBackupPayload>(rawBytes.decodeToString())
-            if (decoded.bows.size > MAX_IMPORT_RECORDS ||
-                decoded.arrows.size > MAX_IMPORT_RECORDS ||
-                decoded.sessions.size > MAX_IMPORT_RECORDS
+            require(
+                decoded.bows.size <= MAX_IMPORT_RECORDS &&
+                    decoded.arrows.size <= MAX_IMPORT_RECORDS &&
+                    decoded.sessions.size <= MAX_IMPORT_RECORDS,
             ) {
-                throw IllegalArgumentException("Backup exceeds 500-record safety limit")
+                "Backup exceeds 500-record safety limit"
             }
             decoded
         }

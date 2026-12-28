@@ -79,12 +79,27 @@ class PaperTuneCoach(private val context: Context) {
                 },
             )
             val promptText = buildString {
-                appendLine("You are an elite archery bow technician analyzing a paper-tune tear or broadhead group target.")
-                appendLine("Bow: ${bow.name} (${bow.bowType.name}), ${bow.drawWeightLbs} lbs, ${bow.drawLengthIn} in, IBO ${bow.iboSpeedFps} fps.")
-                appendLine("Arrow: ${telemetry.totalGrains.toInt()} gr total, FOC ${"%.1f".format(telemetry.focPercent)}%, Spine status ${telemetry.spineMatchStatus.name} (recommended ${telemetry.recommendedSpine}).")
+                appendLine(
+                    "You are an elite archery bow technician analyzing a paper-tune tear " +
+                        "or broadhead group target.",
+                )
+                appendLine(
+                    "Bow: ${bow.name} (${bow.bowType.name}), ${bow.drawWeightLbs} lbs, " +
+                        "${bow.drawLengthIn} in, IBO ${bow.iboSpeedFps} fps.",
+                )
+                appendLine(
+                    "Arrow: ${telemetry.totalGrains.toInt()} gr total, " +
+                        "FOC ${"%.1f".format(telemetry.focPercent)}%, " +
+                        "Spine ${telemetry.spineMatchStatus.name} (rec ${telemetry.recommendedSpine}).",
+                )
                 appendLine("Selected observation pattern: ${selectedPattern.code}.")
                 if (groupAnalysis.shotCount > 0) {
-                    appendLine("Current target group: ${groupAnalysis.shotCount} shots, mean radius ${"%.2f".format(groupAnalysis.meanRadiusIn)} in, windage ${groupAnalysis.windageClicks} clicks, elevation ${groupAnalysis.elevationClicks} clicks.")
+                    appendLine(
+                        "Current group: ${groupAnalysis.shotCount} shots, " +
+                            "mean radius ${"%.2f".format(groupAnalysis.meanRadiusIn)} in, " +
+                            "windage ${groupAnalysis.windageClicks} clicks, " +
+                            "elevation ${groupAnalysis.elevationClicks} clicks.",
+                    )
                 }
                 appendLine("Return concise actionable mechanical tuning guidance as JSON matching the schema.")
             }
@@ -127,9 +142,13 @@ class PaperTuneCoach(private val context: Context) {
             groupAnalysis: GroupAnalysis,
         ): PaperTuneDiagnosis {
             val spineHint = when (telemetry.spineMatchStatus) {
-                SpineMatchStatus.WEAK -> "Arrow spine reads weak (${telemetry.spineDeltaPct.toInt()}%); drop point mass by 25gr or shorten shaft 0.5\"."
-                SpineMatchStatus.STIFF -> "Arrow spine reads stiff; add 25gr point/insert mass or raise draw weight 2 lbs."
-                SpineMatchStatus.OPTIMAL -> "Dynamic spine matches draw force within optimal window."
+                SpineMatchStatus.WEAK ->
+                    "Arrow spine reads weak (${telemetry.spineDeltaPct.toInt()}%); " +
+                        "drop point mass by 25gr or shorten shaft 0.5\"."
+                SpineMatchStatus.STIFF ->
+                    "Arrow spine reads stiff; add 25gr point/insert mass or raise draw weight 2 lbs."
+                SpineMatchStatus.OPTIMAL ->
+                    "Dynamic spine matches draw force within optimal window."
             }
 
             val (restAdj, camAdj) = when (pattern) {
@@ -141,7 +160,7 @@ class PaperTuneCoach(private val context: Context) {
                         "Inspect top cam sync and verify launcher clears fletching without bounce."
                 TearPatternPreset.NOCK_LEFT ->
                     "Move rest RIGHT 1.0 mm (RH shooter: chase the point; LH: move left)." to
-                        "Add 1/2 twist to left yoke leg (or shim cam left) if centershot stays outside 13/16\"; $spineHint"
+                        "Add 1/2 twist to left yoke leg if centershot stays outside 13/16\"; $spineHint"
                 TearPatternPreset.NOCK_RIGHT ->
                     "Move rest LEFT 1.0 mm (RH shooter: move toward riser; LH: move right)." to
                         "Check grip torque and add 1/2 twist to right yoke leg if tear persists; $spineHint"
@@ -153,9 +172,11 @@ class PaperTuneCoach(private val context: Context) {
             val bhSummary = if (groupAnalysis.shotCount > 0) {
                 val hDir = if (groupAnalysis.windageMovesRight) "R" else "L"
                 val vDir = if (groupAnalysis.elevationMovesUp) "U" else "D"
-                "Group mean radius ${"%.2f".format(groupAnalysis.meanRadiusIn)} in. Sight correction: $hDir ${groupAnalysis.windageClicks} clicks, $vDir ${groupAnalysis.elevationClicks} clicks."
+                "Group mean radius ${"%.2f".format(groupAnalysis.meanRadiusIn)} in. " +
+                    "Sight correction: $hDir ${groupAnalysis.windageClicks} clicks, " +
+                    "$vDir ${groupAnalysis.elevationClicks} clicks."
             } else {
-                "Plot 3+ broadhead and field-point arrows at 30 yd to compute exact broadhead vs field-point divergence."
+                "Plot 3+ broadhead and field-point arrows at 30 yd to compute exact broadhead divergence."
             }
 
             return PaperTuneDiagnosis(

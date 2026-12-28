@@ -47,8 +47,7 @@ fun ProPaywallSheet(
     onToggleProPreview: (Boolean) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val context = LocalContext.current
-    val activity = context as? Activity
+    val activity = LocalContext.current as? Activity
 
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
@@ -60,38 +59,14 @@ fun ProPaywallSheet(
                 .testTag("sheet_pro_paywall"),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(
-                text = stringResource(R.string.paywall_title),
-                style = MaterialTheme.typography.headlineSmall,
-            )
+            Text(text = stringResource(R.string.paywall_title), style = MaterialTheme.typography.headlineSmall)
             Text(
                 text = stringResource(R.string.paywall_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
-            val features = listOf(
-                R.string.paywall_feat_ai,
-                R.string.paywall_feat_pdf,
-                R.string.paywall_feat_sync,
-                R.string.paywall_feat_cold,
-            )
-            features.forEach { resId ->
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.CheckCircle,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                    )
-                    Text(
-                        text = stringResource(resId),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
-            }
+            PaywallFeaturesList()
 
             if (billingState.hasPendingPurchase) {
                 Text(
@@ -103,8 +78,7 @@ fun ProPaywallSheet(
 
             PlanOptionCard(
                 title = stringResource(R.string.plan_yearly_title),
-                price = billingState.productPrices[ProPlan.YEARLY.productId]
-                    ?: ProPlan.YEARLY.fallbackPrice,
+                price = billingState.productPrices[ProPlan.YEARLY.productId] ?: ProPlan.YEARLY.fallbackPrice,
                 badge = stringResource(R.string.plan_yearly_badge),
                 highlighted = true,
                 tag = "btn_plan_yearly",
@@ -112,8 +86,7 @@ fun ProPaywallSheet(
             )
             PlanOptionCard(
                 title = stringResource(R.string.plan_monthly_title),
-                price = billingState.productPrices[ProPlan.MONTHLY.productId]
-                    ?: ProPlan.MONTHLY.fallbackPrice,
+                price = billingState.productPrices[ProPlan.MONTHLY.productId] ?: ProPlan.MONTHLY.fallbackPrice,
                 badge = null,
                 highlighted = false,
                 tag = "btn_plan_monthly",
@@ -121,8 +94,7 @@ fun ProPaywallSheet(
             )
             PlanOptionCard(
                 title = stringResource(R.string.plan_lifetime_title),
-                price = billingState.productPrices[ProPlan.LIFETIME.productId]
-                    ?: ProPlan.LIFETIME.fallbackPrice,
+                price = billingState.productPrices[ProPlan.LIFETIME.productId] ?: ProPlan.LIFETIME.fallbackPrice,
                 badge = null,
                 highlighted = false,
                 tag = "btn_plan_lifetime",
@@ -137,64 +109,90 @@ fun ProPaywallSheet(
                 )
             }
 
-            // Debug / Test Pro Preview switch for offline E2E verification
-            Card(
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                ),
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.pro_preview_label),
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-                        Text(
-                            text = if (billingState.activeTier == AppTier.PRO) {
-                                stringResource(R.string.pro_status_active)
-                            } else {
-                                stringResource(R.string.pro_status_free)
-                            },
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    Switch(
-                        checked = billingState.isProPreviewEnabled,
-                        onCheckedChange = onToggleProPreview,
-                        modifier = Modifier.testTag("switch_pro_preview"),
-                    )
-                }
-            }
+            ProPreviewSwitchCard(
+                billingState = billingState,
+                onToggleProPreview = onToggleProPreview,
+            )
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 OutlinedButton(
                     onClick = onRestorePurchases,
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_restore_purchases"),
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_restore_purchases"),
                 ) {
                     Text(text = stringResource(R.string.btn_restore_purchases))
                 }
                 TextButton(
                     onClick = onDismiss,
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_close_paywall"),
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_close_paywall"),
                 ) {
                     Text(text = stringResource(R.string.btn_close))
                 }
             }
             Spacer(modifier = Modifier.height(16.dp))
+        }
+    }
+}
+
+@Composable
+private fun PaywallFeaturesList() {
+    val features = listOf(
+        R.string.paywall_feat_ai,
+        R.string.paywall_feat_pdf,
+        R.string.paywall_feat_sync,
+        R.string.paywall_feat_cold,
+    )
+    features.forEach { resId ->
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Icon(
+                imageVector = Icons.Filled.CheckCircle,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+            )
+            Text(text = stringResource(resId), style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+}
+
+@Composable
+private fun ProPreviewSwitchCard(
+    billingState: BillingUiState,
+    onToggleProPreview: (Boolean) -> Unit,
+) {
+    Card(
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        ),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.pro_preview_label),
+                    style = MaterialTheme.typography.labelLarge,
+                )
+                Text(
+                    text = if (billingState.activeTier == AppTier.PRO) {
+                        stringResource(R.string.pro_status_active)
+                    } else {
+                        stringResource(R.string.pro_status_free)
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Switch(
+                checked = billingState.isProPreviewEnabled,
+                onCheckedChange = onToggleProPreview,
+                modifier = Modifier.testTag("switch_pro_preview"),
+            )
         }
     }
 }
@@ -248,9 +246,7 @@ private fun PlanOptionCard(
             }
             Button(
                 onClick = onClick,
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .testTag(tag),
+                modifier = Modifier.heightIn(min = 48.dp).testTag(tag),
             ) {
                 Text(text = price)
             }

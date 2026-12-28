@@ -1,5 +1,6 @@
 package com.northfield.nocktune.ui.screens
 
+import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -30,13 +31,12 @@ import com.northfield.nocktune.R
 import com.northfield.nocktune.domain.BowInput
 import com.northfield.nocktune.ui.WorkbenchUiState
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun GarageScreen(
     state: WorkbenchUiState,
     onOpenAiCoach: () -> Unit,
     onOpenPaywall: () -> Unit,
-    onSignInGoogle: (android.content.Context) -> Unit,
+    onSignInGoogle: (Context) -> Unit,
     onSignOut: () -> Unit,
     onSyncCloud: () -> Unit,
     onExportBackupJson: () -> Unit,
@@ -49,279 +49,243 @@ fun GarageScreen(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val colors = MaterialTheme.colorScheme
 
     LazyColumn(
-        modifier = modifier
-            .fillMaxSize()
-            .testTag("screen_garage"),
+        modifier = modifier.fillMaxSize().testTag("screen_garage"),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text(
-                text = stringResource(R.string.garage_title),
-                style = MaterialTheme.typography.headlineSmall,
+            Text(text = stringResource(R.string.garage_title), style = MaterialTheme.typography.headlineSmall)
+        }
+        item {
+            ProMembershipCard(isPro = state.isPro, onOpenPaywall = onOpenPaywall)
+        }
+        item {
+            AiCoachCard(onOpenAiCoach = onOpenAiCoach)
+        }
+        item {
+            DisplaySettingsCard(
+                outdoorContrast = state.preferences.outdoorHighContrast,
+                dynamicColor = state.preferences.dynamicColorEnabled,
+                onToggleOutdoorContrast = onToggleOutdoorContrast,
+                onToggleDynamicColor = onToggleDynamicColor,
             )
         }
-
-        // Pro Membership Card
         item {
-            Card(
-                colors = CardDefaults.cardColors(
-                    containerColor = if (state.isPro) {
-                        colors.primaryContainer
-                    } else {
-                        colors.surfaceContainer
-                    },
-                ),
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        text = if (state.isPro) {
-                            stringResource(R.string.pro_status_active)
-                        } else {
-                            stringResource(R.string.pro_status_free)
-                        },
-                        style = MaterialTheme.typography.titleMedium,
-                        color = if (state.isPro) colors.onPrimaryContainer else colors.onSurface,
-                    )
-                    Button(
-                        onClick = onOpenPaywall,
-                        modifier = Modifier
-                            .heightIn(min = 52.dp)
-                            .testTag("btn_open_paywall"),
-                    ) {
-                        Text(text = stringResource(R.string.paywall_title))
-                    }
-                }
-            }
+            CloudSyncCard(
+                state = state,
+                onSignIn = { onSignInGoogle(context) },
+                onSignOut = onSignOut,
+                onSyncCloud = onSyncCloud,
+            )
         }
-
-        // AI Paper-Tune & Broadhead Coach Card
         item {
-            Card(colors = CardDefaults.cardColors(containerColor = colors.surfaceContainerLow)) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.garage_ai_card_title),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    Text(
-                        text = stringResource(R.string.garage_ai_card_desc),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = colors.onSurfaceVariant,
-                    )
-                    Button(
-                        onClick = onOpenAiCoach,
-                        modifier = Modifier
-                            .heightIn(min = 52.dp)
-                            .testTag("btn_garage_ai_coach"),
-                    ) {
-                        Text(text = stringResource(R.string.btn_open_ai_coach))
-                    }
-                }
-            }
+            LocalBackupCard(onExportBackupJson = onExportBackupJson, onImportBackupJson = onImportBackupJson)
         }
-
-        // Display & Field Contrast Settings
-        item {
-            Card(colors = CardDefaults.cardColors(containerColor = colors.surfaceContainerLow)) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.garage_display_title),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.toggle_outdoor_contrast),
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.weight(1f),
-                        )
-                        Switch(
-                            checked = state.preferences.outdoorHighContrast,
-                            onCheckedChange = onToggleOutdoorContrast,
-                            modifier = Modifier.testTag("switch_outdoor_contrast"),
-                        )
-                    }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.toggle_dynamic_color),
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.weight(1f),
-                        )
-                        Switch(
-                            checked = state.preferences.dynamicColorEnabled,
-                            onCheckedChange = onToggleDynamicColor,
-                            modifier = Modifier.testTag("switch_dynamic_color"),
-                        )
-                    }
-                }
-            }
-        }
-
-        // Optional Cloud Backup & Sync
-        item {
-            Card(colors = CardDefaults.cardColors(containerColor = colors.surfaceContainerLow)) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.garage_sync_title),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    Text(
-                        text = if (state.cloudSync.isSignedIn) {
-                            stringResource(
-                                R.string.garage_sync_signed_in,
-                                state.cloudSync.userEmail ?: state.cloudSync.userUid.orEmpty(),
-                            )
-                        } else {
-                            stringResource(R.string.garage_sync_desc_off)
-                        },
-                        style = MaterialTheme.typography.bodySmall,
-                        color = colors.onSurfaceVariant,
-                    )
-                    if (!state.cloudSync.lastMessage.isNullOrBlank()) {
-                        Text(
-                            text = state.cloudSync.lastMessage,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = colors.primary,
-                        )
-                    }
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        if (!state.cloudSync.isSignedIn) {
-                            OutlinedButton(
-                                onClick = { onSignInGoogle(context) },
-                                modifier = Modifier.heightIn(min = 48.dp),
-                            ) {
-                                Text(text = stringResource(R.string.btn_google_signin))
-                            }
-                        } else {
-                            Button(
-                                onClick = onSyncCloud,
-                                modifier = Modifier.heightIn(min = 48.dp),
-                            ) {
-                                Text(text = stringResource(R.string.btn_sync_cloud))
-                            }
-                            OutlinedButton(
-                                onClick = onSignOut,
-                                modifier = Modifier.heightIn(min = 48.dp),
-                            ) {
-                                Text(text = stringResource(R.string.btn_sign_out))
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        // Local JSON Backup
-        item {
-            Card(colors = CardDefaults.cardColors(containerColor = colors.surfaceContainerLow)) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.garage_backup_title),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(
-                            onClick = onExportBackupJson,
-                            modifier = Modifier
-                                .heightIn(min = 48.dp)
-                                .testTag("btn_export_json"),
-                        ) {
-                            Text(text = stringResource(R.string.btn_export_json))
-                        }
-                        OutlinedButton(
-                            onClick = onImportBackupJson,
-                            modifier = Modifier
-                                .heightIn(min = 48.dp)
-                                .testTag("btn_import_json"),
-                        ) {
-                            Text(text = stringResource(R.string.btn_import_json))
-                        }
-                    }
-                }
-            }
-        }
-
-        // Bow Setups List
         item {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Text(
-                    text = stringResource(R.string.garage_bows_title),
-                    style = MaterialTheme.typography.titleMedium,
-                )
+                Text(text = stringResource(R.string.garage_bows_title), style = MaterialTheme.typography.titleMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(
-                        onClick = onEditActiveBow,
-                        modifier = Modifier.heightIn(min = 48.dp),
-                    ) {
+                    OutlinedButton(onClick = onEditActiveBow, modifier = Modifier.heightIn(min = 48.dp)) {
                         Text(text = stringResource(R.string.btn_edit_bow))
                     }
-                    Button(
-                        onClick = onAddBow,
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_add_bow"),
-                    ) {
+                    Button(onClick = onAddBow, modifier = Modifier.heightIn(min = 48.dp).testTag("btn_add_bow")) {
                         Text(text = stringResource(R.string.btn_add_bow))
                     }
                 }
             }
         }
-
         items(state.bows, key = { it.id }) { bow ->
-            val selected = bow.id == state.activeBow.id
-            Card(
-                onClick = { onSelectBow(bow) },
-                colors = CardDefaults.cardColors(
-                    containerColor = if (selected) colors.primaryContainer else colors.surfaceContainerLow,
-                ),
+            BowSetupRow(bow = bow, selected = bow.id == state.activeBow.id, onSelectBow = onSelectBow)
+        }
+    }
+}
+
+@Composable
+private fun ProMembershipCard(isPro: Boolean, onOpenPaywall: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Card(
+        colors = CardDefaults.cardColors(
+            containerColor = if (isPro) colors.primaryContainer else colors.surfaceContainer,
+        ),
+    ) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                text = stringResource(if (isPro) R.string.pro_status_active else R.string.pro_status_free),
+                style = MaterialTheme.typography.titleMedium,
+                color = if (isPro) colors.onPrimaryContainer else colors.onSurface,
+            )
+            Button(onClick = onOpenPaywall, modifier = Modifier.heightIn(min = 52.dp).testTag("btn_open_paywall")) {
+                Text(text = stringResource(R.string.paywall_title))
+            }
+        }
+    }
+}
+
+@Composable
+private fun AiCoachCard(onOpenAiCoach: () -> Unit) {
+    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(text = stringResource(R.string.garage_ai_card_title), style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = stringResource(R.string.garage_ai_card_desc),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Button(onClick = onOpenAiCoach, modifier = Modifier.heightIn(min = 52.dp).testTag("btn_garage_ai_coach")) {
+                Text(text = stringResource(R.string.btn_open_ai_coach))
+            }
+        }
+    }
+}
+
+@Composable
+private fun DisplaySettingsCard(
+    outdoorContrast: Boolean,
+    dynamicColor: Boolean,
+    onToggleOutdoorContrast: (Boolean) -> Unit,
+    onToggleDynamicColor: (Boolean) -> Unit,
+) {
+    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(text = stringResource(R.string.garage_display_title), style = MaterialTheme.typography.titleMedium)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(2.dp),
-                ) {
-                    Text(
-                        text = bow.name,
-                        style = MaterialTheme.typography.titleSmall,
-                        color = if (selected) colors.onPrimaryContainer else colors.onSurface,
+                Text(
+                    text = stringResource(R.string.toggle_outdoor_contrast),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.weight(1f),
+                )
+                Switch(
+                    checked = outdoorContrast,
+                    onCheckedChange = onToggleOutdoorContrast,
+                    modifier = Modifier.testTag("switch_outdoor_contrast"),
+                )
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(
+                    text = stringResource(R.string.toggle_dynamic_color),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.weight(1f),
+                )
+                Switch(
+                    checked = dynamicColor,
+                    onCheckedChange = onToggleDynamicColor,
+                    modifier = Modifier.testTag("switch_dynamic_color"),
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CloudSyncCard(
+    state: WorkbenchUiState,
+    onSignIn: () -> Unit,
+    onSignOut: () -> Unit,
+    onSyncCloud: () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Card(colors = CardDefaults.cardColors(containerColor = colors.surfaceContainerLow)) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(text = stringResource(R.string.garage_sync_title), style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = if (state.cloudSync.isSignedIn) {
+                    stringResource(
+                        R.string.garage_sync_signed_in,
+                        state.cloudSync.userEmail ?: state.cloudSync.userUid.orEmpty(),
                     )
-                    Text(
-                        text = "${bow.bowType.name} · ${bow.drawWeightLbs} lbs @ ${bow.drawLengthIn}\" · ${bow.iboSpeedFps} fps",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = if (selected) colors.onPrimaryContainer else colors.onSurfaceVariant,
-                    )
+                } else {
+                    stringResource(R.string.garage_sync_desc_off)
+                },
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.onSurfaceVariant,
+            )
+            if (!state.cloudSync.lastMessage.isNullOrBlank()) {
+                Text(text = state.cloudSync.lastMessage, style = MaterialTheme.typography.bodySmall, color = colors.primary)
+            }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (!state.cloudSync.isSignedIn) {
+                    OutlinedButton(onClick = onSignIn, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Text(text = stringResource(R.string.btn_google_signin))
+                    }
+                } else {
+                    Button(onClick = onSyncCloud, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Text(text = stringResource(R.string.btn_sync_cloud))
+                    }
+                    OutlinedButton(onClick = onSignOut, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Text(text = stringResource(R.string.btn_sign_out))
+                    }
                 }
             }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun LocalBackupCard(
+    onExportBackupJson: () -> Unit,
+    onImportBackupJson: () -> Unit,
+) {
+    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(text = stringResource(R.string.garage_backup_title), style = MaterialTheme.typography.titleMedium)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(
+                    onClick = onExportBackupJson,
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_export_json"),
+                ) {
+                    Text(text = stringResource(R.string.btn_export_json))
+                }
+                OutlinedButton(
+                    onClick = onImportBackupJson,
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_import_json"),
+                ) {
+                    Text(text = stringResource(R.string.btn_import_json))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun BowSetupRow(
+    bow: BowInput,
+    selected: Boolean,
+    onSelectBow: (BowInput) -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Card(
+        onClick = { onSelectBow(bow) },
+        colors = CardDefaults.cardColors(
+            containerColor = if (selected) colors.primaryContainer else colors.surfaceContainerLow,
+        ),
+    ) {
+        Column(modifier = Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                text = bow.name,
+                style = MaterialTheme.typography.titleSmall,
+                color = if (selected) colors.onPrimaryContainer else colors.onSurface,
+            )
+            Text(
+                text = "${bow.bowType.name} · ${bow.drawWeightLbs} lbs @ ${bow.drawLengthIn}\" · ${bow.iboSpeedFps} fps",
+                style = MaterialTheme.typography.bodySmall,
+                color = if (selected) colors.onPrimaryContainer else colors.onSurfaceVariant,
+            )
         }
     }
 }

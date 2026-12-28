@@ -51,6 +51,13 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+enum class NockTuneStation(val route: String) {
+    ARROW_LAB("arrow_lab"),
+    TARGET_PLOTTER("target_plotter"),
+    SIGHT_STUDIO("sight_studio"),
+    GARAGE("garage"),
+}
+
 data class WorkbenchUiState(
     val bows: List<BowInput> = defaultBows(),
     val activeBow: BowInput = defaultBows().first(),
@@ -593,9 +600,10 @@ class NockTuneViewModel @JvmOverloads constructor(
         val app = getApplication<Application>()
         viewModelScope.launch(Dispatchers.IO) {
             val outcome = runCatching {
-                val bytes = app.contentResolver.openInputStream(uri)?.use { stream ->
-                    stream.readBytes()
-                } ?: throw IllegalStateException("Cannot read selected file")
+                val stream = checkNotNull(app.contentResolver.openInputStream(uri)) {
+                    "Cannot read selected file"
+                }
+                val bytes = stream.use { it.readBytes() }
                 val payload = CsvSanitizer.decodeBackupJson(bytes).getOrThrow()
                 dao.upsertBows(payload.bows.map { BowSetupEntity.fromDomain(it) })
                 dao.upsertArrows(payload.arrows.map { ArrowBuildEntity.fromDomain(it) })

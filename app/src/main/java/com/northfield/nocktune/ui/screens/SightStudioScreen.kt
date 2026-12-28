@@ -36,6 +36,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.northfield.nocktune.R
 import com.northfield.nocktune.domain.ColdWeatherPreset
+import com.northfield.nocktune.domain.SightAnchorConfig
+import com.northfield.nocktune.domain.SightTickMark
 import com.northfield.nocktune.ui.WorkbenchUiState
 import com.northfield.nocktune.ui.components.SightTapeScaleCanvas
 import java.util.Locale
@@ -51,183 +53,35 @@ fun SightStudioScreen(
 ) {
     val anchor = state.sightAnchor
     val colors = MaterialTheme.colorScheme
-    val unitLabel = if (anchor.unitIsMeters) {
-        stringResource(R.string.unit_m)
-    } else {
-        stringResource(R.string.unit_yd)
-    }
+    val unitLabel = stringResource(if (anchor.unitIsMeters) R.string.unit_m else R.string.unit_yd)
 
     LazyColumn(
-        modifier = modifier
-            .fillMaxSize()
-            .testTag("screen_sight_studio"),
+        modifier = modifier.fillMaxSize().testTag("screen_sight_studio"),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text(
-                text = stringResource(R.string.sight_studio_title),
-                style = MaterialTheme.typography.headlineSmall,
-            )
+            Text(text = stringResource(R.string.sight_studio_title), style = MaterialTheme.typography.headlineSmall)
         }
-
         item {
-            SightTapeScaleCanvas(
-                ticks = state.sightTicks,
-                unitLabel = unitLabel,
-            )
+            SightTapeScaleCanvas(ticks = state.sightTicks, unitLabel = unitLabel)
         }
-
         item {
-            Card(colors = CardDefaults.cardColors(containerColor = colors.surfaceContainerLow)) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(
-                            selected = !anchor.unitIsMeters,
-                            onClick = {
-                                onUpdateCalibration(
-                                    anchor.mark20YdMm,
-                                    anchor.mark60YdMm,
-                                    false,
-                                    anchor.coldPreset,
-                                    anchor.coldDropEnabled,
-                                )
-                            },
-                            label = { Text(stringResource(R.string.sight_unit_yards)) },
-                            modifier = Modifier.testTag("chip_unit_yards"),
-                        )
-                        FilterChip(
-                            selected = anchor.unitIsMeters,
-                            onClick = {
-                                onUpdateCalibration(
-                                    anchor.mark20YdMm,
-                                    anchor.mark60YdMm,
-                                    true,
-                                    anchor.coldPreset,
-                                    anchor.coldDropEnabled,
-                                )
-                            },
-                            label = { Text(stringResource(R.string.sight_unit_meters)) },
-                            modifier = Modifier.testTag("chip_unit_meters"),
-                        )
-                    }
-
-                    AnchorStepper(
-                        label = stringResource(
-                            if (anchor.unitIsMeters) R.string.sight_anchor_18m else R.string.sight_anchor_20yd,
-                        ),
-                        valueMm = anchor.mark20YdMm,
-                        minusTag = "btn_anchor20_minus",
-                        plusTag = "btn_anchor20_plus",
-                        onDelta = { delta ->
-                            onUpdateCalibration(
-                                anchor.mark20YdMm + delta,
-                                anchor.mark60YdMm,
-                                anchor.unitIsMeters,
-                                anchor.coldPreset,
-                                anchor.coldDropEnabled,
-                            )
-                        },
-                    )
-
-                    AnchorStepper(
-                        label = stringResource(
-                            if (anchor.unitIsMeters) R.string.sight_anchor_55m else R.string.sight_anchor_60yd,
-                        ),
-                        valueMm = anchor.mark60YdMm,
-                        minusTag = "btn_anchor60_minus",
-                        plusTag = "btn_anchor60_plus",
-                        onDelta = { delta ->
-                            onUpdateCalibration(
-                                anchor.mark20YdMm,
-                                anchor.mark60YdMm + delta,
-                                anchor.unitIsMeters,
-                                anchor.coldPreset,
-                                anchor.coldDropEnabled,
-                            )
-                        },
-                    )
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.sight_cold_drop),
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.weight(1f),
-                        )
-                        Switch(
-                            checked = anchor.coldDropEnabled,
-                            onCheckedChange = { enabled ->
-                                onUpdateCalibration(
-                                    anchor.mark20YdMm,
-                                    anchor.mark60YdMm,
-                                    anchor.unitIsMeters,
-                                    anchor.coldPreset,
-                                    enabled,
-                                )
-                            },
-                            modifier = Modifier.testTag("switch_cold_drop"),
-                        )
-                    }
-
-                    if (anchor.coldDropEnabled) {
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            ColdWeatherPreset.entries.forEach { preset ->
-                                val resId = when (preset) {
-                                    ColdWeatherPreset.STANDARD_70F -> R.string.cold_preset_70
-                                    ColdWeatherPreset.CHILLY_40F -> R.string.cold_preset_40
-                                    ColdWeatherPreset.FREEZING_15F -> R.string.cold_preset_15
-                                }
-                                FilterChip(
-                                    selected = anchor.coldPreset == preset,
-                                    onClick = {
-                                        onUpdateCalibration(
-                                            anchor.mark20YdMm,
-                                            anchor.mark60YdMm,
-                                            anchor.unitIsMeters,
-                                            preset,
-                                            true,
-                                        )
-                                    },
-                                    label = { Text(stringResource(resId)) },
-                                )
-                            }
-                        }
-                    }
-                }
-            }
+            CalibrationControlsCard(anchor = anchor, onUpdateCalibration = onUpdateCalibration)
         }
-
         item {
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Button(
-                    onClick = onPrintPdf,
-                    modifier = Modifier
-                        .heightIn(min = 52.dp)
-                        .testTag("btn_print_pdf"),
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.Print,
-                        contentDescription = null,
-                        modifier = Modifier.padding(end = 6.dp),
-                    )
+                Button(onClick = onPrintPdf, modifier = Modifier.heightIn(min = 52.dp).testTag("btn_print_pdf")) {
+                    Icon(imageVector = Icons.Filled.Print, contentDescription = null, modifier = Modifier.padding(end = 6.dp))
                     Text(text = stringResource(R.string.btn_print_pdf))
                 }
                 OutlinedButton(
                     onClick = onExportTapeCsv,
-                    modifier = Modifier
-                        .heightIn(min = 52.dp)
-                        .testTag("btn_export_tape_csv"),
+                    modifier = Modifier.heightIn(min = 52.dp).testTag("btn_export_tape_csv"),
                 ) {
                     Text(text = stringResource(R.string.btn_export_tape_csv))
                 }
@@ -241,61 +95,153 @@ fun SightStudioScreen(
                 )
             }
         }
-
         item {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 8.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Text(
-                    text = stringResource(R.string.tape_col_dist),
-                    style = MaterialTheme.typography.labelLarge,
-                    modifier = Modifier.weight(1f),
-                )
-                Text(
-                    text = stringResource(R.string.tape_col_drop),
-                    style = MaterialTheme.typography.labelLarge,
-                    modifier = Modifier.weight(1f),
-                )
-                Text(
-                    text = stringResource(R.string.tape_col_gap),
-                    style = MaterialTheme.typography.labelLarge,
-                    modifier = Modifier.weight(1f),
-                )
-            }
-            HorizontalDivider(modifier = Modifier.padding(top = 4.dp))
+            SightTableHeader()
         }
-
-        items(state.sightTicks.filter { it.distance % 5 == 0 || it.distance == state.sightTicks.first().distance }) { tick ->
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 6.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Text(
-                    text = "${tick.distance} $unitLabel",
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = if (tick.distance % 10 == 0) FontWeight.Bold else FontWeight.Normal,
-                    modifier = Modifier.weight(1f),
-                )
-                Text(
-                    text = String.format(Locale.US, "%.1f", tick.dropFromAnchorMm),
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.weight(1f),
-                )
-                Text(
-                    text = "+${String.format(Locale.US, "%.2f", tick.gapFromPrevMm)}",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.onSurfaceVariant,
-                    modifier = Modifier.weight(1f),
-                )
-            }
-            HorizontalDivider(color = colors.outlineVariant)
+        val visibleTicks = state.sightTicks.filter {
+            it.distance % 5 == 0 || it.distance == state.sightTicks.first().distance
+        }
+        items(visibleTicks) { tick ->
+            SightTickRow(tick = tick, unitLabel = unitLabel)
         }
     }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CalibrationControlsCard(
+    anchor: SightAnchorConfig,
+    onUpdateCalibration: (Double, Double, Boolean, ColdWeatherPreset, Boolean) -> Unit,
+) {
+    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(
+                    selected = !anchor.unitIsMeters,
+                    onClick = {
+                        onUpdateCalibration(anchor.mark20YdMm, anchor.mark60YdMm, false, anchor.coldPreset, anchor.coldDropEnabled)
+                    },
+                    label = { Text(stringResource(R.string.sight_unit_yards)) },
+                    modifier = Modifier.testTag("chip_unit_yards"),
+                )
+                FilterChip(
+                    selected = anchor.unitIsMeters,
+                    onClick = {
+                        onUpdateCalibration(anchor.mark20YdMm, anchor.mark60YdMm, true, anchor.coldPreset, anchor.coldDropEnabled)
+                    },
+                    label = { Text(stringResource(R.string.sight_unit_meters)) },
+                    modifier = Modifier.testTag("chip_unit_meters"),
+                )
+            }
+
+            AnchorStepper(
+                label = stringResource(if (anchor.unitIsMeters) R.string.sight_anchor_18m else R.string.sight_anchor_20yd),
+                valueMm = anchor.mark20YdMm,
+                minusTag = "btn_anchor20_minus",
+                plusTag = "btn_anchor20_plus",
+                onDelta = { delta ->
+                    onUpdateCalibration(
+                        anchor.mark20YdMm + delta,
+                        anchor.mark60YdMm,
+                        anchor.unitIsMeters,
+                        anchor.coldPreset,
+                        anchor.coldDropEnabled,
+                    )
+                },
+            )
+
+            AnchorStepper(
+                label = stringResource(if (anchor.unitIsMeters) R.string.sight_anchor_55m else R.string.sight_anchor_60yd),
+                valueMm = anchor.mark60YdMm,
+                minusTag = "btn_anchor60_minus",
+                plusTag = "btn_anchor60_plus",
+                onDelta = { delta ->
+                    onUpdateCalibration(
+                        anchor.mark20YdMm,
+                        anchor.mark60YdMm + delta,
+                        anchor.unitIsMeters,
+                        anchor.coldPreset,
+                        anchor.coldDropEnabled,
+                    )
+                },
+            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(
+                    text = stringResource(R.string.sight_cold_drop),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.weight(1f),
+                )
+                Switch(
+                    checked = anchor.coldDropEnabled,
+                    onCheckedChange = { enabled ->
+                        onUpdateCalibration(anchor.mark20YdMm, anchor.mark60YdMm, anchor.unitIsMeters, anchor.coldPreset, enabled)
+                    },
+                    modifier = Modifier.testTag("switch_cold_drop"),
+                )
+            }
+
+            if (anchor.coldDropEnabled) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ColdWeatherPreset.entries.forEach { preset ->
+                        val resId = when (preset) {
+                            ColdWeatherPreset.STANDARD_70F -> R.string.cold_preset_70
+                            ColdWeatherPreset.CHILLY_40F -> R.string.cold_preset_40
+                            ColdWeatherPreset.FREEZING_15F -> R.string.cold_preset_15
+                        }
+                        FilterChip(
+                            selected = anchor.coldPreset == preset,
+                            onClick = {
+                                onUpdateCalibration(anchor.mark20YdMm, anchor.mark60YdMm, anchor.unitIsMeters, preset, true)
+                            },
+                            label = { Text(stringResource(resId)) },
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SightTableHeader() {
+    Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+        Text(text = stringResource(R.string.tape_col_dist), style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
+        Text(text = stringResource(R.string.tape_col_drop), style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
+        Text(text = stringResource(R.string.tape_col_gap), style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
+    }
+    HorizontalDivider(modifier = Modifier.padding(top = 4.dp))
+}
+
+@Composable
+private fun SightTickRow(tick: SightTickMark, unitLabel: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Text(
+            text = "${tick.distance} $unitLabel",
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = if (tick.distance % 10 == 0) FontWeight.Bold else FontWeight.Normal,
+            modifier = Modifier.weight(1f),
+        )
+        Text(
+            text = String.format(Locale.US, "%.1f", tick.dropFromAnchorMm),
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.weight(1f),
+        )
+        Text(
+            text = "+${String.format(Locale.US, "%.2f", tick.gapFromPrevMm)}",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.weight(1f),
+        )
+    }
+    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 }
 
 @Composable
@@ -320,20 +266,10 @@ private fun AnchorStepper(
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilledTonalIconButton(
-                onClick = { onDelta(-2.0) },
-                modifier = Modifier
-                    .heightIn(min = 52.dp)
-                    .testTag(minusTag),
-            ) {
+            FilledTonalIconButton(onClick = { onDelta(-2.0) }, modifier = Modifier.heightIn(min = 52.dp).testTag(minusTag)) {
                 Icon(Icons.Filled.Remove, contentDescription = label)
             }
-            FilledTonalIconButton(
-                onClick = { onDelta(2.0) },
-                modifier = Modifier
-                    .heightIn(min = 52.dp)
-                    .testTag(plusTag),
-            ) {
+            FilledTonalIconButton(onClick = { onDelta(2.0) }, modifier = Modifier.heightIn(min = 52.dp).testTag(plusTag)) {
                 Icon(Icons.Filled.Add, contentDescription = label)
             }
         }
