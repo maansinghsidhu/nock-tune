@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NockTune</string>
+    <string name="widget_name">NockTune Rig Card</string>
+    <string name="widget_rig_header">%1$s</string>
+    <string name="widget_arrow_summary">%1$s gr · %2$s%% FOC · %3$s</string>
+    <string name="widget_sight_marks">%1$s marks: 20=%2$s · 40=%3$s · 60=%4$s mm</string>
+
+    <string name="tile_outdoor_contrast">Sun Contrast</string>
+    <string name="shortcut_arrow_lab">Arrow Lab</string>
+    <string name="shortcut_target_plotter">Target Plotter</string>
+    <string name="shortcut_sight_studio">Sight Tape</string>
+
+    <string name="nav_arrow_lab">Arrow Lab</string>
+    <string name="nav_target_plotter">Target</string>
+    <string name="nav_sight_studio">Sight Tape</string>
+    <string name="nav_garage">Garage</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">FREE</string>
+    <string name="cd_toggle_sun_mode">Toggle outdoor high-contrast sun mode</string>
+    <string name="cd_switch_bow">Switch active bow rig</string>
+    <string name="cd_upgrade_pro">Upgrade to NockTune Pro</string>
+
+    <string name="arrow_lab_title">Arrow FOC &amp; Spine Workbench</string>
+    <string name="balance_beam_title">Live Arrow Balance Beam</string>
+    <string name="beam_nock_label">NOCK</string>
+    <string name="beam_midpoint_label">L/2</string>
+    <string name="beam_point_label">POINT</string>
+    <string name="metric_foc" formatted="false">% FOC</string>
+    <string name="metric_total_gr">Total Weight</string>
+    <string name="metric_est_fps">Est. Speed</string>
+    <string name="metric_ke">Kinetic Energy</string>
+    <string name="metric_momentum">Momentum</string>
+    <string name="metric_gpp">GPP</string>
+    <string name="metric_spine_match">Spine Match</string>
+    <string name="unit_gr">gr</string>
+    <string name="unit_fps">fps</string>
+    <string name="unit_ftlb">ft·lb</string>
+    <string name="unit_slug_fts">slug·ft/s</string>
+    <string name="unit_in">in</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_lbs">lbs</string>
+    <string name="unit_yd">yd</string>
+    <string name="unit_m">m</string>
+
+    <string name="foc_zone_under" formatted="false">Under-FOC (&lt;8%)</string>
+    <string name="foc_zone_target" formatted="false">Target FOC (8–12%)</string>
+    <string name="foc_zone_hunting" formatted="false">Hunting FOC (12–18%)</string>
+    <string name="foc_zone_extreme" formatted="false">Extreme FOC (&gt;18%)</string>
+
+    <string name="spine_stiff">Stiff (%1$d rec)</string>
+    <string name="spine_optimal">Optimal (%1$d rec)</string>
+    <string name="spine_weak">Weak (%1$d rec)</string>
+
+    <string name="label_arrow_name">Arrow Build Name</string>
+    <string name="label_shaft_length">Shaft Length (in)</string>
+    <string name="label_shaft_gpi">Shaft GPI (gr/in)</string>
+    <string name="label_shaft_spine">Static Spine</string>
+    <string name="label_point_grains">Point / Broadhead (gr)</string>
+    <string name="label_insert_grains">Insert / Outsert (gr)</string>
+    <string name="label_vanes_grains">Vanes (gr)</string>
+    <string name="label_nock_grains">Nock &amp; Wrap (gr)</string>
+    <string name="label_auto_balance">Auto-compute balance from components</string>
+    <string name="label_manual_balance">Measured Balance from Nock (in)</string>
+    <string name="label_draw_weight">Bow Draw Weight (lbs)</string>
+    <string name="label_draw_length">Draw Length (in)</string>
+    <string name="label_ibo_speed">IBO Speed (fps)</string>
+
+    <string name="btn_save_arrow">Save Build</string>
+    <string name="btn_save_copy">Save Copy</string>
+    <string name="btn_compare_builds">Compare Builds</string>
+    <string name="btn_export_csv">Export CSV</string>
+    <string name="saved_builds_title">Saved Arrow Builds</string>
+    <string name="empty_builds_title">No custom arrow builds yet</string>
+    <string name="empty_builds_body">Dial in shaft length, point weight, and spine above, then tap Save Build to compare recipes.</string>
+
+    <string name="target_title">Interactive Target-Face Plotter</string>
+    <string name="face_wa_10">WA 10-Ring</string>
+    <string name="face_nfaa_5">NFAA 5-Spot</string>
+    <string name="face_vegas_3">3-Ring Vegas</string>
+    <string name="target_distance_label">Range: %1$d %2$s</string>
+    <string name="target_zoom_label">Zoom: %1$sx</string>
+    <string name="btn_reset_zoom">Reset View</string>
+    <string name="btn_undo_shot">Undo Shot</string>
+    <string name="btn_clear_shots">Clear</string>
+    <string name="btn_save_session">Save Session</string>
+    <string name="btn_open_ai_coach">AI Tear Coach</string>
+    <string name="target_hint_tap">Tap target face to plot arrow or use reticle buttons</string>
+    <string name="btn_plot_center">Plot Center</string>
+    <string name="cd_nudge_up">Nudge reticle up</string>
+    <string name="cd_nudge_down">Nudge reticle down</string>
+    <string name="cd_nudge_left">Nudge reticle left</string>
+    <string name="cd_nudge_right">Nudge reticle right</string>
+
+    <string name="stat_shots">Shots</string>
+    <string name="stat_score">Score</string>
+    <string name="stat_mean_radius">Mean Radius</string>
+    <string name="stat_cep50" formatted="false">CEP 50%</string>
+    <string name="stat_extreme_spread">Max Spread</string>
+    <string name="sight_correction_title">Virtual Sight Click Shift</string>
+    <string name="sight_click_right">Right %1$d clicks</string>
+    <string name="sight_click_left">Left %1$d clicks</string>
+    <string name="sight_click_up">Up %1$d clicks</string>
+    <string name="sight_click_down">Down %1$d clicks</string>
+    <string name="sight_centered">Group centered on X-ring</string>
+    <string name="sessions_history_title">Saved Target Sessions</string>
+    <string name="session_row_title">%1$d yd · %2$d shots · %3$d pts</string>
+    <string name="session_row_metrics">MR %1$s\" · ES %2$s\"</string>
+    <string name="empty_sessions_title">No target sessions saved</string>
+    <string name="empty_sessions_body">Plot at least one arrow impact on the target face above and press Save Session.</string>
+
+    <string name="sight_studio_title">1:1 Scale-Locked Sight Tape Studio</string>
+    <string name="sight_anchor_20yd">20 yd Pin Mark (mm)</string>
+    <string name="sight_anchor_60yd">60 yd Pin Mark (mm)</string>
+    <string name="sight_anchor_18m">18 m Pin Mark (mm)</string>
+    <string name="sight_anchor_55m">55 m Pin Mark (mm)</string>
+    <string name="sight_unit_yards">Yards (20–100)</string>
+    <string name="sight_unit_meters">Meters (18–90)</string>
+    <string name="sight_housing_curve">Housing Curvature Compensation</string>
+    <string name="sight_cold_drop">Cold-Weather Velocity Drop (Pro)</string>
+    <string name="cold_preset_70">Standard 70°F</string>
+    <string name="cold_preset_40">Chilly 40°F</string>
+    <string name="cold_preset_15">Freezing 15°F</string>
+    <string name="calibration_ruler_title">Physical Calibration Check (50 mm / 2.00 in)</string>
+    <string name="btn_print_pdf">Print 1:1 Sight Tape PDF</string>
+    <string name="btn_export_tape_csv">Export Tape CSV</string>
+    <string name="pro_lock_print_note">Pro unlocks 1:1 DPI-calibrated PrintManager PDF sheets and cold-weather drop presets.</string>
+    <string name="tape_col_dist">Dist</string>
+    <string name="tape_col_drop">Drop (mm)</string>
+    <string name="tape_col_gap">Step (mm)</string>
+
+    <string name="garage_title">Garage, AI Coach &amp; Cloud Sync</string>
+    <string name="garage_ai_card_title">Paper-Tune &amp; Broadhead AI Coach</string>
+    <string name="garage_ai_card_desc">Inspect paper tear photos or target groups with Gemini 2.5 Flash for exact rest and cam adjustments.</string>
+    <string name="garage_sync_title">Multi-Device Cloud Sync</string>
+    <string name="garage_sync_desc_off" formatted="false">Works 100% offline. Optional Google Sign-In backs up bow setups, arrow builds, and sessions.</string>
+    <string name="garage_sync_signed_in">Signed in as %1$s</string>
+    <string name="btn_google_signin">Sign in with Google</string>
+    <string name="btn_sign_out">Sign Out</string>
+    <string name="btn_sync_cloud">Sync Cloud Backup</string>
+    <string name="garage_backup_title">Local JSON Backup</string>
+    <string name="btn_export_json">Export JSON</string>
+    <string name="btn_import_json">Import JSON</string>
+    <string name="garage_display_title">Field Display &amp; Theme</string>
+    <string name="toggle_outdoor_contrast">Outdoor High-Contrast Sun Mode</string>
+    <string name="toggle_dynamic_color">Material You Dynamic Color</string>
+    <string name="garage_bows_title">Bow Setups</string>
+    <string name="btn_add_bow">New Bow</string>
+    <string name="btn_edit_bow">Edit Active Bow</string>
+
+    <string name="paywall_title">Upgrade to NockTune Pro</string>
+    <string name="paywall_subtitle">Precision field tools with zero ads and offline reliability.</string>
+    <string name="paywall_feat_ai">Gemini 2.5 AI Paper-Tune &amp; Broadhead Coach</string>
+    <string name="paywall_feat_pdf">1:1 Scale-Locked PrintManager Sight Tape PDF</string>
+    <string name="paywall_feat_sync">Cloud Multi-Bow Backup &amp; Build Comparisons</string>
+    <string name="paywall_feat_cold">Cold-Weather Velocity Drop &amp; Unlimited Rounds</string>
+    <string name="plan_monthly_title">Monthly Pro</string>
+    <string name="plan_yearly_title">Annual Pro</string>
+    <string name="plan_yearly_badge">BEST VALUE</string>
+    <string name="plan_lifetime_title">Lifetime Unlock</string>
+    <string name="btn_restore_purchases">Restore Purchases</string>
+    <string name="btn_close">Close</string>
+    <string name="pro_preview_label">Debug / Test Pro Preview (Offline QA)</string>
+    <string name="pro_status_active">NockTune Pro Active</string>
+    <string name="pro_status_free">Free Tier Active</string>
+    <string name="pro_pending_msg">Purchase pending Play Store confirmation</string>
+
+    <string name="ai_sheet_title">Paper-Tune &amp; Broadhead Coach</string>
+    <string name="ai_pick_photo">Pick Tear / Target Photo</string>
+    <string name="ai_photo_attached">Photo attached</string>
+    <string name="ai_select_pattern">Select Paper Tear or Group Pattern</string>
+    <string name="pattern_nock_high">Nock High</string>
+    <string name="pattern_nock_low">Nock Low</string>
+    <string name="pattern_nock_left">Nock Left</string>
+    <string name="pattern_nock_right">Nock Right</string>
+    <string name="pattern_bullet">Bullet Hole</string>
+    <string name="btn_run_ai_coach">Diagnose Tear &amp; Tune</string>
+    <string name="ai_running">Analyzing tear &amp; ballistics…</string>
+    <string name="ai_rest_label">Rest &amp; Nock Adjustment</string>
+    <string name="ai_cam_label">Cam Lean &amp; Brace Guidance</string>
+    <string name="ai_broadhead_label">Broadhead Group Bias</string>
+    <string name="ai_source_offline">Offline Ballistic Rule Engine</string>
+    <string name="ai_source_gemini">Gemini 2.5 Flash Live</string>
+
+    <string name="compare_title">Compare Arrow Builds</string>
+    <string name="bow_editor_title">Configure Bow Setup</string>
+    <string name="bow_name_label">Bow Name</string>
+    <string name="bow_type_compound">Compound</string>
+    <string name="bow_type_recurve">Recurve</string>
+    <string name="bow_type_longbow">Longbow</string>
+    <string name="bow_brace_label">Brace Height (in)</string>
+    <string name="bow_sight_radius_label">Sight Radius (in)</string>
+    <string name="bow_clicks_label">Sight Clicks / in @ 20 yd</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_delete">Delete</string>
+
+    <string name="msg_arrow_saved">Arrow build saved</string>
+    <string name="msg_session_saved">Target session saved</string>
+    <string name="msg_bow_saved">Bow setup saved</string>
+    <string name="msg_export_ok">Exported successfully</string>
+    <string name="msg_import_ok">Imported %1$d bows and %2$d arrows</string>
+    <string name="msg_import_failed">Import failed: %1$s</string>
+    <string name="msg_pro_required_compare">Pro required to compare 3+ builds (1 free comparison allowed)</string>
+</resources>

@@ -1,0 +1,1 @@
+Prima versione commerciale v1.0.0: Banco FOC & Spine Freccia, Plotter Interattivo Bersaglio, Studio Nastro Mirino PDF 1:1 calibrato in DPI, Widget Glance per Arco e Coach AI Paper-Tune.

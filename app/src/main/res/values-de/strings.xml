@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NockTune</string>
+    <string name="widget_name">NockTune Bogenkarte</string>
+    <string name="widget_rig_header">%1$s</string>
+    <string name="widget_arrow_summary">%1$s gr · %2$s%% FOC · %3$s</string>
+    <string name="widget_sight_marks">%1$s Marken: 20=%2$s · 40=%3$s · 60=%4$s mm</string>
+
+    <string name="tile_outdoor_contrast">Sonnenkontrast</string>
+    <string name="shortcut_arrow_lab">Pfeil-Labor</string>
+    <string name="shortcut_target_plotter">Scheiben-Plotter</string>
+    <string name="shortcut_sight_studio">Sight Tape Studio</string>
+
+    <string name="nav_arrow_lab">Pfeile</string>
+    <string name="nav_target_plotter">Scheibe</string>
+    <string name="nav_sight_studio">Sight Tape</string>
+    <string name="nav_garage">Garage</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">FREI</string>
+    <string name="cd_toggle_sun_mode">Outdoor-High-Contrast-Modus umschalten</string>
+    <string name="cd_switch_bow">Aktives Bogen-Setup wechseln</string>
+    <string name="cd_upgrade_pro">Auf NockTune Pro upgraden</string>
+
+    <string name="arrow_lab_title">Pfeil FOC &amp; Spine Werkbank</string>
+    <string name="balance_beam_title">Live Pfeil-Waage</string>
+    <string name="beam_nock_label">NOCKE</string>
+    <string name="beam_midpoint_label">L/2</string>
+    <string name="beam_point_label">SPITZE</string>
+    <string name="metric_foc" formatted="false">% FOC</string>
+    <string name="metric_total_gr">Gesamtgewicht</string>
+    <string name="metric_est_fps">Geschw. (est.)</string>
+    <string name="metric_ke">Kinetische Energie</string>
+    <string name="metric_momentum">Impuls</string>
+    <string name="metric_gpp">GPP</string>
+    <string name="metric_spine_match">Spine-Passung</string>
+    <string name="unit_gr">gr</string>
+    <string name="unit_fps">fps</string>
+    <string name="unit_ftlb">ft·lb</string>
+    <string name="unit_slug_fts">slug·ft/s</string>
+    <string name="unit_in">Zoll</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_lbs">lbs</string>
+    <string name="unit_yd">yd</string>
+    <string name="unit_m">m</string>
+
+    <string name="foc_zone_under" formatted="false">Zu geringer FOC (&lt;8%)</string>
+    <string name="foc_zone_target" formatted="false">Ziel-FOC (8–12%)</string>
+    <string name="foc_zone_hunting" formatted="false">Jagd-FOC (12–18%)</string>
+    <string name="foc_zone_extreme" formatted="false">Extremer FOC (&gt;18%)</string>
+
+    <string name="spine_stiff">Steif (%1$d rec)</string>
+    <string name="spine_optimal">Optimal (%1$d rec)</string>
+    <string name="spine_weak">Weich (%1$d rec)</string>
+
+    <string name="label_arrow_name">Pfeil-Build Name</string>
+    <string name="label_shaft_length">Schaftlänge (Zoll)</string>
+    <string name="label_shaft_gpi">Schaft GPI (gr/Zoll)</string>
+    <string name="label_shaft_spine">Statischer Spine</string>
+    <string name="label_point_grains">Spitze / Jagdspitze (gr)</string>
+    <string name="label_insert_grains">Insert / Outsert (gr)</string>
+    <string name="label_vanes_grains">Vanes / Federn (gr)</string>
+    <string name="label_nock_grains">Nocke &amp; Wrap (gr)</string>
+    <string name="label_auto_balance">Balance automatisch berechnen</string>
+    <string name="label_manual_balance">Gemessene Balance ab Nocke (Zoll)</string>
+    <string name="label_draw_weight">Zuggewicht (lbs)</string>
+    <string name="label_draw_length">Auszugslänge (Zoll)</string>
+    <string name="label_ibo_speed">IBO-Geschwindigkeit (fps)</string>
+
+    <string name="btn_save_arrow">Build speichern</string>
+    <string name="btn_save_copy">Kopie speichern</string>
+    <string name="btn_compare_builds">Builds vergleichen</string>
+    <string name="btn_export_csv">CSV exportieren</string>
+    <string name="saved_builds_title">Gespeicherte Pfeil-Builds</string>
+    <string name="empty_builds_title">Noch keine eigenen Pfeile</string>
+    <string name="empty_builds_body">Passen Sie Schaftlänge, Spitzengewicht und Spine an und tippen Sie auf Build speichern.</string>
+
+    <string name="target_title">Interaktiver Scheiben-Plotter</string>
+    <string name="face_wa_10">WA 10er-Ring</string>
+    <string name="face_nfaa_5">NFAA 5-Spot</string>
+    <string name="face_vegas_3">Vegas 3-Ring</string>
+    <string name="target_distance_label">Entfernung: %1$d %2$s</string>
+    <string name="target_zoom_label">Zoom: %1$sx</string>
+    <string name="btn_reset_zoom">Ansicht zurücksetzen</string>
+    <string name="btn_undo_shot">Schuss rückgängig</string>
+    <string name="btn_clear_shots">Löschen</string>
+    <string name="btn_save_session">Sitzung speichern</string>
+    <string name="btn_open_ai_coach">KI-Tuning-Coach</string>
+    <string name="target_hint_tap">Tippen Sie auf die Scheibe oder nutzen Sie die Steuertasten</string>
+    <string name="btn_plot_center">Auf Mitte setzen</string>
+    <string name="cd_nudge_up">Fadenkreuz nach oben</string>
+    <string name="cd_nudge_down">Fadenkreuz nach unten</string>
+    <string name="cd_nudge_left">Fadenkreuz nach links</string>
+    <string name="cd_nudge_right">Fadenkreuz nach rechts</string>
+
+    <string name="stat_shots">Schüsse</string>
+    <string name="stat_score">Ringzahl</string>
+    <string name="stat_mean_radius">Mittlerer Radius</string>
+    <string name="stat_cep50" formatted="false">CEP 50%</string>
+    <string name="stat_extreme_spread">Streuung max.</string>
+    <string name="sight_correction_title">Virtuelle Visier-Korrektur</string>
+    <string name="sight_click_right">Rechts %1$d Klicks</string>
+    <string name="sight_click_left">Links %1$d Klicks</string>
+    <string name="sight_click_up">Hoch %1$d Klicks</string>
+    <string name="sight_click_down">Runter %1$d Klicks</string>
+    <string name="sight_centered">Gruppe auf X-Ring zentriert</string>
+    <string name="sessions_history_title">Gespeicherte Sitzungen</string>
+    <string name="session_row_title">%1$d yd · %2$d Schuss · %3$d Pkt</string>
+    <string name="session_row_metrics">MR %1$s\" · ST %2$s\"</string>
+    <string name="empty_sessions_title">Keine Sitzungen gespeichert</string>
+    <string name="empty_sessions_body">Tragen Sie mindestens einen Treffer ein und drücken Sie Sitzung speichern.</string>
+
+    <string name="sight_studio_title">1:1 Skalierter Visierstreifen-Studio</string>
+    <string name="sight_anchor_20yd">20 yd Pin-Marke (mm)</string>
+    <string name="sight_anchor_60yd">60 yd Pin-Marke (mm)</string>
+    <string name="sight_anchor_18m">18 m Pin-Marke (mm)</string>
+    <string name="sight_anchor_55m">55 m Pin-Marke (mm)</string>
+    <string name="sight_unit_yards">Yards (20–100)</string>
+    <string name="sight_unit_meters">Meter (18–90)</string>
+    <string name="sight_housing_curve">Gehäuse-Krümmungskompensation</string>
+    <string name="sight_cold_drop">Kälte-Geschwindigkeitsabfall (Pro)</string>
+    <string name="cold_preset_70">Standard 70°F</string>
+    <string name="cold_preset_40">Kühl 40°F</string>
+    <string name="cold_preset_15">Frostig 15°F</string>
+    <string name="calibration_ruler_title">Physische Kalibrierung (50 mm / 2.00 in)</string>
+    <string name="btn_print_pdf">1:1 Visierstreifen-PDF drucken</string>
+    <string name="btn_export_tape_csv">Streifen-CSV exportieren</string>
+    <string name="pro_lock_print_note">Pro schaltet 1:1 DPI-kalibrierte PDF-Drucke und Kälte-Presets frei.</string>
+    <string name="tape_col_dist">Dist</string>
+    <string name="tape_col_drop">Abfall (mm)</string>
+    <string name="tape_col_gap">Schritt (mm)</string>
+
+    <string name="garage_title">Garage, KI-Coach &amp; Cloud-Sync</string>
+    <string name="garage_ai_card_title">Papier-Tuning &amp; Jagdspitzen KI-Coach</string>
+    <string name="garage_ai_card_desc">Untersuchen Sie Papiertunnel-Fotos mit Gemini 2.5 Flash für präzise Center-Shot- und Cams-Anpassungen.</string>
+    <string name="garage_sync_title">Multi-Device Cloud-Sync</string>
+    <string name="garage_sync_desc_off" formatted="false">Arbeitet 100% offline. Optionaler Google-Login sichert Setups, Builds und Sitzungen.</string>
+    <string name="garage_sync_signed_in">Angemeldet als %1$s</string>
+    <string name="btn_google_signin">Mit Google anmelden</string>
+    <string name="btn_sign_out">Abmelden</string>
+    <string name="btn_sync_cloud">Cloud-Backup synchronisieren</string>
+    <string name="garage_backup_title">Lokales JSON-Backup</string>
+    <string name="btn_export_json">JSON exportieren</string>
+    <string name="btn_import_json">JSON importieren</string>
+    <string name="garage_display_title">Anzeige &amp; Design</string>
+    <string name="toggle_outdoor_contrast">Outdoor-High-Contrast-Modus</string>
+    <string name="toggle_dynamic_color">Material You Dynamische Farbe</string>
+    <string name="garage_bows_title">Bogen-Setups</string>
+    <string name="btn_add_bow">Neuer Bogen</string>
+    <string name="btn_edit_bow">Aktiven Bogen bearbeiten</string>
+
+    <string name="paywall_title">Auf NockTune Pro upgraden</string>
+    <string name="paywall_subtitle">Präzise Feldbedingungen ohne Werbung und mit kompletter Offline-Sicherheit.</string>
+    <string name="paywall_feat_ai">Gemini 2.5 KI Papier-Tuning &amp; Jagd-Coach</string>
+    <string name="paywall_feat_pdf">1:1 Skalierter Visierstreifen-PDF-Druck</string>
+    <string name="paywall_feat_sync">Cloud-Multi-Bogen-Backup &amp; Build-Vergleich</string>
+    <string name="paywall_feat_cold">Kälte-Kompensation &amp; unbegrenzte Runden</string>
+    <string name="plan_monthly_title">Monatlich Pro</string>
+    <string name="plan_yearly_title">Jahres-Pro</string>
+    <string name="plan_yearly_badge">BESTER WERT</string>
+    <string name="plan_lifetime_title">Lebenslanger Zugriff</string>
+    <string name="btn_restore_purchases">Käufe wiederherstellen</string>
+    <string name="btn_close">Schließen</string>
+    <string name="pro_preview_label">Pro-Vorschau testen (Offline QA)</string>
+    <string name="pro_status_active">NockTune Pro Aktiv</string>
+    <string name="pro_status_free">Kostenlose Version aktiv</string>
+    <string name="pro_pending_msg">Kauf wartet auf Bestätigung durch Google Play</string>
+
+    <string name="ai_sheet_title">Papier-Tuning &amp; Jagd-Coach</string>
+    <string name="ai_pick_photo">Papiertunnel- oder Ziel-Foto wählen</string>
+    <string name="ai_photo_attached">Foto angehängt</string>
+    <string name="ai_select_pattern">Fehlermuster oder Scheibengruppe wählen</string>
+    <string name="pattern_nock_high">Nocke hoch</string>
+    <string name="pattern_nock_low">Nocke tief</string>
+    <string name="pattern_nock_left">Nocke links</string>
+    <string name="pattern_nock_right">Nocke rechts</string>
+    <string name="pattern_bullet">Perfektes Loch (Bullet)</string>
+    <string name="btn_run_ai_coach">Fehler analysieren &amp; tunen</string>
+    <string name="ai_running">Analysiere Tunnel &amp; Ballistik…</string>
+    <string name="ai_rest_label">Auflage- &amp; Nockpunkt-Anpassung</string>
+    <string name="ai_cam_label">Cam-Lean &amp; Standhöhe-Empfehlung</string>
+    <string name="ai_broadhead_label">Jagdspitzen-Flugversatz</string>
+    <string name="ai_source_offline">Offline-Ballistik-Regelengine</string>
+    <string name="ai_source_gemini">Gemini 2.5 Flash Live</string>
+
+    <string name="compare_title">Pfeil-Builds vergleichen</string>
+    <string name="bow_editor_title">Bogen-Setup konfigurieren</string>
+    <string name="bow_name_label">Bogenname</string>
+    <string name="bow_type_compound">Compound</string>
+    <string name="bow_type_recurve">Recurve</string>
+    <string name="bow_type_longbow">Langbogen</string>
+    <string name="bow_brace_label">Standhöhe (Zoll)</string>
+    <string name="bow_sight_radius_label">Visierlinie (Zoll)</string>
+    <string name="bow_clicks_label">Visierklicks / Zoll @ 20 yd</string>
+    <string name="btn_save">Speichern</string>
+    <string name="btn_cancel">Abbrechen</string>
+    <string name="btn_delete">Löschen</string>
+
+    <string name="msg_arrow_saved">Pfeil-Build gespeichert</string>
+    <string name="msg_session_saved">Schießsitzung gespeichert</string>
+    <string name="msg_bow_saved">Bogen-Setup gespeichert</string>
+    <string name="msg_export_ok">Erfolgreich exportiert</string>
+    <string name="msg_import_ok">%1$d Bögen und %2$d Pfeile importiert</string>
+    <string name="msg_import_failed">Import fehlgeschlagen: %1$s</string>
+    <string name="msg_pro_required_compare">Pro erforderlich für den Vergleich von 3+ Builds (1 freier Vergleich erlaubt)</string>
+</resources>

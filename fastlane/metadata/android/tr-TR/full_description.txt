@@ -1,0 +1,10 @@
+NockTune, okçular için tasarlanmış kapsamlı bir çevrimdışı balistik çalışma tezgahı ve saha araç setidir. İster compound, ister recurve veya geleneksel longbow kullanın; NockTune, hücresel veri veya rahatsız edici reklamlar olmadan ok FOC (Ağırlık merkezi) hesaplama, omurga (spine) eşleştirme, 1:1 ölçekli gez şeridi ve interaktif hedef grubu çizimi konularında uzmanlaşmanıza yardımcı olur.
+
+Temel Özellikler:
+• Ok Laboratuvarı ve Denge Kirişi: Bileşen ağırlıklarını girin (gövde GPI, uç, insert, yelek, nok) veya canlı denge kirişi ile FOC, toplam ağırlık, kinetik enerji (KE) ve GPP değerlerini anında hesaplayın.
+• İnteraktif Hedef Çizeri: WA 10-Halkası, NFAA 5-Nokta ve Vegas 3-Halkalı hedefler üzerinde atışları çizin. CEP 50%, ortalama yarıçap ve sanal gez tıklama kaymalarını takip edin.
+• 1:1 Gez Şeridi Stüdyosu: DPI kalibreli PrintManager kullanarak hassas 1:1 ölçekli gez şeridi PDF çıktısı alın. Soğuk hava hız düşüşü ön ayarları dahildir.
+• Garaj ve AI Koçu: Gemini 2.5 Flash veya çevrimdışı balistik motoru ile desteklenen kağıt yırtığı (paper tear) ve av ucu ayar teşhisleri alın.
+• %100 Çevrimdışı ve Bulut Senkronizasyonu: Tüm veriler yerel olarak saklanır. İsteğe bağlı Google ile Oturum Açma, ekipmanlarınızı ve oturumlarınızı yedekler.
+
+NockTune Pro ile sınırsız tur, bulut yedekleme ve hassas yazdırma özelliklerinin kilidini açın!

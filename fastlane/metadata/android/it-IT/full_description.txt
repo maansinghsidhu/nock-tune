@@ -1,0 +1,11 @@
+NockTune è un banco di balistica per tiro con l'arco di precisione offline per arcieri compound, ricurvi e tradizionali — progettato per campi di caccia e gare 3D/target senza pubblicità e senza accesso obbligatorio.
+
+FUNZIONALITÀ PRINCIPALI
+• Tuner FOC & Spine Dinamico: calcola %FOC esatto, peso totale in grani, energia cinetica (ft·lb), quantità di moto e corrispondenza dello spine con un bilanciere freccia interattivo dal vivo.
+• Plotter Interattivo Bersaglio Pan/Zoom: segna i tiri su bersagli WA 10 Anelli, NFAA 5-Spot e Vegas 3 Anelli per misurare raggio medio, CEP 50%, dispersione massima e clic esatti di deriva ed elevazione.
+• Studio Nastro Mirino 1:1 (PDF Pro): genera nastri mirino quadratici a passo di 1 iarda / 1 metro dalle tacche a 20 yd e 60 yd, più fogli PDF PrintManager a 72 DPI con righello fisico di calibrazione da 50 mm / 2,00 in.
+• Coach AI Paper-Tune & Lame (Pro): scegli una foto dello strappo su carta o del bersaglio senza permessi di archiviazione per ricevere indicazioni su rest, cocca e cam lean con Gemini 2.5 Flash (con fallback offline).
+• Modalità Sole Alto Contrasto & Widget Glance: controlli da 52dp+ adatti ai guanti, riquadro Impostazioni Rapide e scheda arco sulla schermata Home.
+
+PRIVACY AL PRIMO POSTO
+Core 100% utilizzabile offline, zero pubblicità e backup cloud con Google Sign-In facoltativo.

@@ -1,0 +1,11 @@
+NockTune ist eine präzise Offline-Bogensport- und Ballistik-Werkbank für Compound-, Recurve- und Langbögen – entwickelt für Jagdcamps und 3D-Parcours mit null Werbung und ohne Zwangsanmeldung.
+
+HAUPTMERKMALE
+• Pfeil-FOC & Dynamischer Spine-Tuner: Exakter %FOC, Gesamtgewicht in Grain, kinetische Energie (ft·lb), Impuls und Spine-Passung mit interaktiver Pfeilwaage.
+• Interaktiver Scheiben-Plotter: Treffer auf WA 10-Ring, NFAA 5-Spot und Vegas-Scheiben erfassen, um mittleren Radius, CEP 50% und Visierklicks zu messen.
+• 1:1 Skalierter Visierstreifen-Studio (Pro PDF): Quadratische Visierstreifen und 72-DPI PrintManager PDF-Bögen mit 50 mm Kalibrierungslineal drucken.
+• KI-Papier-Tuning & Jagd-Coach (Pro): Papiertunnel- oder Trefferfotos mit Gemini 2.5 Flash (und Offline-Fallback) analysieren, um Center-Shot und Cams einzustellen.
+• Outdoor-High-Contrast-Modus & Widget: Handschuhfreundliche 52dp-Steuerung, Quick Settings Kachel und Home-Screen Rig-Karte.
+
+DATENSCHUTZ
+100% offline-fähig, keine Werbung und optionaler Google-Login für Cloud-Backups.

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="arrow_lab"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_arrow_lab">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.northfield.nocktune"
+            android:targetClass="com.northfield.nocktune.MainActivity">
+            <extra android:name="nocktune_route" android:value="arrow_lab" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="target_plotter"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_target_plotter">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.northfield.nocktune"
+            android:targetClass="com.northfield.nocktune.MainActivity">
+            <extra android:name="nocktune_route" android:value="target_plotter" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="sight_studio"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_sight_studio">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.northfield.nocktune"
+            android:targetClass="com.northfield.nocktune.MainActivity">
+            <extra android:name="nocktune_route" android:value="sight_studio" />
+        </intent>
+    </shortcut>
+</shortcuts>

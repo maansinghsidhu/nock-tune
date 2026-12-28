@@ -1,0 +1,11 @@
+NockTune is a precision offline archery ballistics workbench for compound, recurve, and traditional archers — built for backcountry hunting camps and 3D/target ranges with zero ads and zero mandatory login.
+
+KEY FEATURES
+• Arrow FOC & Dynamic Spine Tuner: Exact %FOC, total arrow grain weight, kinetic energy (ft·lb), momentum, and spine deflection match with a live interactive Arrow Balance Beam.
+• Interactive Target-Face Pan/Zoom Plotter: Plot shots on WA 10-Ring, NFAA 5-Spot, and 3-Ring Vegas faces to measure Mean Radius, CEP 50%, extreme spread, and exact windage/elevation sight clicks.
+• 1:1 Scale-Locked Sight Tape Studio (Pro PDF): Generate quadratic 1-yard/1-meter sight tapes from 20 yd and 60 yd marks, plus a 72-DPI PrintManager PDF sheet with a 50 mm / 2.00 in physical calibration ruler.
+• AI Paper-Tune & Broadhead Coach (Pro): Pick a target or paper-tear photo with zero storage permissions to get rest, nock, and cam-lean guidance via Gemini 2.5 Flash (with offline fallback).
+• Outdoor High-Contrast Sun Mode & Glance Widget: Glove-friendly 52dp+ controls, Quick Settings tile, and home-screen rig card.
+
+PRIVACY FIRST
+100% offline-capable core, zero ads, and optional Google Sign-In cloud backup.

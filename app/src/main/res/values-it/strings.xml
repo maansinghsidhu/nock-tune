@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NockTune</string>
+    <string name="widget_name">Scheda Arco NockTune</string>
+    <string name="widget_rig_header">%1$s</string>
+    <string name="widget_arrow_summary">%1$s gr · %2$s%% FOC · %3$s</string>
+    <string name="widget_sight_marks">%1$s tacche: 20=%2$s · 40=%3$s · 60=%4$s mm</string>
+
+    <string name="tile_outdoor_contrast">Contrasto Sole</string>
+    <string name="shortcut_arrow_lab">Lab Frecce</string>
+    <string name="shortcut_target_plotter">Bersaglio</string>
+    <string name="shortcut_sight_studio">Nastro Mirino</string>
+
+    <string name="nav_arrow_lab">Lab Frecce</string>
+    <string name="nav_target_plotter">Bersaglio</string>
+    <string name="nav_sight_studio">Nastro Mirino</string>
+    <string name="nav_garage">Garage</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">GRATIS</string>
+    <string name="cd_toggle_sun_mode">Attiva/disattiva modalità sole ad alto contrasto</string>
+    <string name="cd_switch_bow">Cambia arco attivo</string>
+    <string name="cd_upgrade_pro">Passa a NockTune Pro</string>
+
+    <string name="arrow_lab_title">Banco FOC &amp; Spine Freccia</string>
+    <string name="balance_beam_title">Bilanciere Freccia Live</string>
+    <string name="beam_nock_label">COCCA</string>
+    <string name="beam_midpoint_label">L/2</string>
+    <string name="beam_point_label">PUNTA</string>
+    <string name="metric_foc" formatted="false">% FOC</string>
+    <string name="metric_total_gr">Peso Totale</string>
+    <string name="metric_est_fps">Velocità Stim.</string>
+    <string name="metric_ke">Energia Cinetica</string>
+    <string name="metric_momentum">Quantità di Moto</string>
+    <string name="metric_gpp">GPP</string>
+    <string name="metric_spine_match">Abbin. Spine</string>
+    <string name="unit_gr">gr</string>
+    <string name="unit_fps">fps</string>
+    <string name="unit_ftlb">ft·lb</string>
+    <string name="unit_slug_fts">slug·ft/s</string>
+    <string name="unit_in">in</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_lbs">lbs</string>
+    <string name="unit_yd">yd</string>
+    <string name="unit_m">m</string>
+
+    <string name="foc_zone_under" formatted="false">Sotto-FOC (&lt;8%)</string>
+    <string name="foc_zone_target" formatted="false">FOC Tiro (8–12%)</string>
+    <string name="foc_zone_hunting" formatted="false">FOC Caccia (12–18%)</string>
+    <string name="foc_zone_extreme" formatted="false">FOC Estremo (&gt;18%)</string>
+
+    <string name="spine_stiff">Rigido (%1$d cons.)</string>
+    <string name="spine_optimal">Ottimale (%1$d cons.)</string>
+    <string name="spine_weak">Morbido (%1$d cons.)</string>
+
+    <string name="label_arrow_name">Nome Configurazione Freccia</string>
+    <string name="label_shaft_length">Lunghezza Asta (in)</string>
+    <string name="label_shaft_gpi">GPI Asta (gr/in)</string>
+    <string name="label_shaft_spine">Spine Statico</string>
+    <string name="label_point_grains">Punta / Lama (gr)</string>
+    <string name="label_insert_grains">Inserto / Outsert (gr)</string>
+    <string name="label_vanes_grains">Alette (gr)</string>
+    <string name="label_nock_grains">Cocca &amp; Wrap (gr)</string>
+    <string name="label_auto_balance">Calcola bilanciamento dai componenti</string>
+    <string name="label_manual_balance">Bilanciamento Misurato da Cocca (in)</string>
+    <string name="label_draw_weight">Potenza Arco (lbs)</string>
+    <string name="label_draw_length">Allungo (in)</string>
+    <string name="label_ibo_speed">Velocità IBO (fps)</string>
+
+    <string name="btn_save_arrow">Salva Freccia</string>
+    <string name="btn_save_copy">Salva Copia</string>
+    <string name="btn_compare_builds">Confronta Frecce</string>
+    <string name="btn_export_csv">Esporta CSV</string>
+    <string name="saved_builds_title">Configurazioni Salvate</string>
+    <string name="empty_builds_title">Nessuna freccia salvata</string>
+    <string name="empty_builds_body">Imposta lunghezza, peso punta e spine sopra, poi tocca Salva Freccia per confrontare le configurazioni.</string>
+
+    <string name="target_title">Plotter Interattivo Bersaglio</string>
+    <string name="face_wa_10">WA 10 Anelli</string>
+    <string name="face_nfaa_5">NFAA 5-Spot</string>
+    <string name="face_vegas_3">Vegas 3 Anelli</string>
+    <string name="target_distance_label">Distanza: %1$d %2$s</string>
+    <string name="target_zoom_label">Zoom: %1$sx</string>
+    <string name="btn_reset_zoom">Reimposta Vista</string>
+    <string name="btn_undo_shot">Annulla Tiro</string>
+    <string name="btn_clear_shots">Cancella</string>
+    <string name="btn_save_session">Salva Sessione</string>
+    <string name="btn_open_ai_coach">Coach AI Carta</string>
+    <string name="target_hint_tap">Tocca il bersaglio per segnare la freccia o usa i pulsanti</string>
+    <string name="btn_plot_center">Segna Centro</string>
+    <string name="cd_nudge_up">Sposta mirino in alto</string>
+    <string name="cd_nudge_down">Sposta mirino in basso</string>
+    <string name="cd_nudge_left">Sposta mirino a sinistra</string>
+    <string name="cd_nudge_right">Sposta mirino a destra</string>
+
+    <string name="stat_shots">Tiri</string>
+    <string name="stat_score">Punti</string>
+    <string name="stat_mean_radius">Raggio Medio</string>
+    <string name="stat_cep50" formatted="false">CEP 50%</string>
+    <string name="stat_extreme_spread">Dispersione Max</string>
+    <string name="sight_correction_title">Correzione Clic Mirino</string>
+    <string name="sight_click_right">Destra %1$d clic</string>
+    <string name="sight_click_left">Sinistra %1$d clic</string>
+    <string name="sight_click_up">Su %1$d clic</string>
+    <string name="sight_click_down">Giù %1$d clic</string>
+    <string name="sight_centered">Rosata centrata sulla X</string>
+    <string name="sessions_history_title">Sessioni Bersaglio Salvate</string>
+    <string name="session_row_title">%1$d yd · %2$d tiri · %3$d pt</string>
+    <string name="session_row_metrics">RM %1$s\" · DM %2$s\"</string>
+    <string name="empty_sessions_title">Nessuna sessione salvata</string>
+    <string name="empty_sessions_body">Segna almeno una freccia sul bersaglio sopra e premi Salva Sessione.</string>
+
+    <string name="sight_studio_title">Studio Nastro Mirino 1:1</string>
+    <string name="sight_anchor_20yd">Tacca 20 yd (mm)</string>
+    <string name="sight_anchor_60yd">Tacca 60 yd (mm)</string>
+    <string name="sight_anchor_18m">Tacca 18 m (mm)</string>
+    <string name="sight_anchor_55m">Tacca 55 m (mm)</string>
+    <string name="sight_unit_yards">Iarde (20–100)</string>
+    <string name="sight_unit_meters">Metri (18–90)</string>
+    <string name="sight_housing_curve">Compensazione Curvatura Scope</string>
+    <string name="sight_cold_drop">Calo Velocità Clima Freddo (Pro)</string>
+    <string name="cold_preset_70">Standard 70°F</string>
+    <string name="cold_preset_40">Fresco 40°F</string>
+    <string name="cold_preset_15">Gelo 15°F</string>
+    <string name="calibration_ruler_title">Verifica Calibrazione Fisica (50 mm / 2,00 in)</string>
+    <string name="btn_print_pdf">Stampa PDF Nastro 1:1</string>
+    <string name="btn_export_tape_csv">Esporta Nastro CSV</string>
+    <string name="pro_lock_print_note">Pro sblocca fogli PDF PrintManager calibrati 1:1 in DPI e preset clima freddo.</string>
+    <string name="tape_col_dist">Dist</string>
+    <string name="tape_col_drop">Calo (mm)</string>
+    <string name="tape_col_gap">Passo (mm)</string>
+
+    <string name="garage_title">Garage, Coach AI &amp; Sync Cloud</string>
+    <string name="garage_ai_card_title">Coach AI Paper-Tune &amp; Lame</string>
+    <string name="garage_ai_card_desc">Analizza foto di strappi su carta o rosate con Gemini 2.5 Flash per regolare rest e cam.</string>
+    <string name="garage_sync_title">Sync Cloud Multi-Dispositivo</string>
+    <string name="garage_sync_desc_off" formatted="false">Funziona 100% offline. L\'accesso Google facoltativo esegue il backup di archi, frecce e sessioni.</string>
+    <string name="garage_sync_signed_in">Accesso effettuato come %1$s</string>
+    <string name="btn_google_signin">Accedi con Google</string>
+    <string name="btn_sign_out">Esci</string>
+    <string name="btn_sync_cloud">Sincronizza Backup Cloud</string>
+    <string name="garage_backup_title">Backup JSON Locale</string>
+    <string name="btn_export_json">Esporta JSON</string>
+    <string name="btn_import_json">Importa JSON</string>
+    <string name="garage_display_title">Schermo Campo &amp; Tema</string>
+    <string name="toggle_outdoor_contrast">Modalità Sole Alto Contrasto</string>
+    <string name="toggle_dynamic_color">Colore Dinamico Material You</string>
+    <string name="garage_bows_title">Configurazioni Arco</string>
+    <string name="btn_add_bow">Nuovo Arco</string>
+    <string name="btn_edit_bow">Modifica Arco Attivo</string>
+
+    <string name="paywall_title">Passa a NockTune Pro</string>
+    <string name="paywall_subtitle">Strumenti di precisione da campo senza pubblicità e affidabili offline.</string>
+    <string name="paywall_feat_ai">Coach AI Gemini 2.5 per Paper-Tune e Lame</string>
+    <string name="paywall_feat_pdf">Nastri Mirino PDF 1:1 PrintManager in Scala Reale</string>
+    <string name="paywall_feat_sync">Backup Cloud Multi-Arco &amp; Confronti Multipli</string>
+    <string name="paywall_feat_cold">Calo Termico Velocità &amp; Sessioni Illimitate</string>
+    <string name="plan_monthly_title">Pro Mensile</string>
+    <string name="plan_yearly_title">Pro Annuale</string>
+    <string name="plan_yearly_badge">MIGLIOR VALORE</string>
+    <string name="plan_lifetime_title">Sblocco a Vita</string>
+    <string name="btn_restore_purchases">Ripristina Acquisti</string>
+    <string name="btn_close">Chiudi</string>
+    <string name="pro_preview_label">Debug / Anteprima Pro (QA Offline)</string>
+    <string name="pro_status_active">NockTune Pro Attivo</string>
+    <string name="pro_status_free">Piano Gratuito Attivo</string>
+    <string name="pro_pending_msg">Acquisto in attesa di conferma Play Store</string>
+
+    <string name="ai_sheet_title">Coach Paper-Tune &amp; Lame</string>
+    <string name="ai_pick_photo">Scegli Foto Strappo / Bersaglio</string>
+    <string name="ai_photo_attached">Foto allegata</string>
+    <string name="ai_select_pattern">Seleziona Strappo su Carta o Rosata</string>
+    <string name="pattern_nock_high">Cocca Alta</string>
+    <string name="pattern_nock_low">Cocca Bassa</string>
+    <string name="pattern_nock_left">Cocca a Sinistra</string>
+    <string name="pattern_nock_right">Cocca a Destra</string>
+    <string name="pattern_bullet">Foro Perfetto</string>
+    <string name="btn_run_ai_coach">Diagnostica &amp; Regola</string>
+    <string name="ai_running">Analisi strappo e balistica…</string>
+    <string name="ai_rest_label">Regolazione Rest &amp; Cocca</string>
+    <string name="ai_cam_label">Cam Lean &amp; Brace</string>
+    <string name="ai_broadhead_label">Scostamento Rosata Lame</string>
+    <string name="ai_source_offline">Motore Balistico Offline</string>
+    <string name="ai_source_gemini">Gemini 2.5 Flash Live</string>
+
+    <string name="compare_title">Confronta Frecce</string>
+    <string name="bow_editor_title">Configura Arco</string>
+    <string name="bow_name_label">Nome Arco</string>
+    <string name="bow_type_compound">Compound</string>
+    <string name="bow_type_recurve">Ricurvo</string>
+    <string name="bow_type_longbow">Longbow</string>
+    <string name="bow_brace_label">Brace Height (in)</string>
+    <string name="bow_sight_radius_label">Raggio Mirino (in)</string>
+    <string name="bow_clicks_label">Clic Mirino / in a 20 yd</string>
+    <string name="btn_save">Salva</string>
+    <string name="btn_cancel">Annulla</string>
+    <string name="btn_delete">Elimina</string>
+
+    <string name="msg_arrow_saved">Freccia salvata</string>
+    <string name="msg_session_saved">Sessione bersaglio salvata</string>
+    <string name="msg_bow_saved">Arco salvato</string>
+    <string name="msg_export_ok">Esportazione completata</string>
+    <string name="msg_import_ok">Importati %1$d archi e %2$d frecce</string>
+    <string name="msg_import_failed">Importazione non riuscita: %1$s</string>
+    <string name="msg_pro_required_compare">Pro richiesto per confrontare 3+ frecce (1 confronto gratis)</string>
+</resources>

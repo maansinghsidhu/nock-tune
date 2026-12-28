@@ -1,0 +1,10 @@
+NockTune adalah workbench balistik dan toolkit lapangan panahan offline utama untuk pemanah modern. Baik Anda menggunakan busur compound, recurve, maupun longbow tradisional, NockTune membantu Anda menguasai FOC anak panah, pencocokan spine, tape sight skala 1:1, dan plotting grup target interaktif—semuanya tanpa memerlukan koneksi data seluler atau iklan yang mengganggu.
+
+Fitur Utama:
+• Lab Anak Panah &amp; Beam Keseimbangan: Masukkan bobot komponen (GPI shaft, point, insert, vanes, nock) atau gunakan beam keseimbangan langsung untuk menghitung FOC, berat total, energi kinetik (KE), dan GPP secara instan.
+• Plotter Target Interaktif: Plot tembakan pada muka target WA 10-Ring, NFAA 5-Spot, dan Vegas 3-Ring. Lacak CEP 50%, radius rata-rata, dan pergeseran klik sight virtual.
+• Studio Tape Sight 1:1: Cetak PDF tape sight berskala 1:1 yang akurat menggunakan PrintManager terkalibrasi DPI. Termasuk preset penurunan kecepatan cuaca dingin.
+• Garasi &amp; Pelatih AI: Dapatkan diagnosis penyetelan paper tear dan broadhead yang didukung oleh Gemini 2.5 Flash atau mesin aturan balistik offline.
+• 100% Offline &amp; Sinkronisasi Cloud: Semua data disimpan secara lokal. Login Google opsional mencadangkan setup dan sesi Anda dengan aman.
+
+Buka putaran tak terbatas, sinkronisasi cloud, dan pencetakan presisi dengan NockTune Pro!

@@ -1,0 +1,1 @@
+Rilis awal NockTune v1.0.0! Termasuk kalkulator FOC anak panah offline, spine tuner, printer tape sight 1:1, dan plotter target.

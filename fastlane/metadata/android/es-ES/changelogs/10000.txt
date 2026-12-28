@@ -1,0 +1,1 @@
+Lanzamiento inicial v1.0.0: Laboratorio FOC y Spine, Plóter de Blanco, Cintas de Mira PDF 1:1, Widget de Equipo y Entrenador IA.

@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NockTune</string>
+    <string name="widget_name">NockTune 弓具卡片</string>
+    <string name="widget_rig_header">%1$s</string>
+    <string name="widget_arrow_summary">%1$s gr · %2$s%% FOC · %3$s</string>
+    <string name="widget_sight_marks">%1$s 刻度: 20=%2$s · 40=%3$s · 60=%4$s mm</string>
+
+    <string name="tile_outdoor_contrast">强光对比</string>
+    <string name="shortcut_arrow_lab">箭矢实验室</string>
+    <string name="shortcut_target_plotter">靶面绘图仪</string>
+    <string name="shortcut_sight_studio">瞄准尺带</string>
+
+    <string name="nav_arrow_lab">箭矢实验室</string>
+    <string name="nav_target_plotter">靶面</string>
+    <string name="nav_sight_studio">瞄准尺带</string>
+    <string name="nav_garage">装备库</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">免费</string>
+    <string name="cd_toggle_sun_mode">切换户外强光高对比度模式</string>
+    <string name="cd_switch_bow">切换当前弓具配置</string>
+    <string name="cd_upgrade_pro">升级至 NockTune Pro</string>
+
+    <string name="arrow_lab_title">箭矢 FOC 与挠度工作台</string>
+    <string name="balance_beam_title">实时箭矢平衡梁</string>
+    <string name="beam_nock_label">箭尾</string>
+    <string name="beam_midpoint_label">L/2</string>
+    <string name="beam_point_label">箭头</string>
+    <string name="metric_foc" formatted="false">% FOC</string>
+    <string name="metric_total_gr">总重量</string>
+    <string name="metric_est_fps">预估箭速</string>
+    <string name="metric_ke">动能</string>
+    <string name="metric_momentum">动量</string>
+    <string name="metric_gpp">GPP</string>
+    <string name="metric_spine_match">挠度匹配</string>
+    <string name="unit_gr">gr</string>
+    <string name="unit_fps">fps</string>
+    <string name="unit_ftlb">ft·lb</string>
+    <string name="unit_slug_fts">slug·ft/s</string>
+    <string name="unit_in">in</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_lbs">lbs</string>
+    <string name="unit_yd">yd</string>
+    <string name="unit_m">m</string>
+
+    <string name="foc_zone_under" formatted="false">低 FOC (&lt;8%)</string>
+    <string name="foc_zone_target" formatted="false">靶用 FOC (8–12%)</string>
+    <string name="foc_zone_hunting" formatted="false">狩猎 FOC (12–18%)</string>
+    <string name="foc_zone_extreme" formatted="false">极限 FOC (&gt;18%)</string>
+
+    <string name="spine_stiff">偏硬 (%1$d 推荐)</string>
+    <string name="spine_optimal">最佳 (%1$d 推荐)</string>
+    <string name="spine_weak">偏软 (%1$d 推荐)</string>
+
+    <string name="label_arrow_name">箭矢配置名称</string>
+    <string name="label_shaft_length">箭杆长度 (in)</string>
+    <string name="label_shaft_gpi">箭杆 GPI (gr/in)</string>
+    <string name="label_shaft_spine">静态挠度</string>
+    <string name="label_point_grains">箭头 / 猎箭头 (gr)</string>
+    <string name="label_insert_grains">内插 / 外套管 (gr)</string>
+    <string name="label_vanes_grains">箭羽 (gr)</string>
+    <string name="label_nock_grains">箭尾与尾贴 (gr)</string>
+    <string name="label_auto_balance">根据配件自动计算平衡点</string>
+    <string name="label_manual_balance">距箭尾实测平衡点 (in)</string>
+    <string name="label_draw_weight">弓拉重 (lbs)</string>
+    <string name="label_draw_length">拉距 (in)</string>
+    <string name="label_ibo_speed">IBO 箭速 (fps)</string>
+
+    <string name="btn_save_arrow">保存配置</string>
+    <string name="btn_save_copy">另存副本</string>
+    <string name="btn_compare_builds">对比配置</string>
+    <string name="btn_export_csv">导出 CSV</string>
+    <string name="saved_builds_title">已保存的箭矢配置</string>
+    <string name="empty_builds_title">暂无自定义箭矢配置</string>
+    <string name="empty_builds_body">在上方调节箭杆长度、箭头配重和挠度，然后点击保存配置以对比配方。</string>
+
+    <string name="target_title">交互式靶面落点绘图仪</string>
+    <string name="face_wa_10">WA 10 环靶</string>
+    <string name="face_nfaa_5">NFAA 5 点靶</string>
+    <string name="face_vegas_3">3 环维加斯靶</string>
+    <string name="target_distance_label">射距: %1$d %2$s</string>
+    <string name="target_zoom_label">缩放: %1$sx</string>
+    <string name="btn_reset_zoom">重置视图</string>
+    <string name="btn_undo_shot">撤销一箭</string>
+    <string name="btn_clear_shots">清空</string>
+    <string name="btn_save_session">保存记录</string>
+    <string name="btn_open_ai_coach">AI 穿纸教练</string>
+    <string name="target_hint_tap">点击靶面标记落点或使用准星微调按钮</string>
+    <string name="btn_plot_center">标记中心</string>
+    <string name="cd_nudge_up">准星上移</string>
+    <string name="cd_nudge_down">准星下移</string>
+    <string name="cd_nudge_left">准星左移</string>
+    <string name="cd_nudge_right">准星右移</string>
+
+    <string name="stat_shots">箭数</string>
+    <string name="stat_score">得分</string>
+    <string name="stat_mean_radius">平均半径</string>
+    <string name="stat_cep50" formatted="false">CEP 50%</string>
+    <string name="stat_extreme_spread">最大散布</string>
+    <string name="sight_correction_title">虚拟瞄准器微调格数</string>
+    <string name="sight_click_right">向右 %1$d 格</string>
+    <string name="sight_click_left">向左 %1$d 格</string>
+    <string name="sight_click_up">向上 %1$d 格</string>
+    <string name="sight_click_down">向下 %1$d 格</string>
+    <string name="sight_centered">箭群已居中于 X 环</string>
+    <string name="sessions_history_title">已保存的靶面记录</string>
+    <string name="session_row_title">%1$d yd · %2$d 箭 · %3$d 分</string>
+    <string name="session_row_metrics">MR %1$s\" · ES %2$s\"</string>
+    <string name="empty_sessions_title">暂无保存的靶面记录</string>
+    <string name="empty_sessions_body">请在上方靶面至少标记一个落点，然后点击保存记录。</string>
+
+    <string name="sight_studio_title">1:1 比例锁定瞄准尺带工作室</string>
+    <string name="sight_anchor_20yd">20 yd 瞄针刻度 (mm)</string>
+    <string name="sight_anchor_60yd">60 yd 瞄针刻度 (mm)</string>
+    <string name="sight_anchor_18m">18 m 瞄针刻度 (mm)</string>
+    <string name="sight_anchor_55m">55 m 瞄针刻度 (mm)</string>
+    <string name="sight_unit_yards">码 (20–100)</string>
+    <string name="sight_unit_meters">米 (18–90)</string>
+    <string name="sight_housing_curve">瞄框曲率补偿</string>
+    <string name="sight_cold_drop">低温箭速衰减补偿 (Pro)</string>
+    <string name="cold_preset_70">标准 70°F</string>
+    <string name="cold_preset_40">微寒 40°F</string>
+    <string name="cold_preset_15">严寒 15°F</string>
+    <string name="calibration_ruler_title">实物校准标尺 (50 mm / 2.00 in)</string>
+    <string name="btn_print_pdf">打印 1:1 瞄准尺带 PDF</string>
+    <string name="btn_export_tape_csv">导出尺带 CSV</string>
+    <string name="pro_lock_print_note">Pro 解锁 1:1 DPI 校准 PrintManager PDF 打印表及低温箭速衰减预设。</string>
+    <string name="tape_col_dist">距离</string>
+    <string name="tape_col_drop">下坠 (mm)</string>
+    <string name="tape_col_gap">步进 (mm)</string>
+
+    <string name="garage_title">装备库、AI 教练与云同步</string>
+    <string name="garage_ai_card_title">穿纸调弓与猎箭头 AI 教练</string>
+    <string name="garage_ai_card_desc">使用 Gemini 2.5 Flash 分析穿纸照片或箭群落点，获取精确的箭台和轮组调整建议。</string>
+    <string name="garage_sync_title">多设备云同步</string>
+    <string name="garage_sync_desc_off" formatted="false">100% 离线运行。可选的 Google 登录可备份弓具设置、箭矢配置与靶面记录。</string>
+    <string name="garage_sync_signed_in">已登录：%1$s</string>
+    <string name="btn_google_signin">使用 Google 登录</string>
+    <string name="btn_sign_out">退出登录</string>
+    <string name="btn_sync_cloud">同步云备份</string>
+    <string name="garage_backup_title">本地 JSON 备份</string>
+    <string name="btn_export_json">导出 JSON</string>
+    <string name="btn_import_json">导入 JSON</string>
+    <string name="garage_display_title">外场显示与主题</string>
+    <string name="toggle_outdoor_contrast">户外强光高对比度模式</string>
+    <string name="toggle_dynamic_color">Material You 动态取色</string>
+    <string name="garage_bows_title">弓具配置</string>
+    <string name="btn_add_bow">新建弓具</string>
+    <string name="btn_edit_bow">编辑当前弓具</string>
+
+    <string name="paywall_title">升级至 NockTune Pro</string>
+    <string name="paywall_subtitle">无广告、纯离线可靠运行的专业外场工具。</string>
+    <string name="paywall_feat_ai">Gemini 2.5 AI 穿纸调弓与猎箭头教练</string>
+    <string name="paywall_feat_pdf">1:1 比例锁定 PrintManager 瞄准尺带 PDF</string>
+    <string name="paywall_feat_sync">云端多弓具备份与配置对比</string>
+    <string name="paywall_feat_cold">低温箭速衰减补偿与无限轮次记录</string>
+    <string name="plan_monthly_title">月度 Pro</string>
+    <string name="plan_yearly_title">年度 Pro</string>
+    <string name="plan_yearly_badge">超值推荐</string>
+    <string name="plan_lifetime_title">终身解锁</string>
+    <string name="btn_restore_purchases">恢复购买</string>
+    <string name="btn_close">关闭</string>
+    <string name="pro_preview_label">调试 / 测试 Pro 预览 (离线 QA)</string>
+    <string name="pro_status_active">NockTune Pro 已激活</string>
+    <string name="pro_status_free">当前为免费版</string>
+    <string name="pro_pending_msg">购买正在等待 Play 商店确认</string>
+
+    <string name="ai_sheet_title">穿纸调弓与猎箭头教练</string>
+    <string name="ai_pick_photo">选择穿纸 / 靶面照片</string>
+    <string name="ai_photo_attached">已附加照片</string>
+    <string name="ai_select_pattern">选择穿纸裂口或箭群形态</string>
+    <string name="pattern_nock_high">箭尾偏高</string>
+    <string name="pattern_nock_low">箭尾偏低</string>
+    <string name="pattern_nock_left">箭尾偏左</string>
+    <string name="pattern_nock_right">箭尾偏右</string>
+    <string name="pattern_bullet">完美圆孔</string>
+    <string name="btn_run_ai_coach">诊断裂口并调校</string>
+    <string name="ai_running">正在分析裂口与弹道…</string>
+    <string name="ai_rest_label">箭台与箭尾点调整</string>
+    <string name="ai_cam_label">轮倾角与弓档指导</string>
+    <string name="ai_broadhead_label">猎箭头落点偏差</string>
+    <string name="ai_source_offline">离线弹道规则引擎</string>
+    <string name="ai_source_gemini">Gemini 2.5 Flash 实时分析</string>
+
+    <string name="compare_title">对比箭矢配置</string>
+    <string name="bow_editor_title">配置弓具参数</string>
+    <string name="bow_name_label">弓具名称</string>
+    <string name="bow_type_compound">复合弓</string>
+    <string name="bow_type_recurve">反曲弓</string>
+    <string name="bow_type_longbow">长弓</string>
+    <string name="bow_brace_label">弓档 (in)</string>
+    <string name="bow_sight_radius_label">瞄准半径 (in)</string>
+    <string name="bow_clicks_label">20 yd 处每英寸瞄具微调格数</string>
+    <string name="btn_save">保存</string>
+    <string name="btn_cancel">取消</string>
+    <string name="btn_delete">删除</string>
+
+    <string name="msg_arrow_saved">箭矢配置已保存</string>
+    <string name="msg_session_saved">靶面记录已保存</string>
+    <string name="msg_bow_saved">弓具配置已保存</string>
+    <string name="msg_export_ok">导出成功</string>
+    <string name="msg_import_ok">已导入 %1$d 把弓具与 %2$d 组箭矢</string>
+    <string name="msg_import_failed">导入失败：%1$s</string>
+    <string name="msg_pro_required_compare">对比 3 组及以上配置需要 Pro 版（免费版支持 1 次对比）</string>
+</resources>

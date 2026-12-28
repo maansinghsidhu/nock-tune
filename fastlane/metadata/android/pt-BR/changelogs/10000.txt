@@ -1,0 +1,1 @@
+Lançamento inicial v1.0.0: Lab FOC e Spine, Ploter de Alvo, Fitas de Mira PDF 1:1, Widget de Arco e Treinador IA.

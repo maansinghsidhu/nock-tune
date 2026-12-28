@@ -1,0 +1,1 @@
+Calculadora FOC offline, sintonizador de spine e ploter de grupos para arcos.

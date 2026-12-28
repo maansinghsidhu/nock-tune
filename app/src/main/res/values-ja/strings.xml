@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NockTune</string>
+    <string name="widget_name">NockTune リグカード</string>
+    <string name="widget_rig_header">%1$s</string>
+    <string name="widget_arrow_summary">%1$s gr · %2$s%% FOC · %3$s</string>
+    <string name="widget_sight_marks">%1$s マーク: 20=%2$s · 40=%3$s · 60=%4$s mm</string>
+
+    <string name="tile_outdoor_contrast">屋外高コントラスト</string>
+    <string name="shortcut_arrow_lab">矢ラボ</string>
+    <string name="shortcut_target_plotter">的プロッター</string>
+    <string name="shortcut_sight_studio">サイトテープ</string>
+
+    <string name="nav_arrow_lab">矢ラボ</string>
+    <string name="nav_target_plotter">的</string>
+    <string name="nav_sight_studio">サイト</string>
+    <string name="nav_garage">ガレージ</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">無料</string>
+    <string name="cd_toggle_sun_mode">屋外高コントラスト太陽モードを切り替え</string>
+    <string name="cd_switch_bow">使用中の弓リグを切り替え</string>
+    <string name="cd_upgrade_pro">NockTune Pro にアップグレード</string>
+
+    <string name="arrow_lab_title">矢 FOC &amp; スパイン ワークベンチ</string>
+    <string name="balance_beam_title">ライブ矢バランスビーム</string>
+    <string name="beam_nock_label">ノック</string>
+    <string name="beam_midpoint_label">L/2</string>
+    <string name="beam_point_label">ポイント</string>
+    <string name="metric_foc" formatted="false">% FOC</string>
+    <string name="metric_total_gr">総重量</string>
+    <string name="metric_est_fps">推定矢速</string>
+    <string name="metric_ke">運動エネルギー</string>
+    <string name="metric_momentum">運動量</string>
+    <string name="metric_gpp">GPP</string>
+    <string name="metric_spine_match">スパイン適合</string>
+    <string name="unit_gr">gr</string>
+    <string name="unit_fps">fps</string>
+    <string name="unit_ftlb">ft·lb</string>
+    <string name="unit_slug_fts">slug·ft/s</string>
+    <string name="unit_in">in</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_lbs">lbs</string>
+    <string name="unit_yd">yd</string>
+    <string name="unit_m">m</string>
+
+    <string name="foc_zone_under" formatted="false">低FOC (&lt;8%)</string>
+    <string name="foc_zone_target" formatted="false">ターゲットFOC (8–12%)</string>
+    <string name="foc_zone_hunting" formatted="false">ハンティングFOC (12–18%)</string>
+    <string name="foc_zone_extreme" formatted="false">超FOC (&gt;18%)</string>
+
+    <string name="spine_stiff">硬め (推奨 %1$d)</string>
+    <string name="spine_optimal">最適 (推奨 %1$d)</string>
+    <string name="spine_weak">柔らかめ (推奨 %1$d)</string>
+
+    <string name="label_arrow_name">矢ビルド名</string>
+    <string name="label_shaft_length">シャフト長 (in)</string>
+    <string name="label_shaft_gpi">シャフト GPI (gr/in)</string>
+    <string name="label_shaft_spine">静的スパイン</string>
+    <string name="label_point_grains">ポイント / ブロードヘッド (gr)</string>
+    <string name="label_insert_grains">インサート / アウトサート (gr)</string>
+    <string name="label_vanes_grains">ベーン (gr)</string>
+    <string name="label_nock_grains">ノック &amp; ラップ (gr)</string>
+    <string name="label_auto_balance">パーツ重量からバランス点を自動計算</string>
+    <string name="label_manual_balance">ノックからの実測バランス点 (in)</string>
+    <string name="label_draw_weight">弓の引き重さ (lbs)</string>
+    <string name="label_draw_length">引き尺 (in)</string>
+    <string name="label_ibo_speed">IBO 矢速 (fps)</string>
+
+    <string name="btn_save_arrow">ビルドを保存</string>
+    <string name="btn_save_copy">コピーを保存</string>
+    <string name="btn_compare_builds">ビルドを比較</string>
+    <string name="btn_export_csv">CSV 出力</string>
+    <string name="saved_builds_title">保存済みの矢ビルド</string>
+    <string name="empty_builds_title">カスタム矢ビルドはまだありません</string>
+    <string name="empty_builds_body">上でシャフト長・ポイント重量・スパインを設定し、「ビルドを保存」をタップしてレシピを比較できます。</string>
+
+    <string name="target_title">対話型ターゲット面プロッター</string>
+    <string name="face_wa_10">WA 10リング</string>
+    <string name="face_nfaa_5">NFAA 5スポット</string>
+    <string name="face_vegas_3">3リング ベガス</string>
+    <string name="target_distance_label">射距離: %1$d %2$s</string>
+    <string name="target_zoom_label">倍率: %1$sx</string>
+    <string name="btn_reset_zoom">表示リセット</string>
+    <string name="btn_undo_shot">1射戻す</string>
+    <string name="btn_clear_shots">消去</string>
+    <string name="btn_save_session">記録を保存</string>
+    <string name="btn_open_ai_coach">AI チューンコーチ</string>
+    <string name="target_hint_tap">的をタップして着弾を記録するか照準ボタンを使用</string>
+    <string name="btn_plot_center">中心に記録</string>
+    <string name="cd_nudge_up">照準を上に微調整</string>
+    <string name="cd_nudge_down">照準を下に微調整</string>
+    <string name="cd_nudge_left">照準を左に微調整</string>
+    <string name="cd_nudge_right">照準を右に微調整</string>
+
+    <string name="stat_shots">射数</string>
+    <string name="stat_score">得点</string>
+    <string name="stat_mean_radius">平均半径</string>
+    <string name="stat_cep50" formatted="false">CEP 50%</string>
+    <string name="stat_extreme_spread">最大広がり</string>
+    <string name="sight_correction_title">仮想サイトクリック補正</string>
+    <string name="sight_click_right">右へ %1$d クリック</string>
+    <string name="sight_click_left">左へ %1$d クリック</string>
+    <string name="sight_click_up">上へ %1$d クリック</string>
+    <string name="sight_click_down">下へ %1$d クリック</string>
+    <string name="sight_centered">グループは Xリング中心です</string>
+    <string name="sessions_history_title">保存済みの射撃記録</string>
+    <string name="session_row_title">%1$d yd · %2$d 射 · %3$d 点</string>
+    <string name="session_row_metrics">MR %1$s\" · ES %2$s\"</string>
+    <string name="empty_sessions_title">射撃記録はまだありません</string>
+    <string name="empty_sessions_body">上の的面に1本以上着弾を記録し、「記録を保存」を押してください。</string>
+
+    <string name="sight_studio_title">1:1 実寸固定サイトテープスタジオ</string>
+    <string name="sight_anchor_20yd">20 yd ピン位置 (mm)</string>
+    <string name="sight_anchor_60yd">60 yd ピン位置 (mm)</string>
+    <string name="sight_anchor_18m">18 m ピン位置 (mm)</string>
+    <string name="sight_anchor_55m">55 m ピン位置 (mm)</string>
+    <string name="sight_unit_yards">ヤード (20–100)</string>
+    <string name="sight_unit_meters">メートル (18–90)</string>
+    <string name="sight_housing_curve">ハウジング曲率補正</string>
+    <string name="sight_cold_drop">寒冷時矢速低下 (Pro)</string>
+    <string name="cold_preset_70">標準 70°F</string>
+    <string name="cold_preset_40">寒冷 40°F</string>
+    <string name="cold_preset_15">極寒 15°F</string>
+    <string name="calibration_ruler_title">実寸校正チェック (50 mm / 2.00 in)</string>
+    <string name="btn_print_pdf">1:1 サイトテープ PDF 印刷</string>
+    <string name="btn_export_tape_csv">テープ CSV 出力</string>
+    <string name="pro_lock_print_note">Pro で 1:1 DPI 校正済み PrintManager PDF と寒冷時プリセットが利用できます。</string>
+    <string name="tape_col_dist">距離</string>
+    <string name="tape_col_drop">落下 (mm)</string>
+    <string name="tape_col_gap">間隔 (mm)</string>
+
+    <string name="garage_title">ガレージ・AI コーチ &amp; クラウド同期</string>
+    <string name="garage_ai_card_title">ペーパーチューン &amp; ブロードヘッド AI コーチ</string>
+    <string name="garage_ai_card_desc">ペーパー破れ写真や的のグルーピングを Gemini 2.5 Flash で解析し、レストやカムの調整値を提示します。</string>
+    <string name="garage_sync_title">マルチデバイス クラウド同期</string>
+    <string name="garage_sync_desc_off" formatted="false">100% オフラインで動作します。任意の Google ログインで弓設定・矢ビルド・射撃記録をバックアップできます。</string>
+    <string name="garage_sync_signed_in">%1$s としてログイン中</string>
+    <string name="btn_google_signin">Google でログイン</string>
+    <string name="btn_sign_out">ログアウト</string>
+    <string name="btn_sync_cloud">クラウドバックアップを同期</string>
+    <string name="garage_backup_title">ローカル JSON バックアップ</string>
+    <string name="btn_export_json">JSON を書き出す</string>
+    <string name="btn_import_json">JSON を読み込む</string>
+    <string name="garage_display_title">屋外表示 &amp; テーマ</string>
+    <string name="toggle_outdoor_contrast">屋外高コントラスト太陽モード</string>
+    <string name="toggle_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="garage_bows_title">弓セットアップ</string>
+    <string name="btn_add_bow">新しい弓</string>
+    <string name="btn_edit_bow">使用中の弓を編集</string>
+
+    <string name="paywall_title">NockTune Pro にアップグレード</string>
+    <string name="paywall_subtitle">広告ゼロ・完全オフライン対応の精密フィールドツール。</string>
+    <string name="paywall_feat_ai">Gemini 2.5 AI ペーパーチューン &amp; ブロードヘッドコーチ</string>
+    <string name="paywall_feat_pdf">1:1 実寸固定 PrintManager サイトテープ PDF</string>
+    <string name="paywall_feat_sync">マルチ弓クラウドバックアップ &amp; ビルド比較</string>
+    <string name="paywall_feat_cold">寒冷時矢速低下補正 &amp; 無制限の記録保存</string>
+    <string name="plan_monthly_title">月額 Pro</string>
+    <string name="plan_yearly_title">年額 Pro</string>
+    <string name="plan_yearly_badge">最もお得</string>
+    <string name="plan_lifetime_title">買い切り永久版</string>
+    <string name="btn_restore_purchases">購入を復元</string>
+    <string name="btn_close">閉じる</string>
+    <string name="pro_preview_label">デバッグ / Pro プレビュー (オフライン QA)</string>
+    <string name="pro_status_active">NockTune Pro 有効</string>
+    <string name="pro_status_free">無料プラン有効</string>
+    <string name="pro_pending_msg">Play ストアの確認待ちです</string>
+
+    <string name="ai_sheet_title">ペーパーチューン &amp; ブロードヘッドコーチ</string>
+    <string name="ai_pick_photo">ペーパー破れ / 的の写真を選択</string>
+    <string name="ai_photo_attached">写真を添付しました</string>
+    <string name="ai_select_pattern">ペーパー破れまたはグルーピングを選択</string>
+    <string name="pattern_nock_high">ノックハイ (上破れ)</string>
+    <string name="pattern_nock_low">ノックロー (下破れ)</string>
+    <string name="pattern_nock_left">ノックレフト (左破れ)</string>
+    <string name="pattern_nock_right">ノックライト (右破れ)</string>
+    <string name="pattern_bullet">バレットホール (真円)</string>
+    <string name="btn_run_ai_coach">診断して調整値を見る</string>
+    <string name="ai_running">破れと弾道を解析中…</string>
+    <string name="ai_rest_label">レスト &amp; ノックポイント調整</string>
+    <string name="ai_cam_label">カムリーン &amp; ブレースハイト指針</string>
+    <string name="ai_broadhead_label">ブロードヘッド着弾傾向</string>
+    <string name="ai_source_offline">オフライン弾道ルールエンジン</string>
+    <string name="ai_source_gemini">Gemini 2.5 Flash ライブ</string>
+
+    <string name="compare_title">矢ビルドを比較</string>
+    <string name="bow_editor_title">弓セットアップを設定</string>
+    <string name="bow_name_label">弓の名前</string>
+    <string name="bow_type_compound">コンパウンド</string>
+    <string name="bow_type_recurve">リカーブ</string>
+    <string name="bow_type_longbow">ロングボウ</string>
+    <string name="bow_brace_label">ブレースハイト (in)</string>
+    <string name="bow_sight_radius_label">サイト半径 (in)</string>
+    <string name="bow_clicks_label">サイトクリック数 / in (20 yd)</string>
+    <string name="btn_save">保存</string>
+    <string name="btn_cancel">キャンセル</string>
+    <string name="btn_delete">削除</string>
+
+    <string name="msg_arrow_saved">矢ビルドを保存しました</string>
+    <string name="msg_session_saved">射撃記録を保存しました</string>
+    <string name="msg_bow_saved">弓セットアップを保存しました</string>
+    <string name="msg_export_ok">書き出しが完了しました</string>
+    <string name="msg_import_ok">%1$d 張り・%2$d 本の矢を読み込みました</string>
+    <string name="msg_import_failed">読み込みに失敗しました: %1$s</string>
+    <string name="msg_pro_required_compare">3本以上の比較には Pro が必要です (無料枠1回)</string>
+</resources>

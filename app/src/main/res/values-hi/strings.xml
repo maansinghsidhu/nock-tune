@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NockTune</string>
+    <string name="widget_name">NockTune Rig Card</string>
+    <string name="widget_rig_header">%1$s</string>
+    <string name="widget_arrow_summary">%1$s gr · %2$s%% FOC · %3$s</string>
+    <string name="widget_sight_marks">%1$s निशान: 20=%2$s · 40=%3$s · 60=%4$s मिमी</string>
+
+    <string name="tile_outdoor_contrast">धूप कंट्रास्ट</string>
+    <string name="shortcut_arrow_lab">तीर लैब</string>
+    <string name="shortcut_target_plotter">निशाना प्लॉटर</string>
+    <string name="shortcut_sight_studio">साइट टेप</string>
+
+    <string name="nav_arrow_lab">तीर लैब</string>
+    <string name="nav_target_plotter">निशाना</string>
+    <string name="nav_sight_studio">साइट टेप</string>
+    <string name="nav_garage">गैरेज</string>
+
+    <string name="badge_pro">प्रो</string>
+    <string name="badge_free">फ्री</string>
+    <string name="cd_toggle_sun_mode">आउटडोर उच्च-कंट्रास्ट धूप मोड टॉगल करें</string>
+    <string name="cd_switch_bow">सक्रिय धनुष रिग बदलें</string>
+    <string name="cd_upgrade_pro">NockTune प्रो में अपग्रेड करें</string>
+
+    <string name="arrow_lab_title">तीर FOC और स्पाइन वर्कबेंच</string>
+    <string name="balance_beam_title">लाइव तीर संतुलन बीम</string>
+    <string name="beam_nock_label">नॉक</string>
+    <string name="beam_midpoint_label">L/2</string>
+    <string name="beam_point_label">पॉइंट</string>
+    <string name="metric_foc" formatted="false">% FOC</string>
+    <string name="metric_total_gr">कुल वजन</string>
+    <string name="metric_est_fps">अनुमानित गति</string>
+    <string name="metric_ke">गतिज ऊर्जा</string>
+    <string name="metric_momentum">संवेग</string>
+    <string name="metric_gpp">GPP</string>
+    <string name="metric_spine_match">स्पाइन मिलान</string>
+    <string name="unit_gr">gr</string>
+    <string name="unit_fps">fps</string>
+    <string name="unit_ftlb">ft·lb</string>
+    <string name="unit_slug_fts">slug·ft/s</string>
+    <string name="unit_in">इंच</string>
+    <string name="unit_mm">मिमी</string>
+    <string name="unit_lbs">lbs</string>
+    <string name="unit_yd">गज</string>
+    <string name="unit_m">मी</string>
+
+    <string name="foc_zone_under" formatted="false">कम FOC (&lt;8%)</string>
+    <string name="foc_zone_target" formatted="false">लक्ष्य FOC (8–12%)</string>
+    <string name="foc_zone_hunting" formatted="false">शिकार FOC (12–18%)</string>
+    <string name="foc_zone_extreme" formatted="false">अत्यधिक FOC (&gt;18%)</string>
+
+    <string name="spine_stiff">कठोर (%1$d रेक)</string>
+    <string name="spine_optimal">अनुकूल (%1$d रेक)</string>
+    <string name="spine_weak">कमजोर (%1$d रेक)</string>
+
+    <string name="label_arrow_name">तीर निर्माण नाम</string>
+    <string name="label_shaft_length">शाफ्ट लंबाई (इंच)</string>
+    <string name="label_shaft_gpi">शाफ्ट GPI (gr/in)</string>
+    <string name="label_shaft_spine">स्थिर स्पाइन</string>
+    <string name="label_point_grains">पॉइंट / ब्रॉडहेड (gr)</string>
+    <string name="label_insert_grains">इंसर्ट / आउटसर्ट (gr)</string>
+    <string name="label_vanes_grains">वेन्स (gr)</string>
+    <string name="label_nock_grains">नॉक और रैप (gr)</string>
+    <string name="label_auto_balance">घटकों से स्वचालित संतुलन गणना</string>
+    <string name="label_manual_balance">नॉक से मापा गया संतुलन (इंच)</string>
+    <string name="label_draw_weight">धनुष खिंचाव वजन (lbs)</string>
+    <string name="label_draw_length">खिंचाव लंबाई (इंच)</string>
+    <string name="label_ibo_speed">IBO गति (fps)</string>
+
+    <string name="btn_save_arrow">निर्माण सहेजें</string>
+    <string name="btn_save_copy">प्रतिलिपि सहेजें</string>
+    <string name="btn_compare_builds">निर्माण तुलना करें</string>
+    <string name="btn_export_csv">CSV निर्यात करें</string>
+    <string name="saved_builds_title">सहेजे गए तीर निर्माण</string>
+    <string name="empty_builds_title">अभी तक कोई कस्टम तीर निर्माण नहीं</string>
+    <string name="empty_builds_body">शाफ्ट की लंबाई, पॉइंट वजन और स्पाइन सेट करें, फिर व्यंजनों की तुलना के लिए सेव बिल्ड पर टैप करें।</string>
+
+    <string name="target_title">इंटरैक्टिव टारगेट-फेस प्लॉटर</string>
+    <string name="face_wa_10">WA 10-रिंग</string>
+    <string name="face_nfaa_5">NFAA 5-स्पॉट</string>
+    <string name="face_vegas_3">3-रिंग वेगास</string>
+    <string name="target_distance_label">दूरी: %1$d %2$s</string>
+    <string name="target_zoom_label">ज़ूम: %1$sx</string>
+    <string name="btn_reset_zoom">दृश्य रीसेट करें</string>
+    <string name="btn_undo_shot">शॉट पूर्ववत करें</string>
+    <string name="btn_clear_shots">साफ़ करें</string>
+    <string name="btn_save_session">सत्र सहेजें</string>
+    <string name="btn_open_ai_coach">AI टियर कोच</string>
+    <string name="target_hint_tap">तीर प्लॉट करने के लिए टारगेट फेस पर टैप करें या रेटिकल बटन का उपयोग करें</string>
+    <string name="btn_plot_center">केंद्र प्लॉट करें</string>
+    <string name="cd_nudge_up">रेटिकल ऊपर करें</string>
+    <string name="cd_nudge_down">रेटिकल नीचे करें</string>
+    <string name="cd_nudge_left">रेटिकल बाएं करें</string>
+    <string name="cd_nudge_right">रेटिकल दाएं करें</string>
+
+    <string name="stat_shots">शॉट</string>
+    <string name="stat_score">स्कोर</string>
+    <string name="stat_mean_radius">औसत त्रिज्या</string>
+    <string name="stat_cep50" formatted="false">CEP 50%</string>
+    <string name="stat_extreme_spread">अधिकतम फैलाव</string>
+    <string name="sight_correction_title">वर्चुअल साइट क्लिक शिफ्ट</string>
+    <string name="sight_click_right">दाएं %1$d क्लिक</string>
+    <string name="sight_click_left">बाएं %1$d क्लिक</string>
+    <string name="sight_click_up">ऊपर %1$d क्लिक</string>
+    <string name="sight_click_down">नीचे %1$d क्लिक</string>
+    <string name="sight_centered">समूह X-रिंग पर केंद्रित</string>
+    <string name="sessions_history_title">सहेजे गए लक्ष्य सत्र</string>
+    <string name="session_row_title">%1$d yd · %2$d शॉट · %3$d अंक</string>
+    <string name="session_row_metrics">MR %1$s\" · ES %2$s\"</string>
+    <string name="empty_sessions_title">कोई लक्ष्य सत्र सहेजा नहीं गया</string>
+    <string name="empty_sessions_body">ऊपर लक्ष्य चेहरे पर कम से कम एक तीर का प्रभाव प्लॉट करें और सेव सेशन दबाएं।</string>
+
+    <string name="sight_studio_title">1:1 स्केल-लॉक साइट टेप स्टूडियो</string>
+    <string name="sight_anchor_20yd">20 गज पिन मार्क (मिमी)</string>
+    <string name="sight_anchor_60yd">60 गज पिन मार्क (मिमी)</string>
+    <string name="sight_anchor_18m">18 मीटर पिन मार्क (मिमी)</string>
+    <string name="sight_anchor_55m">55 मीटर पिन मार्क (मिमी)</string>
+    <string name="sight_unit_yards">गज (20–100)</string>
+    <string name="sight_unit_meters">मीटर (18–90)</string>
+    <string name="sight_housing_curve">हाउसिंग वक्रता क्षतिपूर्ति</string>
+    <string name="sight_cold_drop">ठंडे मौसम में वेग गिरावट (प्रो)</string>
+    <string name="cold_preset_70">मानक 70°F</string>
+    <string name="cold_preset_40">ठंडा 40°F</string>
+    <string name="cold_preset_15">जमा देने वाला 15°F</string>
+    <string name="calibration_ruler_title">भौतिक कैलिब्रेशन जाँच (50 मिमी / 2.00 इंच)</string>
+    <string name="btn_print_pdf">1:1 साइट टेप PDF प्रिंट करें</string>
+    <string name="btn_export_tape_csv">टेप CSV निर्यात करें</string>
+    <string name="pro_lock_print_note">प्रो 1:1 DPI-कैलिब्रेटेड PrintManager PDF शीट और ठंडे मौसम के ड्रॉप प्रीसेट को अनलॉक करता है।</string>
+    <string name="tape_col_dist">दूरी</string>
+    <string name="tape_col_drop">ड्रॉप (मिमी)</string>
+    <string name="tape_col_gap">चरण (मिमी)</string>
+
+    <string name="garage_title">गैरेज, AI कोच और क्लाउड सिंक</string>
+    <string name="garage_ai_card_title">पेपर-ट्यून और ब्रॉडहेड AI कोच</string>
+    <string name="garage_ai_card_desc">सटीक रेस्ट और कैम समायोजन के लिए Gemini 2.5 Flash के साथ पेपर टियर फ़ोटो या लक्ष्य समूहों का निरीक्षण करें।</string>
+    <string name="garage_sync_title">बहु-डिवाइस क्लाउड सिंक</string>
+    <string name="garage_sync_desc_off" formatted="false">100% ऑफ़लाइन काम करता है। वैकल्पिक Google साइन-इन धनुष सेटअप, तीर निर्माण और सत्रों का बैकअप लेता है।</string>
+    <string name="garage_sync_signed_in">%1$s के रूप में साइन इन किया गया</string>
+    <string name="btn_google_signin">Google के साथ साइन इन करें</string>
+    <string name="btn_sign_out">साइन आउट</string>
+    <string name="btn_sync_cloud">क्लाउड बैकअप सिंक करें</string>
+    <string name="garage_backup_title">स्थानीय JSON बैकअप</string>
+    <string name="btn_export_json">JSON निर्यात करें</string>
+    <string name="btn_import_json">JSON आयात करें</string>
+    <string name="garage_display_title">फ़ील्ड डिस्प्ले और थीम</string>
+    <string name="toggle_outdoor_contrast">आउटडोर उच्च-कंट्रास्ट धूप मोड</string>
+    <string name="toggle_dynamic_color">मटेरियल यू डायनेमिक कलर</string>
+    <string name="garage_bows_title">धनुष सेटअप</string>
+    <string name="btn_add_bow">नया धनुष</string>
+    <string name="btn_edit_bow">सक्रिय धनुष संपादित करें</string>
+
+    <string name="paywall_title">NockTune प्रो में अपग्रेड करें</string>
+    <string name="paywall_subtitle">शून्य विज्ञापनों और ऑफ़लाइन विश्वसनीयता के साथ सटीक फ़ील्ड टूल।</string>
+    <string name="paywall_feat_ai">Gemini 2.5 AI पेपर-ट्यून और ब्रॉडहेड कोच</string>
+    <string name="paywall_feat_pdf">1:1 स्केल-लॉक PrintManager साइट टेप PDF</string>
+    <string name="paywall_feat_sync">क्लाउड मल्टी-बो बैकअप और निर्माण तुलना</string>
+    <string name="paywall_feat_cold">ठंडे मौसम में वेग गिरावट और असीमित राउंड</string>
+    <string name="plan_monthly_title">मासिक प्रो</string>
+    <string name="plan_yearly_title">वार्षिक प्रो</string>
+    <string name="plan_yearly_badge">सबसे अच्छा मूल्य</string>
+    <string name="plan_lifetime_title">आजीवन अनलॉक</string>
+    <string name="btn_restore_purchases">खरीदारी पुनर्स्थापित करें</string>
+    <string name="btn_close">बंद करें</string>
+    <string name="pro_preview_label">डिबग / टेस्ट प्रो पूर्वावलोकन (ऑफ़लाइन QA)</string>
+    <string name="pro_status_active">NockTune प्रो सक्रिय</string>
+    <string name="pro_status_free">फ्री टियर सक्रिय</string>
+    <string name="pro_pending_msg">खरीदारी Play Store पुष्टि की प्रतीक्षा कर रही है</string>
+
+    <string name="ai_sheet_title">पेपर-ट्यून और ब्रॉडहेड कोच</string>
+    <string name="ai_pick_photo">टियर / टारगेट फोटो चुनें</string>
+    <string name="ai_photo_attached">फोटो संलग्न है</string>
+    <string name="ai_select_pattern">पेपर टियर या ग्रुप पैटर्न चुनें</string>
+    <string name="pattern_nock_high">नॉक हाई</string>
+    <string name="pattern_nock_low">नॉक लो</string>
+    <string name="pattern_nock_left">नॉक लेफ्ट</string>
+    <string name="pattern_nock_right">नॉक राइट</string>
+    <string name="pattern_bullet">बुलेट होल</string>
+    <string name="btn_run_ai_coach">टियर और ट्यून निदान करें</string>
+    <string name="ai_running">टियर और बैलिस्टिक्स का विश्लेषण हो रहा है…</string>
+    <string name="ai_rest_label">रेस्ट और नॉक समायोजन</string>
+    <string name="ai_cam_label">कैम लीन और ब्रेस मार्गदर्शन</string>
+    <string name="ai_broadhead_label">ब्रॉडहेड समूह पूर्वाग्रह</string>
+    <string name="ai_source_offline">ऑफ़लाइन बैलिस्टिक नियम इंजन</string>
+    <string name="ai_source_gemini">Gemini 2.5 Flash लाइव</string>
+
+    <string name="compare_title">तीर निर्माण तुलना करें</string>
+    <string name="bow_editor_title">धनुष सेटअप कॉन्फ़िगर करें</string>
+    <string name="bow_name_label">धनुष का नाम</string>
+    <string name="bow_type_compound">कंपाउंड</string>
+    <string name="bow_type_recurve">रिकर्व</string>
+    <string name="bow_type_longbow">लॉन्गबो</string>
+    <string name="bow_brace_label">ब्रेस ऊंचाई (इंच)</string>
+    <string name="bow_sight_radius_label">साइट त्रिज्या (इंच)</string>
+    <string name="bow_clicks_label">साइट क्लिक / इंच @ 20 गज</string>
+    <string name="btn_save">सहेजें</string>
+    <string name="btn_cancel">रद्द करें</string>
+    <string name="btn_delete">हटाएं</string>
+
+    <string name="msg_arrow_saved">तीर निर्माण सहेजा गया</string>
+    <string name="msg_session_saved">लक्ष्य सत्र सहेजा गया</string>
+    <string name="msg_bow_saved">धनुष सेटअप सहेजा गया</string>
+    <string name="msg_export_ok">सफलतापूर्वक निर्यात किया गया</string>
+    <string name="msg_import_ok">%1$d धनुष और %2$d तीर आयात किए गए</string>
+    <string name="msg_import_failed">आयात विफल: %1$s</string>
+    <string name="msg_pro_required_compare">3+ निर्माणों की तुलना के लिए Pro आवश्यक है (1 निःशुल्क तुलना अनुमत)</string>
+</resources>
