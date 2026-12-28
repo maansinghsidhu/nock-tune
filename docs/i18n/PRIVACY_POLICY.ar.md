@@ -1,7 +1,7 @@
 # سياسة الخصوصية — NockTune
 
 **تاريخ النفاذ:** 28 ديسمبر 2026  
-**المطور:** Northfield Software LTD (`maanindersinghsidhu@gmail.com`)  
+**المطور:** Northfield Software LTD (`support@northfieldsoftware.co.uk`)  
 **العنوان:** 89 Queens Head Road, Birmingham, UK
 
 ## 1. التخزين المحلي بدون إنترنت
@@ -14,4 +14,4 @@
 عند استخدام مدرب الذكاء الاصطناعي لتحليل تمزق الورق أو مجموعات الأهداف، يرسل التطبيق الصور التي تختارها فقط إلى Gemini 2.5 Flash API. لا يتم تخزين الصور بشكل دائم على خوادم لدينا.
 
 ## 4. اتصل بنا
-لأية استفسارات بخصوص سياسة الخصوصية هذه، يرجى الاتصال بنا على `maanindersinghsidhu@gmail.com`.
+لأية استفسارات بخصوص سياسة الخصوصية هذه، يرجى الاتصال بنا على `support@northfieldsoftware.co.uk`.

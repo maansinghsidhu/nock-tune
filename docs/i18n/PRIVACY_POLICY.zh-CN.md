@@ -1,7 +1,7 @@
 # 隐私政策 — NockTune
 
 **生效日期：** 2026 年 12 月 28 日  
-**开发者：** Northfield Software LTD (`maanindersinghsidhu@gmail.com`)  
+**开发者：** Northfield Software LTD (`support@northfieldsoftware.co.uk`)  
 **地址：** 89 Queens Head Road, Birmingham, UK
 
 ## 1. 离线优先本地存储
@@ -18,4 +18,4 @@ NockTune 不包含任何第三方广告网络或行为分析追踪器。
 应用内订阅和终身解锁均通过 Google Play Billing (`com.android.billingclient:billing-ktx:8.0.0`) 安全处理。Northfield Software LTD 绝不会接收或存储您的支付卡信息。
 
 ## 5. 数据删除
-您可以随时在应用内删除本地配置与记录、导出/导入您的 JSON 备份，或联系 `maanindersinghsidhu@gmail.com` 请求删除可选的云备份记录。
+您可以随时在应用内删除本地配置与记录、导出/导入您的 JSON 备份，或联系 `support@northfieldsoftware.co.uk` 请求删除可选的云备份记录。

@@ -1,7 +1,7 @@
 # Kebijakan Privasi — NockTune
 
 **Tanggal Efektif:** 28 Desember 2026  
-**Pengembang:** Northfield Software LTD (`maanindersinghsidhu@gmail.com`)  
+**Pengembang:** Northfield Software LTD (`support@northfieldsoftware.co.uk`)  
 **Alamat:** 89 Queens Head Road, Birmingham, UK
 
 ## 1. Penyimpanan Lokal Offline-First
@@ -14,4 +14,4 @@ Saat Anda mengaktifkan sinkronisasi cloud melalui Google Sign-In, NockTune menca
 Saat menggunakan Pelatih AI untuk analisis robekan kertas (paper tear) atau grup target, aplikasi hanya mengirimkan foto yang Anda pilih ke Gemini 2.5 Flash API. Foto tidak disimpan secara permanen di server kami.
 
 ## 4. Hubungi Kami
-Untuk pertanyaan apa pun mengenai kebijakan privasi ini, silakan hubungi kami di `maanindersinghsidhu@gmail.com`.
+Untuk pertanyaan apa pun mengenai kebijakan privasi ini, silakan hubungi kami di `support@northfieldsoftware.co.uk`.

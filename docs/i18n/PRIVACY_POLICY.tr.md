@@ -1,7 +1,7 @@
 # Gizlilik Politikası — NockTune
 
 **Yürürlük Tarihi:** 28 Aralık 2026  
-**Geliştirici:** Northfield Software LTD (`maanindersinghsidhu@gmail.com`)  
+**Geliştirici:** Northfield Software LTD (`support@northfieldsoftware.co.uk`)  
 **Adres:** 89 Queens Head Road, Birmingham, İngiltere
 
 ## 1. Çevrimdışı Öncelikli Yerel Depolama
@@ -14,4 +14,4 @@ Google ile Oturum Açma aracılığıyla bulut senkronizasyonunu etkinleştirdi�
 Kağıt yırtığı veya hedef grubu analizi için AI Koçu kullanırken, uygulama yalnızca seçtiğiniz fotoğrafları Gemini 2.5 Flash API'sine gönderir. Fotoğraflar sunucularımızda kalıcı olarak saklanmaz.
 
 ## 4. Bize Ulaşın
-Bu gizlilik politikasıyla ilgili herhangi bir sorunuz için lütfen `maanindersinghsidhu@gmail.com` adresinden bizimle iletişime geçin.
+Bu gizlilik politikasıyla ilgili herhangi bir sorunuz için lütfen `support@northfieldsoftware.co.uk` adresinden bizimle iletişime geçin.

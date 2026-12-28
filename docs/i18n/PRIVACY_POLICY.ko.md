@@ -1,7 +1,7 @@
 # 개인정보처리방침 — NockTune
 
 **시행일:** 2026년 12월 28일  
-**개발사:** Northfield Software LTD (`maanindersinghsidhu@gmail.com`)  
+**개발사:** Northfield Software LTD (`support@northfieldsoftware.co.uk`)  
 **주소:** 89 Queens Head Road, Birmingham, UK
 
 ## 1. 오프라인 우선 로컬 저장소
@@ -18,4 +18,4 @@ NockTune에는 제3자 광고 네트워크나 행동 분석 트래커가 일절 
 인앱 구독 및 평생 잠금 해제는 Google Play Billing(`com.android.billingclient:billing-ktx:8.0.0`)을 통해 안전하게 처리됩니다. Northfield Software LTD는 사용자의 결제 카드 정보를 절대 수신하거나 저장하지 않습니다.
 
 ## 5. 데이터 삭제
-언제든지 앱 내에서 로컬 세팅과 세션을 삭제하거나 JSON 백업을 내보내기/가져오기할 수 있으며, 선택적 클라우드 백업 기록의 삭제를 요청하려면 `maanindersinghsidhu@gmail.com`으로 문의하실 수 있습니다.
+언제든지 앱 내에서 로컬 세팅과 세션을 삭제하거나 JSON 백업을 내보내기/가져오기할 수 있으며, 선택적 클라우드 백업 기록의 삭제를 요청하려면 `support@northfieldsoftware.co.uk`으로 문의하실 수 있습니다.

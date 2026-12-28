@@ -1,7 +1,7 @@
 # Informativa sulla Privacy — NockTune
 
 **Data di entrata in vigore:** 28 dicembre 2026  
-**Sviluppatore:** Northfield Software LTD (`maanindersinghsidhu@gmail.com`)  
+**Sviluppatore:** Northfield Software LTD (`support@northfieldsoftware.co.uk`)  
 **Indirizzo:** 89 Queens Head Road, Birmingham, UK
 
 ## 1. Archiviazione Locale Offline-First
@@ -18,4 +18,4 @@ NockTune non contiene reti pubblicitarie di terze parti né tracker di analisi c
 Gli abbonamenti in-app e gli sblocchi a vita vengono elaborati in modo sicuro da Google Play Billing (`com.android.billingclient:billing-ktx:8.0.0`). Northfield Software LTD non riceve né memorizza mai i dati della tua carta di pagamento.
 
 ## 5. Cancellazione dei Dati
-Puoi eliminare in qualsiasi momento configurazioni e sessioni locali all'interno dell'app, esportare/importare backup JSON o contattare `maanindersinghsidhu@gmail.com` per richiedere la cancellazione dei backup cloud facoltativi.
+Puoi eliminare in qualsiasi momento configurazioni e sessioni locali all'interno dell'app, esportare/importare backup JSON o contattare `support@northfieldsoftware.co.uk` per richiedere la cancellazione dei backup cloud facoltativi.

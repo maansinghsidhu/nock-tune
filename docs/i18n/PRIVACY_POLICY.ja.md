@@ -1,7 +1,7 @@
 # プライバシーポリシー — NockTune
 
 **施行日:** 2026年12月28日  
-**開発者:** Northfield Software LTD (`maanindersinghsidhu@gmail.com`)  
+**開発者:** Northfield Software LTD (`support@northfieldsoftware.co.uk`)  
 **所在地:** 89 Queens Head Road, Birmingham, UK
 
 ## 1. オフラインファーストのローカル保存
@@ -18,4 +18,4 @@ NockTune にはサードパーティ製広告ネットワークや行動分析�
 アプリ内定期購入および買い切りロック解除は Google Play Billing (`com.android.billingclient:billing-ktx:8.0.0`) によって安全に処理されます。Northfield Software LTD がお客様の決済カード情報を受け取ったり保存したりすることはありません。
 
 ## 5. データの削除
-アプリ内からいつでもローカルのビルドや記録を削除でき、JSON バックアップの書き出し・読み込みが可能です。任意のクラウドバックアップ記録の削除を希望される場合は `maanindersinghsidhu@gmail.com` までご連絡ください。
+アプリ内からいつでもローカルのビルドや記録を削除でき、JSON バックアップの書き出し・読み込みが可能です。任意のクラウドバックアップ記録の削除を希望される場合は `support@northfieldsoftware.co.uk` までご連絡ください。

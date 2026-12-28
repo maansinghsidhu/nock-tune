@@ -1,7 +1,7 @@
 # Politique de Confidentialité — NockTune
 
 **Date d'effet :** 28 décembre 2026  
-**Développeur :** Northfield Software LTD (`maanindersinghsidhu@gmail.com`)  
+**Développeur :** Northfield Software LTD (`support@northfieldsoftware.co.uk`)  
 **Adresse :** 89 Queens Head Road, Birmingham, Royaume-Uni
 
 ## 1. Stockage Local Hors Ligne

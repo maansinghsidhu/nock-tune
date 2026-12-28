@@ -1,7 +1,7 @@
 # Datenschutzerklärung — NockTune
 
 **Gültig ab:** 28. Dezember 2026  
-**Entwickler:** Northfield Software LTD (`maanindersinghsidhu@gmail.com`)
+**Entwickler:** Northfield Software LTD (`support@northfieldsoftware.co.uk`)
 
 ## 1. Lokale Speicherung
 NockTune speichert Ihre Bogen-Setups, Pfeil-Builds und Schießsitzungen lokal auf Ihrem Gerät mittels Android Room und DataStore.
@@ -13,4 +13,4 @@ Die App enthält keine Werbenetzwerke oder Tracking-SDKs.
 Google-Login und KI-Coach sind rein optional. Backup-Daten werden sicher in Firebase Firestore gespeichert.
 
 ## 4. Kontakt
-Bei Datenschutzfragen schreiben Sie an `maanindersinghsidhu@gmail.com`.
+Bei Datenschutzfragen schreiben Sie an `support@northfieldsoftware.co.uk`.
