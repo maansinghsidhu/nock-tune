@@ -19,6 +19,7 @@ object CsvSanitizer {
     const val MAX_IMPORT_RECORDS = 500
 
     private val dangerousStartChars = setOf('=', '+', '-', '@', '\t', '\r')
+    private val csvQuoteChars = charArrayOf(',', '"', '\n', '\r')
     private val json = Json {
         ignoreUnknownKeys = true
         prettyPrint = true
@@ -30,7 +31,7 @@ object CsvSanitizer {
             trimmedStart.firstOrNull()?.let { it in dangerousStartChars } == true
         val safe = if (needsPrefix) "'$raw" else raw
         val escaped = safe.replace("\"", "\"\"")
-        return if (escaped.contains(',') || escaped.contains('"') || escaped.contains('\n')) {
+        return if (escaped.any { it in csvQuoteChars }) {
             "\"$escaped\""
         } else {
             escaped

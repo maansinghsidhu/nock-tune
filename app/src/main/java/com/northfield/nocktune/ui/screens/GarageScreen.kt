@@ -31,6 +31,7 @@ import com.northfield.nocktune.R
 import com.northfield.nocktune.domain.BowInput
 import com.northfield.nocktune.ui.WorkbenchUiState
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun GarageScreen(
     state: WorkbenchUiState,
@@ -84,10 +85,10 @@ fun GarageScreen(
             LocalBackupCard(onExportBackupJson = onExportBackupJson, onImportBackupJson = onImportBackupJson)
         }
         item {
-            Row(
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(text = stringResource(R.string.garage_bows_title), style = MaterialTheme.typography.titleMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

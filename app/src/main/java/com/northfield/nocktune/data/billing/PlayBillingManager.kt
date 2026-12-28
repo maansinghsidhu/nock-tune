@@ -124,9 +124,13 @@ class PlayBillingManager(
             .setProductDetails(details)
         if (plan.isSubscription) {
             val offerToken = details.subscriptionOfferDetails?.firstOrNull()?.offerToken
-            if (offerToken != null) {
-                productParamsBuilder.setOfferToken(offerToken)
+            if (offerToken.isNullOrBlank()) {
+                _state.update {
+                    it.copy(statusMessage = "Subscription offer unavailable right now.")
+                }
+                return
             }
+            productParamsBuilder.setOfferToken(offerToken)
         }
 
         val flowParams = BillingFlowParams.newBuilder()
@@ -226,14 +230,18 @@ class PlayBillingManager(
             .build()
 
         billingClient.queryPurchasesAsync(subsParams) { subsResult, subsList ->
-            if (subsResult.responseCode == BillingClient.BillingResponseCode.OK) {
-                collected.addAll(subsList)
-            }
+            val subsOk = subsResult.responseCode == BillingClient.BillingResponseCode.OK
+            if (subsOk) collected.addAll(subsList)
             billingClient.queryPurchasesAsync(inappParams) { inappResult, inappList ->
-                if (inappResult.responseCode == BillingClient.BillingResponseCode.OK) {
-                    collected.addAll(inappList)
+                val inappOk = inappResult.responseCode == BillingClient.BillingResponseCode.OK
+                if (inappOk) collected.addAll(inappList)
+                if (subsOk && inappOk) {
+                    processPurchases(collected, userInitiated)
+                } else if (userInitiated) {
+                    _state.update {
+                        it.copy(statusMessage = "Unable to verify Play purchases right now.")
+                    }
                 }
-                processPurchases(collected, userInitiated)
             }
         }
     }

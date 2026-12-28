@@ -32,6 +32,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -135,11 +136,12 @@ fun ArrowLabScreen(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun TelemetryGrid(telemetry: ArrowTelemetry) {
+    val maxCols = if (LocalDensity.current.fontScale >= 1.3f) 2 else 3
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
-        maxItemsInEachRow = 3,
+        maxItemsInEachRow = maxCols,
     ) {
         TelemetryTile(
             label = stringResource(R.string.metric_foc),

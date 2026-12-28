@@ -1,11 +1,14 @@
 # Room & App Entities
 -keep class com.northfield.nocktune.data.local.** { *; }
--keep class * extends androidx.room.RoomDatabase
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
+-keep @androidx.room.Entity class * { *; }
+-keep @androidx.room.Dao interface * { *; }
 -dontwarn androidx.room.paging.**
 
 # Kotlinx Serialization (required under R8 fullMode)
 -keepattributes *Annotation*,InnerClasses
 -dontnote kotlinx.serialization.AnnotationsKt
+-keep @kotlinx.serialization.Serializable class com.northfield.nocktune.** { *; }
 -keepclassmembers class kotlinx.serialization.json.** {
     *** Companion;
 }
