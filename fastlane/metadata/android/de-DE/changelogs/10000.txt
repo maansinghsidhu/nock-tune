@@ -1,0 +1,1 @@
+Erstes Release v1.0.0: FOC & Spine Lab, Scheiben-Plotter, 1:1 PDF Visierstreifen, Rig Widget & KI-Tuning-Coach.

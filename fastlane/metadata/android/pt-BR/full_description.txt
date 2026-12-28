@@ -1,0 +1,11 @@
+O NockTune é uma bancada balística e de ajuste de arquearia offline para arcos compostos, recurvos e tradicionais, projetada para acampamentos de caça e campos de tiro com zero anúncios e sem login obrigatório.
+
+PRINCIPAIS RECURSOS
+• Laboratório de FOC e Spine Dinâmico: %FOC exato, peso total em grãos, energia cinética (ft·lb), momento e correspondência de spine com balança gráfica interativa.
+• Ploter Interativo de Alvo: Registre tiros em alvos WA 10-Ring, NFAA 5-Spot e Vegas para medir raio médio, CEP 50% e cliques de mira.
+• Estúdio de Fitas de Mira em Escala 1:1 (PDF Pro): Gera fitas de mira quadráticas e folhas PDF com régua de calibração de 50 mm.
+• Treinador IA de Papel e Caça (Pro): Analisa fotos de rasgos com Gemini 2.5 Flash (com fallback offline) para ajustar descanso e polias.
+• Modo de Alto Contraste Solar e Widget: Interface otimizada para exteriores com controles de 52dp e cartão de arco na tela inicial.
+
+PRIVACIDADE
+Núcleo 100% offline, sem anúncios e backup opcional na nuvem com Google.

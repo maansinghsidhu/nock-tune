@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NockTune</string>
+    <string name="widget_name">NockTune Rig Card</string>
+    <string name="widget_rig_header">%1$s</string>
+    <string name="widget_arrow_summary">%1$s gr · %2$s%% FOC · %3$s</string>
+    <string name="widget_sight_marks">%1$s işaretleri: 20=%2$s · 40=%3$s · 60=%4$s mm</string>
+
+    <string name="tile_outdoor_contrast">Güneş Kontrastı</string>
+    <string name="shortcut_arrow_lab">Ok Laboratuvarı</string>
+    <string name="shortcut_target_plotter">Hedef Çizer</string>
+    <string name="shortcut_sight_studio">Gez Şeridi</string>
+
+    <string name="nav_arrow_lab">Ok Laboratuvarı</string>
+    <string name="nav_target_plotter">Hedef</string>
+    <string name="nav_sight_studio">Gez Şeridi</string>
+    <string name="nav_garage">Garaj</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">ÜCRETSİZ</string>
+    <string name="cd_toggle_sun_mode">Dış mekan yüksek kontrastlı güneş modunu aç/kapat</string>
+    <string name="cd_switch_bow">Aktif yay teçhizatını değiştir</string>
+    <string name="cd_upgrade_pro">NockTune Pro\'ya Yükselt</string>
+
+    <string name="arrow_lab_title">Ok FOC ve Omurga (Spine) Çalışma Tezgahı</string>
+    <string name="balance_beam_title">Canlı Ok Denge Kirişi</string>
+    <string name="beam_nock_label">NOCK</string>
+    <string name="beam_midpoint_label">L/2</string>
+    <string name="beam_point_label">POINT</string>
+    <string name="metric_foc" formatted="false">% FOC</string>
+    <string name="metric_total_gr">Toplam Ağırlık</string>
+    <string name="metric_est_fps">Tahmini Hız</string>
+    <string name="metric_ke">Kinetik Enerji</string>
+    <string name="metric_momentum">Momentum</string>
+    <string name="metric_gpp">GPP</string>
+    <string name="metric_spine_match">Omurga Eşleşmesi</string>
+    <string name="unit_gr">gr</string>
+    <string name="unit_fps">fps</string>
+    <string name="unit_ftlb">ft·lb</string>
+    <string name="unit_slug_fts">slug·ft/s</string>
+    <string name="unit_in">in</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_lbs">lbs</string>
+    <string name="unit_yd">yd</string>
+    <string name="unit_m">m</string>
+
+    <string name="foc_zone_under" formatted="false">Düşük FOC (&lt;8%)</string>
+    <string name="foc_zone_target" formatted="false">Hedef FOC (8–12%)</string>
+    <string name="foc_zone_hunting" formatted="false">Avcılık FOC (12–18%)</string>
+    <string name="foc_zone_extreme" formatted="false">Aşırı FOC (&gt;18%)</string>
+
+    <string name="spine_stiff">Sert (%1$d kaydı)</string>
+    <string name="spine_optimal">Optimal (%1$d kaydı)</string>
+    <string name="spine_weak">Yumuşak (%1$d kaydı)</string>
+
+    <string name="label_arrow_name">Ok Yapılandırma Adı</string>
+    <string name="label_shaft_length">Gövde Uzunluğu (in)</string>
+    <string name="label_shaft_gpi">Gövde GPI (gr/in)</string>
+    <string name="label_shaft_spine">Statik Omurga</string>
+    <string name="label_point_grains">Uç / Av Ucu (gr)</string>
+    <string name="label_insert_grains">İç Parça / Dış Parça (gr)</string>
+    <string name="label_vanes_grains">Yelekler (gr)</string>
+    <string name="label_nock_grains">Nok ve Sargı (gr)</string>
+    <string name="label_auto_balance">Bileşenlerden otomatik denge hesapla</string>
+    <string name="label_manual_balance">Noktan Ölçülen Denge (in)</string>
+    <string name="label_draw_weight">Yay Çekiş Ağırlığı (lbs)</string>
+    <string name="label_draw_length">Çekiş Uzunluğu (in)</string>
+    <string name="label_ibo_speed">İBÖ Hızı (fps)</string>
+
+    <string name="btn_save_arrow">Yapıyı Kaydet</string>
+    <string name="btn_save_copy">Kopyasını Kaydet</string>
+    <string name="btn_compare_builds">Yapıları Karşılaştır</string>
+    <string name="btn_export_csv">CSV Dışarı Aktar</string>
+    <string name="saved_builds_title">Kaydedilen Ok Yapıları</string>
+    <string name="empty_builds_title">Henüz özel ok yapısı yok</string>
+    <string name="empty_builds_body">Yukarıdan gövde uzunluğunu, uç ağırlığını ve omurgayı ayarlayın, ardından tarifleri karşılaştırmak için Yapıyı Kaydet\'e dokunun.</string>
+
+    <string name="target_title">İnteraktif Hedef Yüzü Çizeri</string>
+    <string name="face_wa_10">WA 10-Halkası</string>
+    <string name="face_nfaa_5">NFAA 5-Nokta</string>
+    <string name="face_vegas_3">3-Halkalı Vegas</string>
+    <string name="target_distance_label">Mesafe: %1$d %2$s</string>
+    <string name="target_zoom_label">Yakınlaştırma: %1$sx</string>
+    <string name="btn_reset_zoom">Görünümü Sıfırla</string>
+    <string name="btn_undo_shot">Atışı Geri Al</string>
+    <string name="btn_clear_shots">Temizle</string>
+    <string name="btn_save_session">Oturumu Kaydet</string>
+    <string name="btn_open_ai_coach">AI Yırtık Koçu</string>
+    <string name="target_hint_tap">Ok çizmek için hedef yüzüne dokunun veya kılavuz düğmelerini kullanın</string>
+    <string name="btn_plot_center">Merkezi Çiz</string>
+    <string name="cd_nudge_up">Kılavuzu yukarı kaydır</string>
+    <string name="cd_nudge_down">Kılavuzu aşağı kaydır</string>
+    <string name="cd_nudge_left">Kılavuzu sola kaydır</string>
+    <string name="cd_nudge_right">Kılavuzu sağa kaydır</string>
+
+    <string name="stat_shots">Atışlar</string>
+    <string name="stat_score">Skor</string>
+    <string name="stat_mean_radius">Ortalama Yarıçap</string>
+    <string name="stat_cep50" formatted="false">CEP 50%</string>
+    <string name="stat_extreme_spread">Maksimum Yayılım</string>
+    <string name="sight_correction_title">Sanal Gez Tıklama Kayması</string>
+    <string name="sight_click_right">Sağa %1$d tık</string>
+    <string name="sight_click_left">Sola %1$d tık</string>
+    <string name="sight_click_up">Yukarı %1$d tık</string>
+    <string name="sight_click_down">Aşağı %1$d tık</string>
+    <string name="sight_centered">Grup X-halkasında ortalandı</string>
+    <string name="sessions_history_title">Kaydedilen Hedef Oturumları</string>
+    <string name="session_row_title">%1$d yd · %2$d atış · %3$d puan</string>
+    <string name="session_row_metrics">MR %1$s\" · ES %2$s\"</string>
+    <string name="empty_sessions_title">Kaydedilmiş hedef oturumu yok</string>
+    <string name="empty_sessions_body">Yukarıdaki hedef yüzüne en az bir ok isabeti çizin ve Oturumu Kaydet\'e basın.</string>
+
+    <string name="sight_studio_title">1:1 Ölçeksiz Kilitli Gez Şeridi Stüdyosu</string>
+    <string name="sight_anchor_20yd">20 yd Pin İşareti (mm)</string>
+    <string name="sight_anchor_60yd">60 yd Pin İşareti (mm)</string>
+    <string name="sight_anchor_18m">18 m Pin İşareti (mm)</string>
+    <string name="sight_anchor_55m">55 m Pin İşareti (mm)</string>
+    <string name="sight_unit_yards">Yarda (20–100)</string>
+    <string name="sight_unit_meters">Metre (18–90)</string>
+    <string name="sight_housing_curve">Gövde Eğriliği Telafisi</string>
+    <string name="sight_cold_drop">Soğuk Hava Hız Düşüşü (Pro)</string>
+    <string name="cold_preset_70">Standart 70°F</string>
+    <string name="cold_preset_40">Serin 40°F</string>
+    <string name="cold_preset_15">Dondurucu 15°F</string>
+    <string name="calibration_ruler_title">Fiziksel Kalibrasyon Kontrolü (50 mm / 2.00 in)</string>
+    <string name="btn_print_pdf">1:1 Gez Şeridi PDF Yazdır</string>
+    <string name="btn_export_tape_csv">Şerit CSV Dışarı Aktar</string>
+    <string name="pro_lock_print_note">Pro, 1:1 DPI kalibreli PrintManager PDF sayfalarının ve soğuk hava düşüş ön ayarlarının kilidini açar.</string>
+    <string name="tape_col_dist">Mesafe</string>
+    <string name="tape_col_drop">Düşüş (mm)</string>
+    <string name="tape_col_gap">Adım (mm)</string>
+
+    <string name="garage_title">Garaj, AI Koçu ve Bulut Senkronizasyonu</string>
+    <string name="garage_ai_card_title">Kağıt Ayarı &amp; Av Ucu AI Koçu</string>
+    <string name="garage_ai_card_desc">Kesin yatak ve makara ayarları için kağıt yırtık fotoğraflarını veya hedef gruplarını Gemini 2.5 Flash ile inceleyin.</string>
+    <string name="garage_sync_title">Çoklu Cihaz Bulut Senkronizasyonu</string>
+    <string name="garage_sync_desc_off" formatted="false">%100 çevrimdışı çalışır. İsteğe bağlı Google ile Oturum Açma, yay ayarlarını, ok yapılarını ve oturumları yedekler.</string>
+    <string name="garage_sync_signed_in">%1$s olarak oturum açıldı</string>
+    <string name="btn_google_signin">Google ile Oturum Aç</string>
+    <string name="btn_sign_out">Oturumu Kapat</string>
+    <string name="btn_sync_cloud">Bulut Yedeklemesini Senkronize Et</string>
+    <string name="garage_backup_title">Yerel JSON Yedeklemesi</string>
+    <string name="btn_export_json">JSON Dışarı Aktar</string>
+    <string name="btn_import_json">JSON İçe Aktar</string>
+    <string name="garage_display_title">Saha Ekranı ve Tema</string>
+    <string name="toggle_outdoor_contrast">Dış Mekan Yüksek Kontrastlı Güneş Modu</string>
+    <string name="toggle_dynamic_color">Material You Dinamik Renk</string>
+    <string name="garage_bows_title">Yay Kurulumları</string>
+    <string name="btn_add_bow">Yeni Yay</string>
+    <string name="btn_edit_bow">Aktif Yayı Düzenle</string>
+
+    <string name="paywall_title">NockTune Pro\'ya Yükselt</string>
+    <string name="paywall_subtitle">Reklamsız ve çevrimdışı güvenilirliğe sahip hassas saha araçları.</string>
+    <string name="paywall_feat_ai">Gemini 2.5 AI Kağıt Ayarı ve Av Ucu Koçu</string>
+    <string name="paywall_feat_pdf">1:1 Ölçek Kilitli PrintManager Gez Şeridi PDF</string>
+    <string name="paywall_feat_sync">Bulut Çoklu Yay Yedekleme ve Yapı Karşılaştırma</string>
+    <string name="paywall_feat_cold">Soğuk Hava Hız Düşüşü ve Sınırsız Tur</string>
+    <string name="plan_monthly_title">Aylık Pro</string>
+    <string name="plan_yearly_title">Yıllık Pro</string>
+    <string name="plan_yearly_badge">EN İYİ DEĞER</string>
+    <string name="plan_lifetime_title">Ömür Boyu Kilit Açma</string>
+    <string name="btn_restore_purchases">Satın Alımları Geri Yükle</string>
+    <string name="btn_close">Kapat</string>
+    <string name="pro_preview_label">Hata Ayıklama / Test Pro Önizlemesi (Çevrimdışı QA)</string>
+    <string name="pro_status_active">NockTune Pro Aktif</string>
+    <string name="pro_status_free">Ücretsiz Katman Aktif</string>
+    <string name="pro_pending_msg">Satın alma Play Store onayını bekliyor</string>
+
+    <string name="ai_sheet_title">Kağıt Ayarı ve Av Ucu Koçu</string>
+    <string name="ai_pick_photo">Yırtık / Hedef Fotoğrafı Seç</string>
+    <string name="ai_photo_attached">Fotoğraf eklendi</string>
+    <string name="ai_select_pattern">Kağıt Yırtığı veya Grup Desenini Seç</string>
+    <string name="pattern_nock_high">Nok Yüksek</string>
+    <string name="pattern_nock_low">Nok Düşük</string>
+    <string name="pattern_nock_left">Nok Sol</string>
+    <string name="pattern_nock_right">Nok Sağ</string>
+    <string name="pattern_bullet">Mermi Deliği</string>
+    <string name="btn_run_ai_coach">Yırtığı Teşhis Et ve Ayarla</string>
+    <string name="ai_running">Yırtık ve balistik analiz ediliyor…</string>
+    <string name="ai_rest_label">Yatak ve Nok Ayarı</string>
+    <string name="ai_cam_label">Makara Eğriliği ve Gergi Kılavuzu</string>
+    <string name="ai_broadhead_label">Av Ucu Grup Eğilimi</string>
+    <string name="ai_source_offline">Çevrimdışı Balistik Kural Motoru</string>
+    <string name="ai_source_gemini">Gemini 2.5 Flash Canlı</string>
+
+    <string name="compare_title">Ok Yapılarını Karşılaştır</string>
+    <string name="bow_editor_title">Yay Kurulumunu Yapılandır</string>
+    <string name="bow_name_label">Yay Adı</string>
+    <string name="bow_type_compound">Kompakt (Compound)</string>
+    <string name="bow_type_recurve">Klasik (Recurve)</string>
+    <string name="bow_type_longbow">Uzun Yay (Longbow)</string>
+    <string name="bow_brace_label">Gergi Yüksekliği (in)</string>
+    <string name="bow_sight_radius_label">Gez Yarıçapı (in)</string>
+    <string name="bow_clicks_label">Gez Tıklamaları / in @ 20 yd</string>
+    <string name="btn_save">Kaydet</string>
+    <string name="btn_cancel">İptal</string>
+    <string name="btn_delete">Sil</string>
+
+    <string name="msg_arrow_saved">Ok yapısı kaydedildi</string>
+    <string name="msg_session_saved">Hedef oturumu kaydedildi</string>
+    <string name="msg_bow_saved">Yay kurulumu kaydedildi</string>
+    <string name="msg_export_ok">Başarıyla dışa aktarıldı</string>
+    <string name="msg_import_ok">%1$d yay ve %2$d ok içe aktarıldı</string>
+    <string name="msg_import_failed">İçe aktarma başarısız: %1$s</string>
+    <string name="msg_pro_required_compare">3+ yapıyı karşılaştırmak için Pro gerekir (1 ücretsiz karşılaştırma)</string>
+</resources>

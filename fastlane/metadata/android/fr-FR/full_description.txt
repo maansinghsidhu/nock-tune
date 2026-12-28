@@ -1,0 +1,11 @@
+NockTune est un atelier balistique hors ligne de précision pour les archers à poulies, classiques et traditionnels — conçu pour les camps de chasse et parcours 3D sans publicité ni connexion obligatoire.
+
+FONCTIONNALITÉS CLÉS
+• Labo FOC &amp; Spine Dynamique : calcul exact du % FOC, masse totale en grains, énergie cinétique (ft·lb), quantité de mouvement et accord de spine avec fléau d'équilibre interactif.
+• Traceur Interactif sur Blason : pointez vos impacts sur blasons WA 10 zones, NFAA 5-Spot et Vegas 3-Spot pour calculer le rayon moyen, CEP 50%, écart maximal et clics de viseur.
+• Studio Bande de Visée 1:1 (PDF Pro) : générez des bandes quadratiques par yard ou mètre depuis vos repères à 20 yd et 60 yd, avec PDF PrintManager 72 DPI et règle physique 50 mm / 2,00 po.
+• Coach IA Test Papier &amp; Lames (Pro) : sélectionnez une photo de déchirure sans permission stockage pour obtenir des réglages précis via Gemini 2.5 Flash (avec repli hors ligne).
+• Mode Soleil Haut Contraste &amp; Widget Glance : commandes 52dp+ adaptées aux gants et tuile de réglages rapides.
+
+CONFIDENTIALITÉ
+Cœur 100% hors ligne, zéro publicité et sauvegarde cloud Google optionnelle.

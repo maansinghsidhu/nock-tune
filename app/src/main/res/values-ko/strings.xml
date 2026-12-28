@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NockTune</string>
+    <string name="widget_name">NockTune 장비 카드</string>
+    <string name="widget_rig_header">%1$s</string>
+    <string name="widget_arrow_summary">%1$s gr · %2$s%% FOC · %3$s</string>
+    <string name="widget_sight_marks">%1$s 눈금: 20=%2$s · 40=%3$s · 60=%4$s mm</string>
+
+    <string name="tile_outdoor_contrast">야외 고대비</string>
+    <string name="shortcut_arrow_lab">화살 연구실</string>
+    <string name="shortcut_target_plotter">표적 플로터</string>
+    <string name="shortcut_sight_studio">조준 테이프</string>
+
+    <string name="nav_arrow_lab">화살 연구실</string>
+    <string name="nav_target_plotter">표적</string>
+    <string name="nav_sight_studio">조준 테이프</string>
+    <string name="nav_garage">장비고</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">무료</string>
+    <string name="cd_toggle_sun_mode">야외 고대비 태양 모드 전환</string>
+    <string name="cd_switch_bow">활성 활 장비 전환</string>
+    <string name="cd_upgrade_pro">NockTune Pro로 업그레이드</string>
+
+    <string name="arrow_lab_title">화살 FOC &amp; 스파인 작업실</string>
+    <string name="balance_beam_title">실시간 화살 균형 빔</string>
+    <string name="beam_nock_label">노크</string>
+    <string name="beam_midpoint_label">L/2</string>
+    <string name="beam_point_label">촉</string>
+    <string name="metric_foc" formatted="false">% FOC</string>
+    <string name="metric_total_gr">총 중량</string>
+    <string name="metric_est_fps">예상 속도</string>
+    <string name="metric_ke">운동 에너지</string>
+    <string name="metric_momentum">운동량</string>
+    <string name="metric_gpp">GPP</string>
+    <string name="metric_spine_match">스파인 적합성</string>
+    <string name="unit_gr">gr</string>
+    <string name="unit_fps">fps</string>
+    <string name="unit_ftlb">ft·lb</string>
+    <string name="unit_slug_fts">slug·ft/s</string>
+    <string name="unit_in">in</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_lbs">lbs</string>
+    <string name="unit_yd">yd</string>
+    <string name="unit_m">m</string>
+
+    <string name="foc_zone_under" formatted="false">저 FOC (&lt;8%)</string>
+    <string name="foc_zone_target" formatted="false">표적용 FOC (8–12%)</string>
+    <string name="foc_zone_hunting" formatted="false">사냥용 FOC (12–18%)</string>
+    <string name="foc_zone_extreme" formatted="false">극한 FOC (&gt;18%)</string>
+
+    <string name="spine_stiff">강함 (%1$d 권장)</string>
+    <string name="spine_optimal">최적 (%1$d 권장)</string>
+    <string name="spine_weak">약함 (%1$d 권장)</string>
+
+    <string name="label_arrow_name">화살 세팅 이름</string>
+    <string name="label_shaft_length">샤프트 길이 (in)</string>
+    <string name="label_shaft_gpi">샤프트 GPI (gr/in)</string>
+    <string name="label_shaft_spine">정적 스파인</string>
+    <string name="label_point_grains">촉 / 브로드헤드 (gr)</string>
+    <string name="label_insert_grains">인서트 / 아웃서트 (gr)</string>
+    <string name="label_vanes_grains">깃 (gr)</string>
+    <string name="label_nock_grains">노크 &amp; 랩 (gr)</string>
+    <string name="label_auto_balance">부품 기준 균형점 자동 계산</string>
+    <string name="label_manual_balance">노크 기준 실측 균형점 (in)</string>
+    <string name="label_draw_weight">활 드로우 웨이트 (lbs)</string>
+    <string name="label_draw_length">드로우 길이 (in)</string>
+    <string name="label_ibo_speed">IBO 속도 (fps)</string>
+
+    <string name="btn_save_arrow">세팅 저장</string>
+    <string name="btn_save_copy">사본 저장</string>
+    <string name="btn_compare_builds">세팅 비교</string>
+    <string name="btn_export_csv">CSV 내보내기</string>
+    <string name="saved_builds_title">저장된 화살 세팅</string>
+    <string name="empty_builds_title">아직 저장된 맞춤 화살 세팅이 없습니다</string>
+    <string name="empty_builds_body">위에서 샤프트 길이, 촉 무게, 스파인을 조절한 뒤 세팅 저장을 눌러 레시피를 비교하세요.</string>
+
+    <string name="target_title">대화형 표적지 플로터</string>
+    <string name="face_wa_10">WA 10링</string>
+    <string name="face_nfaa_5">NFAA 5스팟</string>
+    <string name="face_vegas_3">3링 베가스</string>
+    <string name="target_distance_label">거리: %1$d %2$s</string>
+    <string name="target_zoom_label">확대: %1$sx</string>
+    <string name="btn_reset_zoom">화면 초기화</string>
+    <string name="btn_undo_shot">발사 취소</string>
+    <string name="btn_clear_shots">지우기</string>
+    <string name="btn_save_session">세션 저장</string>
+    <string name="btn_open_ai_coach">AI 티어 코치</string>
+    <string name="target_hint_tap">표적지를 탭해 탄착점을 찍거나 조준선 버튼을 사용하세요</string>
+    <string name="btn_plot_center">중앙 찍기</string>
+    <string name="cd_nudge_up">조준선 위로 이동</string>
+    <string name="cd_nudge_down">조준선 아래로 이동</string>
+    <string name="cd_nudge_left">조준선 왼쪽으로 이동</string>
+    <string name="cd_nudge_right">조준선 오른쪽으로 이동</string>
+
+    <string name="stat_shots">발수</string>
+    <string name="stat_score">점수</string>
+    <string name="stat_mean_radius">평균 반경</string>
+    <string name="stat_cep50" formatted="false">CEP 50%</string>
+    <string name="stat_extreme_spread">최대 산포</string>
+    <string name="sight_correction_title">가상 조준기 클릭 보정</string>
+    <string name="sight_click_right">오른쪽 %1$d클릭</string>
+    <string name="sight_click_left">왼쪽 %1$d클릭</string>
+    <string name="sight_click_up">위 %1$d클릭</string>
+    <string name="sight_click_down">아래 %1$d클릭</string>
+    <string name="sight_centered">탄착군이 X링 중앙에 정렬됨</string>
+    <string name="sessions_history_title">저장된 표적 세션</string>
+    <string name="session_row_title">%1$d yd · %2$d발 · %3$d점</string>
+    <string name="session_row_metrics">MR %1$s\" · ES %2$s\"</string>
+    <string name="empty_sessions_title">저장된 표적 세션이 없습니다</string>
+    <string name="empty_sessions_body">위 표적지에 최소 한 발 이상의 탄착점을 기록한 뒤 세션 저장을 누르세요.</string>
+
+    <string name="sight_studio_title">1:1 배율 고정 조준 테이프 스튜디오</string>
+    <string name="sight_anchor_20yd">20 yd 핀 눈금 (mm)</string>
+    <string name="sight_anchor_60yd">60 yd 핀 눈금 (mm)</string>
+    <string name="sight_anchor_18m">18 m 핀 눈금 (mm)</string>
+    <string name="sight_anchor_55m">55 m 핀 눈금 (mm)</string>
+    <string name="sight_unit_yards">야드 (20–100)</string>
+    <string name="sight_unit_meters">미터 (18–90)</string>
+    <string name="sight_housing_curve">하우징 곡률 보정</string>
+    <string name="sight_cold_drop">한랭지 속도 저하 보정 (Pro)</string>
+    <string name="cold_preset_70">표준 70°F</string>
+    <string name="cold_preset_40">쌀쌀함 40°F</string>
+    <string name="cold_preset_15">혹한 15°F</string>
+    <string name="calibration_ruler_title">실물 보정 확인자 (50 mm / 2.00 in)</string>
+    <string name="btn_print_pdf">1:1 조준 테이프 PDF 인쇄</string>
+    <string name="btn_export_tape_csv">테이프 CSV 내보내기</string>
+    <string name="pro_lock_print_note">Pro에서는 1:1 DPI 보정 PrintManager PDF 시트와 한랭지 속도 저하 프리셋이 잠금 해제됩니다.</string>
+    <string name="tape_col_dist">거리</string>
+    <string name="tape_col_drop">낙차 (mm)</string>
+    <string name="tape_col_gap">간격 (mm)</string>
+
+    <string name="garage_title">장비고, AI 코치 &amp; 클라우드 동기화</string>
+    <string name="garage_ai_card_title">페이퍼 튜닝 &amp; 브로드헤드 AI 코치</string>
+    <string name="garage_ai_card_desc">Gemini 2.5 Flash로 페이퍼 티어 사진이나 탄착군을 분석해 정확한 레스트 및 캠 조정 값을 확인하세요.</string>
+    <string name="garage_sync_title">다중 기기 클라우드 동기화</string>
+    <string name="garage_sync_desc_off" formatted="false">100% 오프라인으로 작동합니다. 선택적 Google 로그인으로 활 설정, 화살 세팅, 세션을 백업할 수 있습니다.</string>
+    <string name="garage_sync_signed_in">%1$s 계정으로 로그인됨</string>
+    <string name="btn_google_signin">Google로 로그인</string>
+    <string name="btn_sign_out">로그아웃</string>
+    <string name="btn_sync_cloud">클라우드 백업 동기화</string>
+    <string name="garage_backup_title">로컬 JSON 백업</string>
+    <string name="btn_export_json">JSON 내보내기</string>
+    <string name="btn_import_json">JSON 가져오기</string>
+    <string name="garage_display_title">필드 디스플레이 &amp; 테마</string>
+    <string name="toggle_outdoor_contrast">야외 고대비 태양 모드</string>
+    <string name="toggle_dynamic_color">Material You 다이나믹 컬러</string>
+    <string name="garage_bows_title">활 세팅</string>
+    <string name="btn_add_bow">새 활</string>
+    <string name="btn_edit_bow">활성 활 편집</string>
+
+    <string name="paywall_title">NockTune Pro로 업그레이드</string>
+    <string name="paywall_subtitle">광고 없는 오프라인 환경에서 정밀 필드 도구를 사용하세요.</string>
+    <string name="paywall_feat_ai">Gemini 2.5 AI 페이퍼 튜닝 &amp; 브로드헤드 코치</string>
+    <string name="paywall_feat_pdf">1:1 배율 고정 PrintManager 조준 테이프 PDF</string>
+    <string name="paywall_feat_sync">클라우드 다중 활 백업 &amp; 세팅 비교</string>
+    <string name="paywall_feat_cold">한랭지 속도 저하 보정 &amp; 무제한 라운드</string>
+    <string name="plan_monthly_title">월간 Pro</string>
+    <string name="plan_yearly_title">연간 Pro</string>
+    <string name="plan_yearly_badge">최고의 가치</string>
+    <string name="plan_lifetime_title">평생 잠금 해제</string>
+    <string name="btn_restore_purchases">구매 복원</string>
+    <string name="btn_close">닫기</string>
+    <string name="pro_preview_label">디버그 / 테스트 Pro 미리보기 (오프라인 QA)</string>
+    <string name="pro_status_active">NockTune Pro 활성화됨</string>
+    <string name="pro_status_free">무료 등급 활성화됨</string>
+    <string name="pro_pending_msg">Play 스토어 구매 확인 대기 중</string>
+
+    <string name="ai_sheet_title">페이퍼 튜닝 &amp; 브로드헤드 코치</string>
+    <string name="ai_pick_photo">티어 / 표적 사진 선택</string>
+    <string name="ai_photo_attached">사진 첨부됨</string>
+    <string name="ai_select_pattern">페이퍼 티어 또는 탄착 패턴 선택</string>
+    <string name="pattern_nock_high">노크 하이</string>
+    <string name="pattern_nock_low">노크 로우</string>
+    <string name="pattern_nock_left">노크 레프트</string>
+    <string name="pattern_nock_right">노크 라이트</string>
+    <string name="pattern_bullet">불릿 홀</string>
+    <string name="btn_run_ai_coach">티어 진단 &amp; 튜닝</string>
+    <string name="ai_running">티어 및 탄도 분석 중…</string>
+    <string name="ai_rest_label">레스트 &amp; 노크 조정</string>
+    <string name="ai_cam_label">캠 린 &amp; 브레이스 안내</string>
+    <string name="ai_broadhead_label">브로드헤드 탄착 편향</string>
+    <string name="ai_source_offline">오프라인 탄도 규칙 엔진</string>
+    <string name="ai_source_gemini">Gemini 2.5 Flash 라이브</string>
+
+    <string name="compare_title">화살 세팅 비교</string>
+    <string name="bow_editor_title">활 세팅 구성</string>
+    <string name="bow_name_label">활 이름</string>
+    <string name="bow_type_compound">컴파운드</string>
+    <string name="bow_type_recurve">리커브</string>
+    <string name="bow_type_longbow">롱보우</string>
+    <string name="bow_brace_label">브레이스 하이트 (in)</string>
+    <string name="bow_sight_radius_label">조준기 반경 (in)</string>
+    <string name="bow_clicks_label">20 yd 기준 인치당 조준 클릭 수</string>
+    <string name="btn_save">저장</string>
+    <string name="btn_cancel">취소</string>
+    <string name="btn_delete">삭제</string>
+
+    <string name="msg_arrow_saved">화살 세팅이 저장되었습니다</string>
+    <string name="msg_session_saved">표적 세션이 저장되었습니다</string>
+    <string name="msg_bow_saved">활 세팅이 저장되었습니다</string>
+    <string name="msg_export_ok">성공적으로 내보냈습니다</string>
+    <string name="msg_import_ok">활 %1$d개와 화살 %2$d개를 가져왔습니다</string>
+    <string name="msg_import_failed">가져오기 실패: %1$s</string>
+    <string name="msg_pro_required_compare">3개 이상의 세팅을 비교하려면 Pro가 필요합니다 (무료 1회 비교 가능)</string>
+</resources>

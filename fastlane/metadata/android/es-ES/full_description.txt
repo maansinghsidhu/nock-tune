@@ -1,0 +1,11 @@
+NockTune es un banco de trabajo balístico y de afinación de arquería fuera de línea para arcos de poleas, recurvos y tradicionales, diseñado para campamentos de caza y campos de tiro con cero anuncios y sin inicio de sesión obligatorio.
+
+CARACTERÍSTICAS PRINCIPALES
+• Laboratorio de FOC y Spine Dinámico: %FOC exacto, peso total en granos, energía cinética (ft·lb), momento y coincidencia de spine con balanza de flechas interactiva.
+• Plóter Interactivo de Blanco: Registra tiros en blancos WA 10-Ring, NFAA 5-Spot y Vegas para medir radio medio, CEP 50% y clics de mira.
+• Estudio de Cintas de Mira a Escala 1:1 (PDF Pro): Genera cintas de mira cuadráticas y hojas PDF con regla de calibración de 50 mm.
+• Entrenador IA de Papel y Caza (Pro): Analiza fotos de rotura con Gemini 2.5 Flash (con respaldo offline) para ajustar reposa y poleas.
+• Modo de Alto Contraste y Widget: Interfaz optimizada para exteriores con controles de 52dp y tarjeta de equipo.
+
+PRIVACIDAD
+Núcleo 100% offline, sin anuncios y respaldo opcional en la nube con Google.

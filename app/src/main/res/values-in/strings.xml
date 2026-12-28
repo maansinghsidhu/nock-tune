@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NockTune</string>
+    <string name="widget_name">NockTune Rig Card</string>
+    <string name="widget_rig_header">%1$s</string>
+    <string name="widget_arrow_summary">%1$s gr · %2$s%% FOC · %3$s</string>
+    <string name="widget_sight_marks">%1$s tanda: 20=%2$s · 40=%3$s · 60=%4$s mm</string>
+
+    <string name="tile_outdoor_contrast">Kontras Matahari</string>
+    <string name="shortcut_arrow_lab">Lab Anak Panah</string>
+    <string name="shortcut_target_plotter">Plotter Target</string>
+    <string name="shortcut_sight_studio">Tape Sight</string>
+
+    <string name="nav_arrow_lab">Lab Anak Panah</string>
+    <string name="nav_target_plotter">Target</string>
+    <string name="nav_sight_studio">Tape Sight</string>
+    <string name="nav_garage">Garasi</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">GRATIS</string>
+    <string name="cd_toggle_sun_mode">Alihkan mode kontras tinggi luar ruangan</string>
+    <string name="cd_switch_bow">Ganti rig busur aktif</string>
+    <string name="cd_upgrade_pro">Tingkatkan ke NockTune Pro</string>
+
+    <string name="arrow_lab_title">Workbench FOC &amp; Spine Anak Panah</string>
+    <string name="balance_beam_title">Beam Keseimbangan Anak Panah Langsung</string>
+    <string name="beam_nock_label">NOCK</string>
+    <string name="beam_midpoint_label">L/2</string>
+    <string name="beam_point_label">POINT</string>
+    <string name="metric_foc" formatted="false">% FOC</string>
+    <string name="metric_total_gr">Berat Total</string>
+    <string name="metric_est_fps">Perkiraan Kecepatan</string>
+    <string name="metric_ke">Energi Kinetik</string>
+    <string name="metric_momentum">Momentum</string>
+    <string name="metric_gpp">GPP</string>
+    <string name="metric_spine_match">Kecocokan Spine</string>
+    <string name="unit_gr">gr</string>
+    <string name="unit_fps">fps</string>
+    <string name="unit_ftlb">ft·lb</string>
+    <string name="unit_slug_fts">slug·ft/s</string>
+    <string name="unit_in">in</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_lbs">lbs</string>
+    <string name="unit_yd">yd</string>
+    <string name="unit_m">m</string>
+
+    <string name="foc_zone_under" formatted="false">FOC Rendah (&lt;8%)</string>
+    <string name="foc_zone_target" formatted="false">FOC Target (8–12%)</string>
+    <string name="foc_zone_hunting" formatted="false">FOC Berburu (12–18%)</string>
+    <string name="foc_zone_extreme" formatted="false">FOC Ekstrim (&gt;18%)</string>
+
+    <string name="spine_stiff">Kaku (%1$d rek)</string>
+    <string name="spine_optimal">Optimal (%1$d rek)</string>
+    <string name="spine_weak">Lunak (%1$d rek)</string>
+
+    <string name="label_arrow_name">Nama Build Anak Panah</string>
+    <string name="label_shaft_length">Panjang Shaft (in)</string>
+    <string name="label_shaft_gpi">Shaft GPI (gr/in)</string>
+    <string name="label_shaft_spine">Spine Statis</string>
+    <string name="label_point_grains">Point / Broadhead (gr)</string>
+    <string name="label_insert_grains">Insert / Outsert (gr)</string>
+    <string name="label_vanes_grains">Vanes (gr)</string>
+    <string name="label_nock_grains">Nock &amp; Wrap (gr)</string>
+    <string name="label_auto_balance">Hitung otomatis keseimbangan dari komponen</string>
+    <string name="label_manual_balance">Keseimbangan Terukur dari Nock (in)</string>
+    <string name="label_draw_weight">Berat Tarikan Busur (lbs)</string>
+    <string name="label_draw_length">Panjang Tarikan (in)</string>
+    <string name="label_ibo_speed">Kecepatan IBO (fps)</string>
+
+    <string name="btn_save_arrow">Simpan Build</string>
+    <string name="btn_save_copy">Simpan Salinan</string>
+    <string name="btn_compare_builds">Bandingkan Build</string>
+    <string name="btn_export_csv">Ekspor CSV</string>
+    <string name="saved_builds_title">Build Anak Panah Tersimpan</string>
+    <string name="empty_builds_title">Belum ada build anak panah kustom</string>
+    <string name="empty_builds_body">Tentukan panjang shaft, berat point, dan spine di atas, lalu ketuk Simpan Build untuk membandingkan resep.</string>
+
+    <string name="target_title">Plotter Muka Target Interaktif</string>
+    <string name="face_wa_10">WA 10-Ring</string>
+    <string name="face_nfaa_5">NFAA 5-Spot</string>
+    <string name="face_vegas_3">3-Ring Vegas</string>
+    <string name="target_distance_label">Jarak: %1$d %2$s</string>
+    <string name="target_zoom_label">Zoom: %1$sx</string>
+    <string name="btn_reset_zoom">Reset Tampilan</string>
+    <string name="btn_undo_shot">Batalkan Shot</string>
+    <string name="btn_clear_shots">Hapus</string>
+    <string name="btn_save_session">Simpan Sesi</string>
+    <string name="btn_open_ai_coach">Pelatih AI Tear</string>
+    <string name="target_hint_tap">Ketuk muka target untuk memplot anak panah atau gunakan tombol reticle</string>
+    <string name="btn_plot_center">Plot Tengah</string>
+    <string name="cd_nudge_up">Geser reticle ke atas</string>
+    <string name="cd_nudge_down">Geser reticle ke bawah</string>
+    <string name="cd_nudge_left">Geser reticle ke kiri</string>
+    <string name="cd_nudge_right">Geser reticle ke kanan</string>
+
+    <string name="stat_shots">Shot</string>
+    <string name="stat_score">Skor</string>
+    <string name="stat_mean_radius">Radius Rata-rata</string>
+    <string name="stat_cep50" formatted="false">CEP 50%</string>
+    <string name="stat_extreme_spread">Spread Maks</string>
+    <string name="sight_correction_title">Pergeseran Klik Sight Virtual</string>
+    <string name="sight_click_right">Kanan %1$d klik</string>
+    <string name="sight_click_left">Kiri %1$d klik</string>
+    <string name="sight_click_up">Atas %1$d klik</string>
+    <string name="sight_click_down">Bawah %1$d klik</string>
+    <string name="sight_centered">Grup terpusat pada X-ring</string>
+    <string name="sessions_history_title">Sesi Target Tersimpan</string>
+    <string name="session_row_title">%1$d yd · %2$d shot · %3$d pt</string>
+    <string name="session_row_metrics">MR %1$s\" · ES %2$s\"</string>
+    <string name="empty_sessions_title">Tidak ada sesi target tersimpan</string>
+    <string name="empty_sessions_body">Plot setidaknya satu dampak anak panah pada muka target di atas dan tekan Simpan Sesi.</string>
+
+    <string name="sight_studio_title">Studio Tape Sight Terkunci Skala 1:1</string>
+    <string name="sight_anchor_20yd">Tanda Pin 20 yd (mm)</string>
+    <string name="sight_anchor_60yd">Tanda Pin 60 yd (mm)</string>
+    <string name="sight_anchor_18m">Tanda Pin 18 m (mm)</string>
+    <string name="sight_anchor_55m">Tanda Pin 55 m (mm)</string>
+    <string name="sight_unit_yards">Yard (20–100)</string>
+    <string name="sight_unit_meters">Meter (18–90)</string>
+    <string name="sight_housing_curve">Kompensasi Kelengkungan Housing</string>
+    <string name="sight_cold_drop">Penurunan Kecepatan Cuaca Dingin (Pro)</string>
+    <string name="cold_preset_70">Standar 70°F</string>
+    <string name="cold_preset_40">Sejuk 40°F</string>
+    <string name="cold_preset_15">Beku 15°F</string>
+    <string name="calibration_ruler_title">Pemeriksaan Kalibrasi Fisik (50 mm / 2.00 in)</string>
+    <string name="btn_print_pdf">Cetak PDF Tape Sight 1:1</string>
+    <string name="btn_export_tape_csv">Ekspor CSV Tape</string>
+    <string name="pro_lock_print_note">Pro membuka lembar PDF PrintManager terkalibrasi DPI 1:1 dan preset penurunan cuaca dingin.</string>
+    <string name="tape_col_dist">Jarak</string>
+    <string name="tape_col_drop">Drop (mm)</string>
+    <string name="tape_col_gap">Langkah (mm)</string>
+
+    <string name="garage_title">Garasi, Pelatih AI &amp; Sinkronisasi Cloud</string>
+    <string name="garage_ai_card_title">Pelatih AI Paper-Tune &amp; Broadhead</string>
+    <string name="garage_ai_card_desc">Periksa foto robekan kertas atau grup target dengan Gemini 2.5 Flash untuk penyesuaian rest dan cam yang tepat.</string>
+    <string name="garage_sync_title">Sinkronisasi Cloud Multi-Perangkat</string>
+    <string name="garage_sync_desc_off" formatted="false">Bekerja 100% offline. Login Google opsional mencadangkan setup busur, build anak panah, dan sesi.</string>
+    <string name="garage_sync_signed_in">Masuk sebagai %1$s</string>
+    <string name="btn_google_signin">Masuk dengan Google</string>
+    <string name="btn_sign_out">Keluar</string>
+    <string name="btn_sync_cloud">Sinkronkan Cadangan Cloud</string>
+    <string name="garage_backup_title">Cadangan JSON Lokal</string>
+    <string name="btn_export_json">Ekspor JSON</string>
+    <string name="btn_import_json">Impor JSON</string>
+    <string name="garage_display_title">Tampilan &amp; Tema Field</string>
+    <string name="toggle_outdoor_contrast">Mode Matahari Kontras Tinggi Luar Ruangan</string>
+    <string name="toggle_dynamic_color">Warna Dinamis Material You</string>
+    <string name="garage_bows_title">Setup Busur</string>
+    <string name="btn_add_bow">Busur Baru</string>
+    <string name="btn_edit_bow">Edit Busur Aktif</string>
+
+    <string name="paywall_title">Tingkatkan ke NockTune Pro</string>
+    <string name="paywall_subtitle">Alat field presisi tanpa iklan dan keandalan offline.</string>
+    <string name="paywall_feat_ai">Pelatih AI Paper-Tune &amp; Broadhead Gemini 2.5</string>
+    <string name="paywall_feat_pdf">PDF Tape Sight PrintManager Terkunci Skala 1:1</string>
+    <string name="paywall_feat_sync">Cadangan Multi-Busur Cloud &amp; Perbandingan Build</string>
+    <string name="paywall_feat_cold">Penurunan Kecepatan Cuaca Dingin &amp; Round Tak Terbatas</string>
+    <string name="plan_monthly_title">Pro Bulanan</string>
+    <string name="plan_yearly_title">Pro Tahunan</string>
+    <string name="plan_yearly_badge">NILAI TERBAIK</string>
+    <string name="plan_lifetime_title">Buka Kunci Seumur Hidup</string>
+    <string name="btn_restore_purchases">Pulihkan Pembelian</string>
+    <string name="btn_close">Tutup</string>
+    <string name="pro_preview_label">Debug / Tes Pratinjau Pro (QA Offline)</string>
+    <string name="pro_status_active">NockTune Pro Aktif</string>
+    <string name="pro_status_free">Tier Gratis Aktif</string>
+    <string name="pro_pending_msg">Pembelian tertunda konfirmasi Play Store</string>
+
+    <string name="ai_sheet_title">Pelatih Paper-Tune &amp; Broadhead</string>
+    <string name="ai_pick_photo">Pilih Foto Robekan / Target</string>
+    <string name="ai_photo_attached">Foto dilampirkan</string>
+    <string name="ai_select_pattern">Pilih Pola Robekan Kertas atau Grup</string>
+    <string name="pattern_nock_high">Nock Tinggi</string>
+    <string name="pattern_nock_low">Nock Rendah</string>
+    <string name="pattern_nock_left">Nock Kiri</string>
+    <string name="pattern_nock_right">Nock Kanan</string>
+    <string name="pattern_bullet">Lubang Peluru</string>
+    <string name="btn_run_ai_coach">Diagnosis Robekan &amp; Tune</string>
+    <string name="ai_running">Menganalisis robekan &amp; balistik…</string>
+    <string name="ai_rest_label">Penyesuaian Rest &amp; Nock</string>
+    <string name="ai_cam_label">Panduan Cam Lean &amp; Brace</string>
+    <string name="ai_broadhead_label">Bias Grup Broadhead</string>
+    <string name="ai_source_offline">Mesin Aturan Balistik Offline</string>
+    <string name="ai_source_gemini">Gemini 2.5 Flash Langsung</string>
+
+    <string name="compare_title">Bandingkan Build Anak Panah</string>
+    <string name="bow_editor_title">Konfigurasi Setup Busur</string>
+    <string name="bow_name_label">Nama Busur</string>
+    <string name="bow_type_compound">Compound</string>
+    <string name="bow_type_recurve">Recurve</string>
+    <string name="bow_type_longbow">Longbow</string>
+    <string name="bow_brace_label">Tinggi Brace (in)</string>
+    <string name="bow_sight_radius_label">Radius Sight (in)</string>
+    <string name="bow_clicks_label">Klik Sight / in @ 20 yd</string>
+    <string name="btn_save">Simpan</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="btn_delete">Hapus</string>
+
+    <string name="msg_arrow_saved">Build anak panah tersimpan</string>
+    <string name="msg_session_saved">Sesi target tersimpan</string>
+    <string name="msg_bow_saved">Setup busur tersimpan</string>
+    <string name="msg_export_ok">Berhasil diekspor</string>
+    <string name="msg_import_ok">%1$d busur dan %2$d panah diimpor</string>
+    <string name="msg_import_failed">Impor gagal: %1$s</string>
+    <string name="msg_pro_required_compare">Pro diperlukan untuk membandingkan 3+ build (1 perbandingan gratis)</string>
+</resources>

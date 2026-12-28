@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NockTune</string>
+    <string name="widget_name">Fiche Équipement NockTune</string>
+    <string name="widget_rig_header">%1$s</string>
+    <string name="widget_arrow_summary">%1$s gr · %2$s%% FOC · %3$s</string>
+    <string name="widget_sight_marks">Repères %1$s : 20=%2$s · 40=%3$s · 60=%4$s mm</string>
+
+    <string name="tile_outdoor_contrast">Contraste Soleil</string>
+    <string name="shortcut_arrow_lab">Labo Flèche</string>
+    <string name="shortcut_target_plotter">Traceur Cible</string>
+    <string name="shortcut_sight_studio">Bande de Visée</string>
+
+    <string name="nav_arrow_lab">Labo Flèche</string>
+    <string name="nav_target_plotter">Cible</string>
+    <string name="nav_sight_studio">Bande Visée</string>
+    <string name="nav_garage">Atelier</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">GRATUIT</string>
+    <string name="cd_toggle_sun_mode">Activer ou désactiver le mode soleil haut contraste</string>
+    <string name="cd_switch_bow">Changer d\'arc actif</string>
+    <string name="cd_upgrade_pro">Passer à NockTune Pro</string>
+
+    <string name="arrow_lab_title">Atelier FOC &amp; Spine de Flèche</string>
+    <string name="balance_beam_title">Fléau d\'Équilibre en Direct</string>
+    <string name="beam_nock_label">ENCOCHE</string>
+    <string name="beam_midpoint_label">L/2</string>
+    <string name="beam_point_label">POINTE</string>
+    <string name="metric_foc" formatted="false">% FOC</string>
+    <string name="metric_total_gr">Masse Totale</string>
+    <string name="metric_est_fps">Vitesse Est.</string>
+    <string name="metric_ke">Énergie Cinétique</string>
+    <string name="metric_momentum">Quantité Mouv.</string>
+    <string name="metric_gpp">GPP</string>
+    <string name="metric_spine_match">Accord Spine</string>
+    <string name="unit_gr">gr</string>
+    <string name="unit_fps">fps</string>
+    <string name="unit_ftlb">ft·lb</string>
+    <string name="unit_slug_fts">slug·ft/s</string>
+    <string name="unit_in">po</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_lbs">lb</string>
+    <string name="unit_yd">yd</string>
+    <string name="unit_m">m</string>
+
+    <string name="foc_zone_under" formatted="false">Sous-FOC (&lt;8%)</string>
+    <string name="foc_zone_target" formatted="false">FOC Cible (8–12%)</string>
+    <string name="foc_zone_hunting" formatted="false">FOC Chasse (12–18%)</string>
+    <string name="foc_zone_extreme" formatted="false">FOC Extrême (&gt;18%)</string>
+
+    <string name="spine_stiff">Rigide (%1$d rec)</string>
+    <string name="spine_optimal">Optimal (%1$d rec)</string>
+    <string name="spine_weak">Souple (%1$d rec)</string>
+
+    <string name="label_arrow_name">Nom du Montage Flèche</string>
+    <string name="label_shaft_length">Longueur Tube (po)</string>
+    <string name="label_shaft_gpi">GPI Tube (gr/po)</string>
+    <string name="label_shaft_spine">Spine Statique</string>
+    <string name="label_point_grains">Pointe / Lame (gr)</string>
+    <string name="label_insert_grains">Insert / Outsert (gr)</string>
+    <string name="label_vanes_grains">Plumes / Vanes (gr)</string>
+    <string name="label_nock_grains">Encoche &amp; Wrap (gr)</string>
+    <string name="label_auto_balance">Calcul auto du point d\'équilibre</string>
+    <string name="label_manual_balance">Équilibre mesuré depuis encoche (po)</string>
+    <string name="label_draw_weight">Puissance Arc (lb)</string>
+    <string name="label_draw_length">Allonge (po)</string>
+    <string name="label_ibo_speed">Vitesse IBO (fps)</string>
+
+    <string name="btn_save_arrow">Enregistrer</string>
+    <string name="btn_save_copy">Enregistrer Copie</string>
+    <string name="btn_compare_builds">Comparer</string>
+    <string name="btn_export_csv">Exporter CSV</string>
+    <string name="saved_builds_title">Flèches Enregistrées</string>
+    <string name="empty_builds_title">Aucun montage enregistré</string>
+    <string name="empty_builds_body">Réglez longueur, pointe et spine ci-dessus puis appuyez sur Enregistrer pour comparer vos recettes.</string>
+
+    <string name="target_title">Traceur Interactif sur Blason</string>
+    <string name="face_wa_10">WA 10 Zones</string>
+    <string name="face_nfaa_5">NFAA 5-Spot</string>
+    <string name="face_vegas_3">Vegas 3-Spot</string>
+    <string name="target_distance_label">Distance : %1$d %2$s</string>
+    <string name="target_zoom_label">Zoom : %1$sx</string>
+    <string name="btn_reset_zoom">Réinitialiser Vue</string>
+    <string name="btn_undo_shot">Annuler Flèche</string>
+    <string name="btn_clear_shots">Effacer</string>
+    <string name="btn_save_session">Enregistrer Session</string>
+    <string name="btn_open_ai_coach">Coach IA Papier</string>
+    <string name="target_hint_tap">Touchez le blason pour placer un impact ou utilisez le réticule</string>
+    <string name="btn_plot_center">Placer Impact</string>
+    <string name="cd_nudge_up">Déplacer le réticule vers le haut</string>
+    <string name="cd_nudge_down">Déplacer le réticule vers le bas</string>
+    <string name="cd_nudge_left">Déplacer le réticule à gauche</string>
+    <string name="cd_nudge_right">Déplacer le réticule à droite</string>
+
+    <string name="stat_shots">Flèches</string>
+    <string name="stat_score">Score</string>
+    <string name="stat_mean_radius">Rayon Moyen</string>
+    <string name="stat_cep50" formatted="false">CEP 50%</string>
+    <string name="stat_extreme_spread">Écart Max</string>
+    <string name="sight_correction_title">Correction Virtuelle du Viseur</string>
+    <string name="sight_click_right">Droite %1$d clics</string>
+    <string name="sight_click_left">Gauche %1$d clics</string>
+    <string name="sight_click_up">Haut %1$d clics</string>
+    <string name="sight_click_down">Bas %1$d clics</string>
+    <string name="sight_centered">Groupement centré sur le X</string>
+    <string name="sessions_history_title">Sessions Enregistrées</string>
+    <string name="session_row_title">%1$d yd · %2$d flèches · %3$d pts</string>
+    <string name="session_row_metrics">RM %1$s\" · EM %2$s\"</string>
+    <string name="empty_sessions_title">Aucune session enregistrée</string>
+    <string name="empty_sessions_body">Placez au moins un impact ci-dessus puis appuyez sur Enregistrer Session.</string>
+
+    <string name="sight_studio_title">Studio Bande de Visée 1:1</string>
+    <string name="sight_anchor_20yd">Repère 20 yd (mm)</string>
+    <string name="sight_anchor_60yd">Repère 60 yd (mm)</string>
+    <string name="sight_anchor_18m">Repère 18 m (mm)</string>
+    <string name="sight_anchor_55m">Repère 55 m (mm)</string>
+    <string name="sight_unit_yards">Yards (20–100)</string>
+    <string name="sight_unit_meters">Mètres (18–90)</string>
+    <string name="sight_housing_curve">Compensation Courbure Boîtier</string>
+    <string name="sight_cold_drop">Chute Vitesse Temps Froid (Pro)</string>
+    <string name="cold_preset_70">Standard 70°F</string>
+    <string name="cold_preset_40">Frais 40°F</string>
+    <string name="cold_preset_15">Gel 15°F</string>
+    <string name="calibration_ruler_title">Règle de Calibration Physique (50 mm / 2,00 po)</string>
+    <string name="btn_print_pdf">Imprimer Bande 1:1 PDF</string>
+    <string name="btn_export_tape_csv">Exporter Bande CSV</string>
+    <string name="pro_lock_print_note">Pro débloque l\'impression PDF 1:1 calibrée en DPI et les préréglages grand froid.</string>
+    <string name="tape_col_dist">Dist.</string>
+    <string name="tape_col_drop">Chute (mm)</string>
+    <string name="tape_col_gap">Pas (mm)</string>
+
+    <string name="garage_title">Atelier, Coach IA &amp; Sync Cloud</string>
+    <string name="garage_ai_card_title">Coach IA Test Papier &amp; Lames</string>
+    <string name="garage_ai_card_desc">Analysez vos déchirures papier ou groupements avec Gemini 2.5 Flash pour régler repose-flèche et cames.</string>
+    <string name="garage_sync_title">Synchronisation Cloud Multi-Appareils</string>
+    <string name="garage_sync_desc_off" formatted="false">Fonctionne 100% hors ligne. La connexion Google optionnelle sauvegarde vos arcs, flèches et sessions.</string>
+    <string name="garage_sync_signed_in">Connecté en tant que %1$s</string>
+    <string name="btn_google_signin">Connexion Google</string>
+    <string name="btn_sign_out">Déconnexion</string>
+    <string name="btn_sync_cloud">Sauvegarder sur le Cloud</string>
+    <string name="garage_backup_title">Sauvegarde JSON Locale</string>
+    <string name="btn_export_json">Exporter JSON</string>
+    <string name="btn_import_json">Importer JSON</string>
+    <string name="garage_display_title">Affichage Terrain &amp; Thème</string>
+    <string name="toggle_outdoor_contrast">Mode Soleil Haut Contraste</string>
+    <string name="toggle_dynamic_color">Couleurs Dynamiques Material You</string>
+    <string name="garage_bows_title">Réglages d\'Arc</string>
+    <string name="btn_add_bow">Nouvel Arc</string>
+    <string name="btn_edit_bow">Modifier Arc Actif</string>
+
+    <string name="paywall_title">Passer à NockTune Pro</string>
+    <string name="paywall_subtitle">Outils balistiques de précision sans publicité et fiables hors réseau.</string>
+    <string name="paywall_feat_ai">Coach IA Test Papier &amp; Lames Gemini 2.5</string>
+    <string name="paywall_feat_pdf">Impression PDF Bande de Visée 1:1 Verrouillée</string>
+    <string name="paywall_feat_sync">Sauvegarde Cloud Multi-Arcs &amp; Comparaisons</string>
+    <string name="paywall_feat_cold">Chute Vitesse Grand Froid &amp; Sessions Illimitées</string>
+    <string name="plan_monthly_title">Pro Mensuel</string>
+    <string name="plan_yearly_title">Pro Annuel</string>
+    <string name="plan_yearly_badge">MEILLEURE OFFRE</string>
+    <string name="plan_lifetime_title">Accès à Vie</string>
+    <string name="btn_restore_purchases">Restaurer les Achats</string>
+    <string name="btn_close">Fermer</string>
+    <string name="pro_preview_label">Aperçu Pro Debug / Test (QA Hors Ligne)</string>
+    <string name="pro_status_active">NockTune Pro Actif</string>
+    <string name="pro_status_free">Offre Gratuite Active</string>
+    <string name="pro_pending_msg">Achat en attente de confirmation Play Store</string>
+
+    <string name="ai_sheet_title">Coach Test Papier &amp; Lames</string>
+    <string name="ai_pick_photo">Choisir Photo Papier / Cible</string>
+    <string name="ai_photo_attached">Photo jointe</string>
+    <string name="ai_select_pattern">Sélectionnez le Motif de Déchirure</string>
+    <string name="pattern_nock_high">Encoche Haute</string>
+    <string name="pattern_nock_low">Encoche Basse</string>
+    <string name="pattern_nock_left">Encoche Gauche</string>
+    <string name="pattern_nock_right">Encoche Droite</string>
+    <string name="pattern_bullet">Trou Parfait</string>
+    <string name="btn_run_ai_coach">Diagnostiquer &amp; Régler</string>
+    <string name="ai_running">Analyse balistique en cours…</string>
+    <string name="ai_rest_label">Réglage Repose-Flèche &amp; Encoche</string>
+    <string name="ai_cam_label">Inclinaison Cames &amp; Band</string>
+    <string name="ai_broadhead_label">Dispersion Lames de Chasse</string>
+    <string name="ai_source_offline">Moteur Balistique Hors Ligne</string>
+    <string name="ai_source_gemini">Gemini 2.5 Flash en Direct</string>
+
+    <string name="compare_title">Comparer les Montages</string>
+    <string name="bow_editor_title">Configurer l\'Arc</string>
+    <string name="bow_name_label">Nom de l\'Arc</string>
+    <string name="bow_type_compound">Poulies</string>
+    <string name="bow_type_recurve">Classique</string>
+    <string name="bow_type_longbow">Arc Droit</string>
+    <string name="bow_brace_label">Band (po)</string>
+    <string name="bow_sight_radius_label">Rayon de Visée (po)</string>
+    <string name="bow_clicks_label">Clics Viseur / po à 20 yd</string>
+    <string name="btn_save">Enregistrer</string>
+    <string name="btn_cancel">Annuler</string>
+    <string name="btn_delete">Supprimer</string>
+
+    <string name="msg_arrow_saved">Montage de flèche enregistré</string>
+    <string name="msg_session_saved">Session sur cible enregistrée</string>
+    <string name="msg_bow_saved">Configuration d\'arc enregistrée</string>
+    <string name="msg_export_ok">Exportation réussie</string>
+    <string name="msg_import_ok">%1$d arcs et %2$d flèches importés</string>
+    <string name="msg_import_failed">Échec de l\'import : %1$s</string>
+    <string name="msg_pro_required_compare">Pro requis pour comparer 3+ montages (1 comparaison gratuite)</string>
+</resources>

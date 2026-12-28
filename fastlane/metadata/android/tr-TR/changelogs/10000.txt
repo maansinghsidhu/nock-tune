@@ -1,0 +1,1 @@
+NockTune v1.0.0 ilk sürümü! Çevrimdışı ok FOC hesaplayıcı, omurga ayar aracı, 1:1 gez şeridi yazıcısı ve hedef çizeri içerir.

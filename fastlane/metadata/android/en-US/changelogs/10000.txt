@@ -1,0 +1,1 @@
+Initial commercial v1.0.0 release: Arrow FOC & Spine Workbench, Interactive Target-Face Plotter, 1:1 DPI-Calibrated PrintManager Sight Tape Studio, Glance Rig Widget, and AI Paper-Tune Coach.

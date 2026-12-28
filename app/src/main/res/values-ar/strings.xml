@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NockTune</string>
+    <string name="widget_name">NockTune Rig Card</string>
+    <string name="widget_rig_header">%1$s</string>
+    <string name="widget_arrow_summary">%1$s gr · %2$s%% FOC · %3$s</string>
+    <string name="widget_sight_marks">%1$s علامات: 20=%2$s · 40=%3$s · 60=%4$s مم</string>
+
+    <string name="tile_outdoor_contrast">تباين الشمس</string>
+    <string name="shortcut_arrow_lab">مختبر السهام</string>
+    <string name="shortcut_target_plotter">مخطط الهدف</string>
+    <string name="shortcut_sight_studio">شريط النبض</string>
+
+    <string name="nav_arrow_lab">مختبر السهام</string>
+    <string name="nav_target_plotter">الهدف</string>
+    <string name="nav_sight_studio">شريط النبض</string>
+    <string name="nav_garage">المرآب</string>
+
+    <string name="badge_pro">احترافي</string>
+    <string name="badge_free">مجاني</string>
+    <string name="cd_toggle_sun_mode">تبديل وضع الشمس عالي التباين في الهواء الطلق</string>
+    <string name="cd_switch_bow">تبديل منصة القوس النشطة</string>
+    <string name="cd_upgrade_pro">الترقية إلى NockTune Pro</string>
+
+    <string name="arrow_lab_title">طاولة عمل FOC و Spine للسهام</string>
+    <string name="balance_beam_title">ميزان توازن السهام المباشر</string>
+    <string name="beam_nock_label">NOCK</string>
+    <string name="beam_midpoint_label">L/2</string>
+    <string name="beam_point_label">POINT</string>
+    <string name="metric_foc" formatted="false">% FOC</string>
+    <string name="metric_total_gr">الوزن الإجمالي</string>
+    <string name="metric_est_fps">السرعة التقديرية</string>
+    <string name="metric_ke">الطاقة الحركية</string>
+    <string name="metric_momentum">الزخم</string>
+    <string name="metric_gpp">GPP</string>
+    <string name="metric_spine_match">مطابقة Spine</string>
+    <string name="unit_gr">gr</string>
+    <string name="unit_fps">fps</string>
+    <string name="unit_ftlb">ft·lb</string>
+    <string name="unit_slug_fts">slug·ft/s</string>
+    <string name="unit_in">بوصة</string>
+    <string name="unit_mm">مم</string>
+    <string name="unit_lbs">رطل</string>
+    <string name="unit_yd">ياردة</string>
+    <string name="unit_m">م</string>
+
+    <string name="foc_zone_under" formatted="false">FOC منخفض (&lt;8%)</string>
+    <string name="foc_zone_target" formatted="false">FOC المستهدف (8–12%)</string>
+    <string name="foc_zone_hunting" formatted="false">FOC الصيد (12–18%)</string>
+    <string name="foc_zone_extreme" formatted="false">FOC متطرف (&gt;18%)</string>
+
+    <string name="spine_stiff">صلب (%1$d تسج)</string>
+    <string name="spine_optimal">مثالي (%1$d تسج)</string>
+    <string name="spine_weak">ضعيف (%1$d تسج)</string>
+
+    <string name="label_arrow_name">اسم تصميم السهم</string>
+    <string name="label_shaft_length">طول العمود (بوصة)</string>
+    <string name="label_shaft_gpi">GPI العمود (gr/in)</string>
+    <string name="label_shaft_spine">العمود الثابت</string>
+    <string name="label_point_grains">الرأس / رأس الصيد (gr)</string>
+    <string name="label_insert_grains">الوصلة / الوصلة الخارجية (gr)</string>
+    <string name="label_vanes_grains">الريش (gr)</string>
+    <string name="label_nock_grains">النوك والغلاف (gr)</string>
+    <string name="label_auto_balance">حساب التوازن تلقائياً من المكونات</string>
+    <string name="label_manual_balance">التوازن المقاس من النوك (بوصة)</string>
+    <string name="label_draw_weight">وزن سحب القوس (رطل)</string>
+    <string name="label_draw_length">طول السحب (بوصة)</string>
+    <string name="label_ibo_speed">سرعة IBO (fps)</string>
+
+    <string name="btn_save_arrow">حفظ التصميم</string>
+    <string name="btn_save_copy">حفظ نسخة</string>
+    <string name="btn_compare_builds">مقارنة التصاميم</string>
+    <string name="btn_export_csv">تصدير CSV</string>
+    <string name="saved_builds_title">تصاميم السهام المحفوظة</string>
+    <string name="empty_builds_title">لا توجد تصاميم سهام مخصصة بعد</string>
+    <string name="empty_builds_body">قم بتحديد طول العمود، وزن الرأس، وSpine أعلاه، ثم انقر فوق حفظ التصميم لمقارنة الوصفات.</string>
+
+    <string name="target_title">مخطط وجه الهدف التفاعلي</string>
+    <string name="face_wa_10">حلقة WA 10</string>
+    <string name="face_nfaa_5">نقطة NFAA 5</string>
+    <string name="face_vegas_3">فيغاس 3 حلقات</string>
+    <string name="target_distance_label">المسافة: %1$d %2$s</string>
+    <string name="target_zoom_label">التكبير: %1$sx</string>
+    <string name="btn_reset_zoom">إعادة تعيين العرض</string>
+    <string name="btn_undo_shot">تراجع عن التسديدة</string>
+    <string name="btn_clear_shots">مسح</string>
+    <string name="btn_save_session">حفظ الجلسة</string>
+    <string name="btn_open_ai_coach">مدرب الذكاء الاصطناعي للتمزق</string>
+    <string name="target_hint_tap">انقر على وجه الهدف لتخطيط السهم أو استخدم أزرار الإحداثيات</string>
+    <string name="btn_plot_center">تخطيط المركز</string>
+    <string name="cd_nudge_up">تحريك الإحداثيات للأعلى</string>
+    <string name="cd_nudge_down">تحريك الإحداثيات للأسفل</string>
+    <string name="cd_nudge_left">تحريك الإحداثيات لليسار</string>
+    <string name="cd_nudge_right">تحريك الإحداثيات لليمين</string>
+
+    <string name="stat_shots">التسديدات</string>
+    <string name="stat_score">النتيجة</string>
+    <string name="stat_mean_radius">متوسط نصف القطر</string>
+    <string name="stat_cep50" formatted="false">CEP 50%</string>
+    <string name="stat_extreme_spread">الانتشار الأقصى</string>
+    <string name="sight_correction_title">إزاحة نقرات الناظور الافتراضية</string>
+    <string name="sight_click_right">يمين %1$d نقرات</string>
+    <string name="sight_click_left">يسار %1$d نقرات</string>
+    <string name="sight_click_up">أعلى %1$d نقرات</string>
+    <string name="sight_click_down">أسفل %1$d نقرات</string>
+    <string name="sight_centered">المجموعة متمركزة على حلقة X</string>
+    <string name="sessions_history_title">جلسات الهدف المحفوظة</string>
+    <string name="session_row_title">%1$d ياردة · %2$d تسديدات · %3$d نقطة</string>
+    <string name="session_row_metrics">MR %1$s\" · ES %2$s\"</string>
+    <string name="empty_sessions_title">لا توجد جلسات هدف محفوظة</string>
+    <string name="empty_sessions_body">قم بتخطيط تأثير سهم واحد على الأقل على وجه الهدف أعلاه واضغط على حفظ الجلسة.</string>
+
+    <string name="sight_studio_title">استوديو شريط الناظور المقفل بمقياس 1:1</string>
+    <string name="sight_anchor_20yd">علامة دبوس 20 ياردة (مم)</string>
+    <string name="sight_anchor_60yd">علامة دبوس 60 ياردة (مم)</string>
+    <string name="sight_anchor_18m">علامة دبوس 18 متر (مم)</string>
+    <string name="sight_anchor_55m">علامة دبوس 55 متر (مم)</string>
+    <string name="sight_unit_yards">ياردات (20–100)</string>
+    <string name="sight_unit_meters">أمتار (18–90)</string>
+    <string name="sight_housing_curve">تعويض انحناء الإطار</string>
+    <string name="sight_cold_drop">انخفاض السرعة في الطقس البارد (Pro)</string>
+    <string name="cold_preset_70">قياسي 70°F</string>
+    <string name="cold_preset_40">بارد 40°F</string>
+    <string name="cold_preset_15">متجمد 15°F</string>
+    <string name="calibration_ruler_title">فحص المعايرة الفيزيائية (50 مم / 2.00 بوصة)</string>
+    <string name="btn_print_pdf">طباعة PDF شريط الناظور 1:1</string>
+    <string name="btn_export_tape_csv">تصدير CSV الشريط</string>
+    <string name="pro_lock_print_note">تفتح النسخة الاحترافية صفحات PDF بمعايرة PrintManager بدقة 1:1 ومسبقة ضبط انخفاض الطقس البارد.</string>
+    <string name="tape_col_dist">المسافة</string>
+    <string name="tape_col_drop">الانخفاض (مم)</string>
+    <string name="tape_col_gap">الخطوة (مم)</string>
+
+    <string name="garage_title">المرآب، مدرب الذكاء الاصطناعي والمزامنة السحابية</string>
+    <string name="garage_ai_card_title">مدرب الضبط الورقي ورؤوس الصيد بالذكاء الاصطناعي</string>
+    <string name="garage_ai_card_desc">افحص صور تمزق الورق أو مجموعات الأهداف باستخدام Gemini 2.5 Flash لتعديلات المسند والكرة بدقة.</string>
+    <string name="garage_sync_title">المزامنة السحابية عبر الأجهزة</string>
+    <string name="garage_sync_desc_off" formatted="false">يعمل بدون اتصال بالإنترنت بنسبة 100%. تسجيل الدخول الاختياري عبر Google ينسخ احتياطياً إعدادات الأقواس وتصميمات السهام والجلسات.</string>
+    <string name="garage_sync_signed_in">تم تسجيل الدخول باسم %1$s</string>
+    <string name="btn_google_signin">تسجيل الدخول باستخدام Google</string>
+    <string name="btn_sign_out">تسجيل الخروج</string>
+    <string name="btn_sync_cloud">مزامنة النسخ الاحتياطي السحابي</string>
+    <string name="garage_backup_title">نسخ احتياطي محلي JSON</string>
+    <string name="btn_export_json">تصدير JSON</string>
+    <string name="btn_import_json">استيراد JSON</string>
+    <string name="garage_display_title">عرض الميدان والسمة</string>
+    <string name="toggle_outdoor_contrast">وضع الشمس عالي التباين في الهواء الطلق</string>
+    <string name="toggle_dynamic_color">لون Material You الديناميكي</string>
+    <string name="garage_bows_title">إعدادات الأقواس</string>
+    <string name="btn_add_bow">قوس جديد</string>
+    <string name="btn_edit_bow">تعديل القوس النشط</string>
+
+    <string name="paywall_title">الترقية إلى NockTune Pro</string>
+    <string name="paywall_subtitle">أدوات ميدانية دقيقة بدون إعلانات وموثوقية بدون اتصال بالإنترنت.</string>
+    <string name="paywall_feat_ai">مدرب الضبط الورقي ورؤوس الصيد بالذكاء الاصطناعي Gemini 2.5</string>
+    <string name="paywall_feat_pdf">PDF شريط الناظور المقفل بمقياس 1:1 عبر PrintManager</string>
+    <string name="paywall_feat_sync">نسخ احتياطي سحابي لأقواس متعددة ومقارنة التصاميم</string>
+    <string name="paywall_feat_cold">انخفاض السرعة في الطقس البارد والجولات غير اللامحدودة</string>
+    <string name="plan_monthly_title">احترافي شهري</string>
+    <string name="plan_yearly_title">احترافي سنوي</string>
+    <string name="plan_yearly_badge">أفضل قيمة</string>
+    <string name="plan_lifetime_title">فتح مدى الحياة</string>
+    <string name="btn_restore_purchases">استعادة المشتريات</string>
+    <string name="btn_close">إغلاق</string>
+    <string name="pro_preview_label">تصحيح / اختبار معاينة Pro (جودة محلية)</string>
+    <string name="pro_status_active">NockTune Pro نشط</string>
+    <string name="pro_status_free">الفئة المجانية نشطة</string>
+    <string name="pro_pending_msg">عملية الشراء بانتظار تأكيد متجر Play</string>
+
+    <string name="ai_sheet_title">مدرب الضبط الورقي ورؤوس الصيد</string>
+    <string name="ai_pick_photo">اختر صورة التمزق / الهدف</string>
+    <string name="ai_photo_attached">تم إرفاق الصورة</string>
+    <string name="ai_select_pattern">اختر نمط تمزق الورق أو المجموعة</string>
+    <string name="pattern_nock_high">نوك مرتفع</string>
+    <string name="pattern_nock_low">نوك منخفض</string>
+    <string name="pattern_nock_left">نوك يسار</string>
+    <string name="pattern_nock_right">نوك يمين</string>
+    <string name="pattern_bullet">ثقب رصاصة</string>
+    <string name="btn_run_ai_coach">تشخيص التمزق والضبط</string>
+    <string name="ai_running">جاري تحليل التمزق والباليستيك…</string>
+    <string name="ai_rest_label">تعديل المسند والنوك</string>
+    <string name="ai_cam_label">إرشادات ميل الكام والشد</string>
+    <string name="ai_broadhead_label">انحياز مجموعة رؤوس الصيد</string>
+    <string name="ai_source_offline">محرك قواعد الباليستيك المحلي</string>
+    <string name="ai_source_gemini">Gemini 2.5 Flash مباشر</string>
+
+    <string name="compare_title">مقارنة تصاميم السهام</string>
+    <string name="bow_editor_title">تكوين إعدادات القوس</string>
+    <string name="bow_name_label">اسم القوس</string>
+    <string name="bow_type_compound">مركب (Compound)</string>
+    <string name="bow_type_recurve">تقليدي (Recurve)</string>
+    <string name="bow_type_longbow">قوس طويل (Longbow)</string>
+    <string name="bow_brace_label">ارتفاع المسند (بوصة)</string>
+    <string name="bow_sight_radius_label">نصف قطر الناظور (بوصة)</string>
+    <string name="bow_clicks_label">نقرات الناظور / بوصة @ 20 ياردة</string>
+    <string name="btn_save">حفظ</string>
+    <string name="btn_cancel">إلغاء</string>
+    <string name="btn_delete">حذف</string>
+
+    <string name="msg_arrow_saved">تم حفظ تصميم السهم</string>
+    <string name="msg_session_saved">تم حفظ جلسة الهدف</string>
+    <string name="msg_bow_saved">تم حفظ إعدادات القوس</string>
+    <string name="msg_export_ok">تم التصدير بنجاح</string>
+    <string name="msg_import_ok">تم استيراد %1$d أقواس و %2$d أسهم</string>
+    <string name="msg_import_failed">فشل الاستيراد: %1$s</string>
+    <string name="msg_pro_required_compare">يتطلب Pro لمقارنة 3+ تصاميم (مقارنة مجانية واحدة مسموحة)</string>
+</resources>
