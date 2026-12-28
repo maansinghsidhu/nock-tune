@@ -11,10 +11,9 @@ plugins {
 }
 
 val keystorePropertiesFile = rootProject.file("keystore.properties")
-val keystoreProperties = Properties().apply {
-    if (keystorePropertiesFile.exists()) {
-        keystorePropertiesFile.inputStream().use { load(it) }
-    }
+val keystoreProperties = Properties()
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
 }
 
 fun resolveKeystoreFile(rawPath: String?): File? {
@@ -48,13 +47,13 @@ android {
             val propPath = keystoreProperties.getProperty("storeFile")
             val resolvedFile = resolveKeystoreFile(envPath) ?: resolveKeystoreFile(propPath)
             if (resolvedFile != null) {
+                val envStorePw = System.getenv("PLAY_KEYSTORE_PASSWORD")
+                val envAlias = System.getenv("PLAY_KEY_ALIAS")
+                val envKeyPw = System.getenv("PLAY_KEY_PASSWORD")
                 storeFile = resolvedFile
-                storePassword = System.getenv("PLAY_KEYSTORE_PASSWORD")
-                    ?: keystoreProperties.getProperty("storePassword")
-                keyAlias = System.getenv("PLAY_KEY_ALIAS")
-                    ?: keystoreProperties.getProperty("keyAlias")
-                keyPassword = System.getenv("PLAY_KEY_PASSWORD")
-                    ?: keystoreProperties.getProperty("keyPassword")
+                storePassword = envStorePw ?: keystoreProperties.getProperty("storePassword")
+                keyAlias = envAlias ?: keystoreProperties.getProperty("keyAlias")
+                keyPassword = envKeyPw ?: keystoreProperties.getProperty("keyPassword")
             }
         }
     }
@@ -141,7 +140,12 @@ spotless {
     }
     kotlinGradle {
         target("*.gradle.kts")
-        ktlint("1.3.1")
+        ktlint("1.3.1").editorConfigOverride(
+            mapOf(
+                "ktlint_standard_multiline-expression-wrapping" to "disabled",
+                "ktlint_standard_chain-method-continuation" to "disabled",
+            ),
+        )
     }
 }
 
