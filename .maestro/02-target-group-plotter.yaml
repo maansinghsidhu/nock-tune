@@ -1,0 +1,35 @@
+appId: com.northfield.nocktune
+---
+- launchApp:
+    clearState: false
+- tapOn:
+    id: "nav_target_plotter"
+- assertVisible:
+    id: "canvas_target_face"
+- tapOn:
+    id: "chip_face_nfaa_5_spot"
+- tapOn:
+    id: "chip_face_wa_10_ring"
+- swipe:
+    start: "8%,82%"
+    end: "8%,30%"
+- tapOn:
+    id: "btn_plot_shot"
+- tapOn:
+    id: "btn_nudge_right"
+- tapOn:
+    id: "btn_nudge_up"
+- tapOn:
+    id: "btn_plot_shot"
+- tapOn:
+    id: "btn_plot_shot"
+- swipe:
+    start: "8%,75%"
+    end: "8%,35%"
+- assertVisible:
+    id: "txt_group_shots"
+- assertVisible:
+    id: "card_sight_correction"
+- tapOn:
+    id: "btn_save_session"
+- takeScreenshot: "02-target-plotter-group"

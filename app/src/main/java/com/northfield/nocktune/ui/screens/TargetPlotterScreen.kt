@@ -40,6 +40,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -223,6 +224,7 @@ private fun TargetFaceSelectorRow(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun DistanceAndZoomBar(
     distanceYards: Int,
@@ -230,10 +232,10 @@ private fun DistanceAndZoomBar(
     onChangeDistance: (Int) -> Unit,
     onResetZoom: () -> Unit,
 ) {
-    Row(
+    FlowRow(
         modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             FilledTonalIconButton(onClick = { onChangeDistance(distanceYards - 5) }, modifier = Modifier.heightIn(min = 48.dp)) {
@@ -289,11 +291,12 @@ private fun ReticleNudgeBar(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun GroupMetricsRow(analysis: GroupAnalysis) {
+    val maxCols = if (LocalDensity.current.fontScale >= 1.3f) 2 else 3
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
-        maxItemsInEachRow = 3,
+        maxItemsInEachRow = maxCols,
     ) {
         GroupMetricCard(
             label = stringResource(R.string.stat_shots),

@@ -60,7 +60,10 @@ fun AiPaperTuneSheet(
         selectedImageUriString = uri?.toString()
     }
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -113,7 +116,10 @@ fun AiPaperTuneSheet(
             }
 
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                TextButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_close_ai_sheet"),
+                ) {
                     Text(text = stringResource(R.string.btn_close))
                 }
             }

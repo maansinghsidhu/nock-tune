@@ -5,6 +5,7 @@ import android.app.Application
 import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.northfield.nocktune.R
 import com.northfield.nocktune.data.ai.PaperTuneCoach
@@ -46,10 +47,14 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 
 enum class NockTuneStation(val route: String) {
     ARROW_LAB("arrow_lab"),
@@ -151,6 +156,7 @@ data class WorkbenchUiState(
     }
 }
 
+@Serializable
 private data class LocalDraftState(
     val draftArrow: ArrowInput = WorkbenchUiState.defaultArrows().first(),
     val targetFace: TargetFaceType = TargetFaceType.WA_10_RING,
@@ -168,6 +174,7 @@ private data class LocalDraftState(
 
 class NockTuneViewModel @JvmOverloads constructor(
     application: Application,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
     private val prefsRepo: PreferencesRepository = PreferencesRepository(application),
 ) : AndroidViewModel(application) {
 
@@ -176,8 +183,13 @@ class NockTuneViewModel @JvmOverloads constructor(
     private val billingManager = PlayBillingManager(application, prefsRepo, viewModelScope)
     private val paperTuneCoach = PaperTuneCoach(application)
     private val cloudSyncRepo = CloudSyncRepository(application)
+    private val draftJson = Json { ignoreUnknownKeys = true }
 
-    private val localDraft = MutableStateFlow(LocalDraftState())
+    private val localDraft = MutableStateFlow(
+        savedStateHandle.get<String>("nocktune_draft")?.let { raw ->
+            runCatching { draftJson.decodeFromString<LocalDraftState>(raw) }.getOrNull()
+        } ?: LocalDraftState(),
+    )
     private val _messages = MutableSharedFlow<String>(extraBufferCapacity = 8)
     val messages: SharedFlow<String> = _messages.asSharedFlow()
 
@@ -263,12 +275,21 @@ class NockTuneViewModel @JvmOverloads constructor(
     init {
         seedDefaultsIfEmpty()
         billingManager.startConnectionAndRefresh()
+        viewModelScope.launch {
+            localDraft.collect { draft ->
+                savedStateHandle["nocktune_draft"] = draftJson.encodeToString(draft.copy(aiLoading = false))
+            }
+        }
     }
 
     private fun seedDefaultsIfEmpty() {
         viewModelScope.launch(Dispatchers.IO) {
-            dao.upsertBows(WorkbenchUiState.defaultBows().map { BowSetupEntity.fromDomain(it) })
-            dao.upsertArrows(WorkbenchUiState.defaultArrows().map { ArrowBuildEntity.fromDomain(it) })
+            if (dao.observeBows().first().isEmpty()) {
+                dao.upsertBows(WorkbenchUiState.defaultBows().map { BowSetupEntity.fromDomain(it) })
+            }
+            if (dao.observeArrows().first().isEmpty()) {
+                dao.upsertArrows(WorkbenchUiState.defaultArrows().map { ArrowBuildEntity.fromDomain(it) })
+            }
         }
     }
 

@@ -30,7 +30,12 @@ object CsvSanitizer {
             trimmedStart.firstOrNull()?.let { it in dangerousStartChars } == true
         val safe = if (needsPrefix) "'$raw" else raw
         val escaped = safe.replace("\"", "\"\"")
-        return if (escaped.contains(',') || escaped.contains('"') || escaped.contains('\n')) {
+        return if (
+            escaped.contains(',') ||
+            escaped.contains('"') ||
+            escaped.contains('\n') ||
+            escaped.contains('\r')
+        ) {
             "\"$escaped\""
         } else {
             escaped

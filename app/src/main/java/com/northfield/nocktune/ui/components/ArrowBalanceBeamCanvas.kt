@@ -136,7 +136,11 @@ private fun BeamHeaderRow(telemetry: ArrowTelemetry, zoneColor: Color) {
             },
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.Bold,
-            color = if (telemetry.focZone == FocZone.HUNTING) colors.primary else zoneColor,
+            color = when (telemetry.focZone) {
+                FocZone.HUNTING -> colors.primary
+                FocZone.EXTREME -> colors.secondary
+                else -> zoneColor
+            },
         )
     }
 }

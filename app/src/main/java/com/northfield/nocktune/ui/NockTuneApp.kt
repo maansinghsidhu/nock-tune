@@ -46,6 +46,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -82,7 +83,7 @@ fun NockTuneApp(
                 ?: NockTuneStation.ARROW_LAB,
         )
     }
-    var pendingExportContent by remember { mutableStateOf<String?>(null) }
+    var pendingExportContent by rememberSaveable { mutableStateOf<String?>(null) }
 
     val exportCsvLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("text/csv"),
@@ -90,8 +91,13 @@ fun NockTuneApp(
         val content = pendingExportContent
         if (uri != null && content != null) {
             scope.launch {
-                writeTextToUri(context, uri, content)
-                snackbarHostState.showSnackbar(context.getString(R.string.msg_export_ok))
+                val res = writeTextToUri(context, uri, content)
+                snackbarHostState.showSnackbar(
+                    res.fold(
+                        onSuccess = { context.getString(R.string.msg_export_ok) },
+                        onFailure = { err -> err.localizedMessage ?: "Export failed" },
+                    ),
+                )
             }
         }
     }
@@ -101,8 +107,13 @@ fun NockTuneApp(
         val content = pendingExportContent
         if (uri != null && content != null) {
             scope.launch {
-                writeTextToUri(context, uri, content)
-                snackbarHostState.showSnackbar(context.getString(R.string.msg_export_ok))
+                val res = writeTextToUri(context, uri, content)
+                snackbarHostState.showSnackbar(
+                    res.fold(
+                        onSuccess = { context.getString(R.string.msg_export_ok) },
+                        onFailure = { err -> err.localizedMessage ?: "Export failed" },
+                    ),
+                )
             }
         }
     }
@@ -328,7 +339,7 @@ private fun ActiveRigHeaderBar(
                     text = "$bowName · ${String.format(Locale.US, "%.1f", focPercent)}% FOC",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
@@ -348,7 +359,13 @@ private fun ActiveRigHeaderBar(
                 }
                 AssistChip(
                     onClick = onOpenPaywall,
-                    label = { Text(text = stringResource(if (isPro) R.string.badge_pro else R.string.badge_free)) },
+                    label = {
+                        Text(
+                            text = stringResource(if (isPro) R.string.badge_pro else R.string.badge_free),
+                            maxLines = 1,
+                            softWrap = false,
+                        )
+                    },
                     modifier = Modifier.heightIn(min = 48.dp).testTag("chip_header_tier"),
                 )
                 IconButton(
@@ -377,15 +394,19 @@ private fun androidx.compose.foundation.layout.RowScope.NavTabItem(
         selected = selected,
         onClick = onClick,
         icon = { Icon(imageVector = icon, contentDescription = label) },
-        label = { Text(text = label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        label = { Text(text = label, maxLines = 2, textAlign = TextAlign.Center, overflow = TextOverflow.Ellipsis) },
         modifier = Modifier.testTag(tag),
     )
 }
 
-private suspend fun writeTextToUri(context: Context, uri: Uri, content: String) {
+private suspend fun writeTextToUri(context: Context, uri: Uri, content: String): Result<Unit> =
     withContext(Dispatchers.IO) {
-        context.contentResolver.openOutputStream(uri)?.use { out ->
-            out.write(content.toByteArray(Charsets.UTF_8))
+        runCatching {
+            val stream = checkNotNull(context.contentResolver.openOutputStream(uri)) {
+                "Unable to open destination file"
+            }
+            stream.use { out ->
+                out.write(content.toByteArray(Charsets.UTF_8))
+            }
         }
     }
-}

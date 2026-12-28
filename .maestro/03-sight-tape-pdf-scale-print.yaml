@@ -1,0 +1,39 @@
+appId: com.northfield.nocktune
+---
+- launchApp:
+    clearState: false
+- tapOn:
+    id: "nav_garage"
+- assertVisible:
+    id: "btn_open_paywall"
+- tapOn:
+    id: "btn_open_paywall"
+- extendedWaitUntil:
+    visible:
+      id: "sheet_pro_paywall"
+    timeout: 5000
+- swipe:
+    start: "8%,82%"
+    end: "8%,30%"
+- tapOn:
+    id: "switch_pro_preview"
+- takeScreenshot: "03-pro-paywall-unlocked"
+- tapOn:
+    id: "btn_close_paywall"
+- tapOn:
+    id: "nav_sight_studio"
+- assertVisible:
+    id: "canvas_sight_tape_preview"
+- swipe:
+    start: "8%,82%"
+    end: "8%,30%"
+- tapOn:
+    id: "btn_anchor60_plus"
+- tapOn:
+    id: "switch_cold_drop"
+- swipe:
+    start: "8%,75%"
+    end: "8%,40%"
+- assertVisible:
+    id: "btn_print_pdf"
+- takeScreenshot: "03-sight-tape-studio-pro"
